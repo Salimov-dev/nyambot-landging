@@ -76,6 +76,7 @@ export const LINKS = {
   /** Якоря секций главной */
   anchors: {
     tryDemo: "#try-demo",
+    pricing: "#pricing",
   },
 
   legal: {

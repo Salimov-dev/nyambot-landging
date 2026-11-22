@@ -1,0 +1,308 @@
+{
+  "ui": {
+    "home": "Home",
+    "faq": "Frequently asked questions",
+    "guide": "Setup guide",
+    "more": "Learn more",
+    "demo_max": "Demo in MAX",
+    "demo_telegram": "Demo in Telegram"
+  },
+  "pages": {
+    "zakazy-v-max-i-telegram": {
+      "label": "Orders in messengers",
+      "heading": "Restaurant ordering bot for MAX and Telegram",
+      "lead": "Guests open your menu, choose delivery or pickup, and pay in the messenger. Orders reach your staff or your connected iiko or R-Keeper POS. We set up your menu and bots at no setup fee.",
+      "blocks": {
+        "menuScroll": {
+          "title": "How a guest orders",
+          "text": "In MAX, open the menu from the bot. In Telegram, open the same menu as a mini app. Build a basket, choose delivery or pickup, and enter your phone number at checkout."
+        },
+        "qrScan": {
+          "title": "One QR code for your menu",
+          "text": "Put a QR code on packaging or in your venue. Guests choose MAX or Telegram and open your menu.",
+          "link": "One QR code for both messengers"
+        },
+        "dashboard": {
+          "title": "Where the order goes",
+          "text": "Staff see orders in the Team app. When iiko or R-Keeper is connected, the POS receives the items and notes. Guests receive order updates in chat.",
+          "link": "Send orders to iiko"
+        },
+        "merge": {
+          "title": "A shared guest base",
+          "text": "A guest who orders in MAX today can use Telegram next time. Their phone number connects their order history and rewards, where the same program applies."
+        },
+        "delivery": {
+          "title": "Choose how you deliver",
+          "text": "Use your own couriers or Yandex Delivery with Nyambot. With iiko, delivery is managed in the POS. With R-Keeper, choose Nyambot or r_k Delivery.",
+          "link": "Orders and delivery with R-Keeper"
+        },
+        "retention": {
+          "title": "A subscription with no per-order fee",
+          "text": "Nyambot charges a flat subscription and takes no percentage on direct orders. Guests can return to the menu in chat.",
+          "link": "Your own delivery app"
+        },
+        "together": {
+          "title": "We help you get started",
+          "text": "We set up Telegram and connect your MAX bot, prepare the menu, and help connect the POS and payment service. Check an order together before serving guests.",
+          "link": "Request free setup"
+        }
+      },
+      "guide": "Getting started with Nyambot",
+      "faq": [
+        {
+          "question": "Is a POS required?",
+          "answer": "No. Nyambot can manage menus and orders independently. Connect iiko or R-Keeper when the venue needs orders sent directly to the POS."
+        },
+        {
+          "question": "Can guests order at the table?",
+          "answer": "Yes. Table ordering is a module for venues connected to iiko or R-Keeper. Each table has a separate QR code."
+        },
+        {
+          "question": "How do setup and payment work?",
+          "answer": "Setup is free. The software license is billed from the launch date. The 14-day test period is for checking the live setup and paying the invoice. See current prices on the home page."
+        }
+      ]
+    },
+    "sayt-ili-prilozhenie": {
+      "label": "Your own delivery channel",
+      "heading": "Your own food delivery app for cafés and restaurants",
+      "lead": "Guests place delivery and pickup orders from your branded menu in MAX or Telegram. Staff get the order and the guest sees updates in chat. Add the menu link to your existing website.",
+      "blocks": {
+        "qrScan": {
+          "title": "From link or QR code to menu",
+          "text": "Share your menu on your website, social media or packaging. A guest chooses MAX or Telegram and sees your dishes, prices and branding.",
+          "link": "How the ordering bot works"
+        },
+        "menuScroll": {
+          "title": "From basket to kitchen",
+          "text": "The guest builds a basket and checks out. Orders go to the Team app or to a connected iiko or R-Keeper POS.",
+          "link": "Kitchen and couriers in Team"
+        },
+        "promoCode": {
+          "title": "Offers, points and promo codes",
+          "text": "Guests see available offers and rewards in the basket. Use iikoCard with iiko, or NyamClub or r_k Friends with R-Keeper, depending on configuration."
+        },
+        "cardPay": {
+          "title": "Payment and delivery",
+          "text": "Online payments settle to your own account. Use your couriers or a connected provider. iiko manages delivery in the POS. R-Keeper also supports r_k Delivery."
+        },
+        "chat": {
+          "title": "From delivery to the next order",
+          "text": "Guests get status updates in chat and can reopen the menu. Place a direct-order QR code on packaging so they can come back to you."
+        },
+        "retention": {
+          "title": "A flat subscription",
+          "text": "Nyambot takes no percentage of the order value. Payment processing and courier charges follow the terms of your providers.",
+          "link": "Nyambot pricing"
+        },
+        "together": {
+          "title": "We set it up together",
+          "text": "We prepare the menu, messenger connections, POS and payment. You set your delivery zones and prices in the dashboard. We check an order together.",
+          "link": "Request free setup"
+        },
+        "site": {
+          "title": "Keep your existing website",
+          "text": "Add a link to your ordering bot so returning guests can order from the messenger."
+        },
+        "chooser": {
+          "title": "One QR code for your channels",
+          "text": "Offer MAX, Telegram, your website or your app on the same choice page.",
+          "link": "One QR code for every channel"
+        }
+      },
+      "guide": "Nyambot help centre",
+      "faq": [
+        {
+          "question": "Does the guest need to install an app?",
+          "answer": "No additional app is needed. Guests open the menu in the messenger. A phone number is requested at checkout."
+        },
+        {
+          "question": "How much does it cost?",
+          "answer": "Setup is free. The software license is billed from launch. Check the current subscription options in Pricing."
+        }
+      ]
+    },
+    "rabota-s-zalom": {
+      "label": "Dining room",
+      "heading": "QR table ordering for cafés and restaurants",
+      "lead": "Guests scan a QR code and order from the table in MAX or Telegram. The order appears on the correct table in iiko or R-Keeper. Guests can also book a table in the bot.",
+      "blocks": {
+        "tableQr": {
+          "title": "From table QR to POS",
+          "text": "Print a separate QR code for each table. The guest opens the menu, checks the table number and submits an order. It appears on that table in the POS.",
+          "link": "See the electronic menu"
+        },
+        "waiter": {
+          "title": "Staff can see which table to serve",
+          "text": "The order goes to the right table. Serve the guest or use a pickup area. Guests can pay online or through the waiter if enabled."
+        },
+        "callWaiter": {
+          "title": "Call a waiter or ask for the bill",
+          "text": "Guests can send a request from the menu. The shift manager gets the table number."
+        },
+        "booking": {
+          "title": "Table bookings without calls",
+          "text": "Guests pick a date, time and party size in MAX or Telegram. The booking is recorded in the POS.",
+          "link": "Table bookings"
+        },
+        "status": {
+          "title": "Booking reminders in chat",
+          "text": "Guests receive confirmations, changes and reminders. They can review their bookings in the mini app."
+        },
+        "prices": {
+          "title": "Add the module per location",
+          "text": "Dining room features require a Nyambot license and a connected iiko or R-Keeper POS. Start with one location or add more later.",
+          "link": "Modules and prices"
+        }
+      },
+      "guide": "Set up the dining room module",
+      "faq": [
+        {
+          "question": "Can each guest order separately?",
+          "answer": "Yes. Guests scan the same table QR code and submit separate orders to the same table."
+        },
+        {
+          "question": "How is the module billed?",
+          "answer": "It is an add-on for each participating location. See the module price above and the license price in Pricing. Setup is free."
+        }
+      ]
+    },
+    "elektronnoe-menyu": {
+      "label": "Digital menu",
+      "heading": "QR menu for cafés and restaurants",
+      "lead": "Guests scan a QR code to see dishes, ingredients and prices in MAX or Telegram. Update the menu from your dashboard or your connected POS.",
+      "blocks": {
+        "menuScroll": {
+          "title": "Current dishes and prices on one QR code",
+          "text": "Guests see dish photos, ingredients and prices. A connected iiko or R-Keeper supplies the menu and availability. Without a POS, edit the menu in Nyambot."
+        },
+        "orderIn": {
+          "title": "Add ordering to your menu",
+          "text": "Use a general code for delivery and pickup. For table orders, give each table its own code and send orders to that table in iiko or R-Keeper.",
+          "link": "How QR table ordering works"
+        },
+        "cardPay": {
+          "title": "Pay from the menu",
+          "text": "Guests can pay online. If you enable payment through a waiter, they can pay at the end of the visit."
+        },
+        "callWaiter": {
+          "title": "Guests can order again from home",
+          "text": "Guests get updates in chat and can use the same bot for delivery or pickup on their next order."
+        },
+        "tableQr": {
+          "title": "Print a QR for every table",
+          "text": "Export your table codes from the dashboard. Use the venue’s general QR code for packaging and ads.",
+          "link": "One QR code for MAX and Telegram"
+        },
+        "waiter": {
+          "title": "Combine table ordering and bookings",
+          "text": "Table ordering and bookings are included in the Dining Room module for locations with iiko or R-Keeper.",
+          "link": "Dining Room module"
+        }
+      },
+      "guide": "Print and configure table QR codes",
+      "faq": [
+        {
+          "question": "Can I use QR just to show the menu?",
+          "answer": "Yes. Open the demo to see the menu in MAX or Telegram. A connected POS and the Dining Room module are needed to send an order to a specific table."
+        },
+        {
+          "question": "What is the difference between the codes?",
+          "answer": "A general code opens the venue menu. A table code identifies the table and sends the order to the correct table in the POS."
+        }
+      ]
+    },
+    "iiko": {
+      "label": "iiko integration",
+      "heading": "Orders from MAX and Telegram in iiko",
+      "lead": "Accept delivery and pickup orders from both messengers. Guests place the order in your bot, and iiko receives it with your other orders.",
+      "blocks": {
+        "sync": {
+          "title": "Menu and availability stay in sync",
+          "text": "Import your external menu, prices, options and out-of-stock items from iiko. Update menu information from the dashboard."
+        },
+        "orderIn": {
+          "title": "How orders reach iiko",
+          "text": "A MAX guest chooses delivery in the bot. A Telegram guest can order pickup and choose a time. Both orders arrive in iiko with items and notes, and the POS confirms the total before online payment.",
+          "link": "See ordering in both messengers"
+        },
+        "posPromo": {
+          "title": "iiko calculates the offers",
+          "text": "With iikoCard, guests see eligible discounts and rewards in the mini app. Shared rewards follow the venue’s iikoCard settings."
+        },
+        "key": {
+          "title": "What you need to connect",
+          "text": "Provide the iikoWeb API key and external menu. We help you find the key and set up the connection.",
+          "link": "Payment, delivery and integrations"
+        },
+        "tableQr": {
+          "title": "QR orders go to the right table",
+          "text": "With the Dining Room module, an order or booking appears at the correct table in iiko.",
+          "link": "Dining Room module"
+        }
+      },
+      "guide": "Connect iiko step by step",
+      "faq": [
+        {
+          "question": "Do I need to replace the POS or re-enter the menu?",
+          "answer": "Keep your iiko POS. Nyambot uses the external menu and synchronizes availability."
+        },
+        {
+          "question": "Can I use iiko for delivery?",
+          "answer": "Yes. iiko manages delivery through your existing process. Guests can order in either messenger."
+        }
+      ]
+    },
+    "rkeeper": {
+      "label": "R-Keeper integration",
+      "heading": "Orders from MAX and Telegram in R-Keeper",
+      "lead": "Send delivery and pickup orders from both messengers to the POS with the items and delivery details.",
+      "blocks": {
+        "sync": {
+          "title": "Menu and availability from the POS",
+          "text": "R-Keeper supplies the menu, prices and modifiers. Unavailable dishes are kept out of the basket."
+        },
+        "cardPay": {
+          "title": "How orders reach R-Keeper",
+          "text": "A guest orders delivery in MAX or pickup in the Telegram mini app. Both orders reach R-Keeper. Online payments go to your account and a refund requires an authorized person.",
+          "link": "See ordering in both messengers"
+        },
+        "courier": {
+          "title": "Choose how to deliver",
+          "text": "Use your couriers in Team, a connected Yandex Delivery service or r_k Delivery. The cashier closes the order in the POS.",
+          "link": "Team app"
+        },
+        "receiptLines": {
+          "title": "NyamClub or r_k Friends",
+          "text": "Use NyamClub or connect r_k Friends to apply eligible rewards, promo codes and offers.",
+          "link": "Loyalty options"
+        },
+        "status": {
+          "title": "Guests get order updates",
+          "text": "The guest gets the order status in chat. For delivery in Team, couriers update their statuses."
+        },
+        "key": {
+          "title": "What you need to connect",
+          "text": "Get the module license for the Nyambot WS interface from your dealer using code 640390001. Provide the venue code in White Server.",
+          "link": "Payment, delivery and integrations"
+        },
+        "tableQr": {
+          "title": "Table QR orders in R-Keeper",
+          "text": "With the Dining Room module, table orders and bookings arrive in the POS.",
+          "link": "Dining Room module"
+        }
+      },
+      "guide": "Connect R-Keeper step by step",
+      "faq": [
+        {
+          "question": "Do I need r_k Delivery?",
+          "answer": "You can choose the r_k Delivery workflow or use Nyambot Team and a connected delivery provider."
+        },
+        {
+          "question": "Does setup include the dealer’s license?",
+          "answer": "Nyambot setup is free. The R-Keeper integration license is purchased separately from your dealer."
+        }
+      ]
+    }
+  }
+}

@@ -60,12 +60,17 @@
     "alt": "«Skolkovo» loyihasi ishtirokchisi"
   },
   "hero": {
-    "title": "Buyurtmalar va ovqat yetkazib berish <em>MAX&nbsp;va&nbsp;Telegram'da</em>&nbsp;— butun tarmoqqa bittadan bot bilan",
-    "subtitle": "Bitta nuqta va butun tarmoq uchun: kafelar, restoranlar, nonvoyxonalar, yetkazib berish. Mehmonlar bazasi, buyurtmalar tarixi va ballar ikkala messenjerda umumiy, menyu, narxlar va yetkazib berish hududi esa har bir nuqtaning oʻziniki",
+    "title": "Kafe va restoranlar uchun buyurtmalar <em>MAX&nbsp;va&nbsp;Telegram’da</em>",
+    "subtitle": "Mehmonlar menyungdan yetkazib berish va olib ketishni tanlaydi. Ikkala messenjer buyurtmalarini bitta joy yoki butun tarmoq uchun bir tizimda qabul qilasan.",
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
     "trial": "Narxlar ochiq · buyurtmadan foiz yoʻq · stollarda QR-kod",
-    "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga"
+    "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga",
+    "scenarios": {
+      "messengers": "Buyurtma boti",
+      "delivery": "O‘z yetkazib berishing",
+      "hall": "Stoldan QR-buyurtma"
+    }
   },
   "freeReview": {
     "title": "Toʻliq ishga tushirish — bepul",

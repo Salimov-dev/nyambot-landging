@@ -1,0 +1,308 @@
+{
+  "ui": {
+    "home": "Bosh sahifa",
+    "faq": "Ko‘p so‘raladigan savollar",
+    "guide": "Sozlash qo‘llanmasi",
+    "more": "Batafsil",
+    "demo_max": "MAX’da demo",
+    "demo_telegram": "Telegram’da demo"
+  },
+  "pages": {
+    "zakazy-v-max-i-telegram": {
+      "label": "Messenjerda buyurtmalar",
+      "heading": "Restoranlar uchun MAX va Telegram’da buyurtma boti",
+      "lead": "Mehmon menyuni ochadi, yetkazib berish yoki olib ketishni tanlaydi va messenjerda to‘laydi. Buyurtma xodimlarga yoki ulangan iiko yoxud R-Keeper kassasiga keladi. Menyu va botlarni bepul sozlaymiz.",
+      "blocks": {
+        "menuScroll": {
+          "title": "Mehmon qanday buyurtma beradi",
+          "text": "MAX’da menyu bot orqali, Telegram’da mini-ilova orqali ochiladi. Mehmon taomlarni va olish usulini tanlaydi. Telefon raqami rasmiylashtirish vaqtida kerak."
+        },
+        "qrScan": {
+          "title": "Menyu uchun bitta QR-kod",
+          "text": "Kodni zalga yoki qadoqqa qo‘y. Mehmon MAX yoki Telegram’ni tanlab menyuni ochadi.",
+          "link": "Ikki messenjer uchun bitta QR-kod"
+        },
+        "dashboard": {
+          "title": "Buyurtma qayerga keladi",
+          "text": "Xodimlar buyurtmani «Jamoa» ilovasida ko‘radi. iiko yoki R-Keeper ulangan bo‘lsa, tarkib va izohlar kassaga boradi. Mehmon holatni chatda ko‘radi.",
+          "link": "Buyurtmalarni iiko’ga yuborish"
+        },
+        "merge": {
+          "title": "Mehmonlarning umumiy bazasi",
+          "text": "Telefon raqami ikki messenjerda ham buyurtmalar tarixini va bir xil dasturdagi bonuslarni bog‘laydi."
+        },
+        "delivery": {
+          "title": "Yetkazib berish usulini tanla",
+          "text": "O‘z kuryerlaring yoki Yandex Delivery’dan foydalan. iiko bilan yetkazib berishni kassa boshqaradi. R-Keeper bilan Nyambot yoki r_k Delivery’ni tanlash mumkin.",
+          "link": "R-Keeper bilan buyurtma va yetkazib berish"
+        },
+        "retention": {
+          "title": "Buyurtmadan foizsiz obuna",
+          "text": "Nyambot obunasi qat’iy narxda. Mehmon keyingi safar menyuni chatdan ochadi.",
+          "link": "O‘z yetkazib berish ilovang"
+        },
+        "together": {
+          "title": "Ishga tushirishda yordam beramiz",
+          "text": "Menyu, botlar, kassa va to‘lovni ulaymiz. Ishga tushirishdan oldin buyurtmani birga tekshiramiz.",
+          "link": "Bepul sozlash uchun ariza"
+        }
+      },
+      "guide": "Nyambot bilan ish boshlash",
+      "faq": [
+        {
+          "question": "Kassa shartmi?",
+          "answer": "Yo‘q. Nyambot menyu va buyurtmalarni mustaqil boshqaradi. iiko yoki R-Keeper ulansa, buyurtma kassaga keladi."
+        },
+        {
+          "question": "Stoldan buyurtma berish mumkinmi?",
+          "answer": "Ha. Zal moduli iiko yoki R-Keeper bilan ishlaydi. Har bir stolning alohida QR-kodi bo‘ladi."
+        },
+        {
+          "question": "Litsenziya qachondan hisoblanadi?",
+          "answer": "Sozlash bepul. Litsenziya ishga tushirilgan kundan hisoblanadi. Dastlabki 14 kunda tizimni tekshirib, hisobni to‘lash mumkin."
+        }
+      ]
+    },
+    "sayt-ili-prilozhenie": {
+      "label": "O‘z yetkazib berish kanaling",
+      "heading": "Kafe va restoran uchun o‘z yetkazib berish ilovang",
+      "lead": "Mehmonlar MAX yoki Telegram’dagi menyudan yetkazib berish va olib ketishni tanlaydi. Xodimlar buyurtmani oladi, mehmon holatni chatda kuzatadi.",
+      "blocks": {
+        "qrScan": {
+          "title": "Havola yoki QR-koddan menyuga",
+          "text": "Menyu havolasini sayt, ijtimoiy tarmoq yoki qadoqqa qo‘y. Mehmon messenjerda taomlar va narxlarni ko‘radi.",
+          "link": "Buyurtma boti qanday ishlaydi"
+        },
+        "menuScroll": {
+          "title": "Savatdan oshxonagacha",
+          "text": "Buyurtma «Jamoa» ilovasiga yoki ulangan iiko yoxud R-Keeper kassasiga keladi.",
+          "link": "«Jamoa»da oshxona va kuryer"
+        },
+        "promoCode": {
+          "title": "Aksiyalar, bonuslar va promokodlar",
+          "text": "Mehmon savatda mavjud takliflarni ko‘radi. iiko bilan iikoCard, R-Keeper bilan NyamClub yoki r_k Friends ishlashi mumkin."
+        },
+        "cardPay": {
+          "title": "To‘lov va kuryer",
+          "text": "Onlayn to‘lov sening hisobingga tushadi. O‘z kuryering yoki ulangan xizmatdan foydalan. iiko bilan yetkazib berishni kassa boshqaradi."
+        },
+        "chat": {
+          "title": "Yetkazib berishdan navbatdagi buyurtmagacha",
+          "text": "Mehmon chatda holatlarni ko‘radi va menyuga qaytadi. Qadoqdagi QR-kod navbatdagi buyurtmani to‘g‘ridan-to‘g‘ri senga olib keladi."
+        },
+        "retention": {
+          "title": "Buyurtmalar uchun foizsiz obuna",
+          "text": "Nyambot obunasi qat’iy narxda. To‘lov va yetkazib berish xizmatlari o‘z shartlari asosida hisoblanadi.",
+          "link": "Nyambot tariflari"
+        },
+        "together": {
+          "title": "Birga sozlaymiz",
+          "text": "Menyu, bot, kassa va to‘lovni ulaymiz. Yetkazib berish hududlari va narxlarini kabinetda belgilaysan. Buyurtmani birga tekshiramiz.",
+          "link": "Bepul ishga tushirish"
+        },
+        "site": {
+          "title": "Mavjud sayting qoladi",
+          "text": "Mehmon tezroq qayta buyurtma berishi uchun saytingga bot havolasini qo‘y."
+        },
+        "chooser": {
+          "title": "Barcha kanallar uchun bitta QR",
+          "text": "Tanlov sahifasida MAX, Telegram, sayting va ilovangni ko‘rsat.",
+          "link": "Barcha kanallar uchun QR-kod"
+        }
+      },
+      "guide": "Nyambot qo‘llanmasi",
+      "faq": [
+        {
+          "question": "Mehmon ilova o‘rnatadimi?",
+          "answer": "Alohida ilova kerak emas. Menyu messenjerda ochiladi. Telefon raqami buyurtma berishda kerak."
+        },
+        {
+          "question": "Bu qancha turadi?",
+          "answer": "Sozlash bepul. Litsenziya ishga tushirilgan kundan hisoblanadi. Tariflarni bosh sahifada ko‘r."
+        }
+      ]
+    },
+    "rabota-s-zalom": {
+      "label": "Zalda ishlash",
+      "heading": "Stoldan QR-kod orqali buyurtma",
+      "lead": "Mehmon MAX yoki Telegram’da menyuni ochadi. Buyurtma iiko yoki R-Keeper kassasidagi tegishli stolga keladi. Bot orqali stol band qilish ham mumkin.",
+      "blocks": {
+        "tableQr": {
+          "title": "Stoldagi QR-koddan kassagacha",
+          "text": "Har bir stol uchun kod chiqar. Mehmon stol raqamini ko‘rib taomlarni tanlaydi. Buyurtma kassadagi shu stolga keladi.",
+          "link": "Elektron menyu"
+        },
+        "waiter": {
+          "title": "Xodim qaysi stolga olib borishni biladi",
+          "text": "Buyurtma raqamlangan stolga bog‘lanadi. Sozlamaga qarab mehmon onlayn yoki ofitsiantga to‘laydi."
+        },
+        "callWaiter": {
+          "title": "Ofitsiantni chaqirish yoki hisobni so‘rash",
+          "text": "Mehmon so‘rovni menyudan yuboradi. Navbatchi administrator stol raqamini oladi."
+        },
+        "booking": {
+          "title": "Qo‘ng‘iroqsiz stol band qilish",
+          "text": "Mehmon MAX yoki Telegram’da sana, vaqt va mehmonlar sonini tanlaydi. Band yozuvi kassaga tushadi.",
+          "link": "Stolni onlayn band qilish"
+        },
+        "status": {
+          "title": "Band bo‘yicha eslatmalar",
+          "text": "Tasdiq, vaqt o‘zgarishi va eslatmalar chatga keladi. Bandlarni mini-ilovada ko‘rish mumkin."
+        },
+        "prices": {
+          "title": "Har bir joy uchun modul",
+          "text": "Zal moduli Nyambot litsenziyasi va ulangan iiko yoki R-Keeper bilan ishlaydi. Bir joydan boshlash mumkin.",
+          "link": "Modullar va narxlar"
+        }
+      },
+      "guide": "Zal modulini ulash",
+      "faq": [
+        {
+          "question": "Mehmonlar alohida buyurtma bera oladimi?",
+          "answer": "Ha. Bir kodni skanerlab, bitta stolga alohida buyurtmalar yuborish mumkin."
+        },
+        {
+          "question": "Modul to‘lovi qanday?",
+          "answer": "U har bir joy uchun alohida ulanadi. Modul narxi shu sahifada, litsenziya narxi tariflarda."
+        }
+      ]
+    },
+    "elektronnoe-menyu": {
+      "label": "Elektron menyu",
+      "heading": "Kafe va restoran uchun elektron QR-menyu",
+      "lead": "Mehmon QR-kodni skanerlab MAX yoki Telegram’da taomlarning rasmi, tarkibi va narxini ko‘radi. Menyu kabinetdan yoki ulangan kassadan yangilanadi.",
+      "blocks": {
+        "menuScroll": {
+          "title": "Amaldagi taomlar va narxlar",
+          "text": "iiko yoki R-Keeper menyu va mavjudlikni beradi. Kassasiz menyuni Nyambot kabinetidan sozla."
+        },
+        "orderIn": {
+          "title": "Menyuga buyurtmani qo‘sh",
+          "text": "Umumiy kod yetkazib berish va olib ketish menyusini ochadi. Stol kodi buyurtmani iiko yoki R-Keeper’da kerakli stolga yuboradi.",
+          "link": "Stoldan QR orqali buyurtma"
+        },
+        "cardPay": {
+          "title": "Menyudan to‘lov",
+          "text": "Mehmon onlayn to‘laydi. Ofitsiantga to‘lovni yoqsang, oxirida ham to‘lashi mumkin."
+        },
+        "callWaiter": {
+          "title": "Mehmon uyidan ham buyurtma beradi",
+          "text": "Holat chatga keladi. Shu botdan keyin ham yetkazib berish yoki olib ketishni tanlash mumkin."
+        },
+        "tableQr": {
+          "title": "Har bir stolga alohida QR-kod",
+          "text": "Kodlarni kabinetdan chop et. Umumiy QR-kod qadoq va reklama uchun xizmat qiladi.",
+          "link": "MAX va Telegram uchun umumiy QR-kod"
+        },
+        "waiter": {
+          "title": "Buyurtma va stol band qilish",
+          "text": "Ikkalasi iiko yoki R-Keeper ulangan joylar uchun zal moduliga kiradi.",
+          "link": "«Zalda ishlash» moduli"
+        }
+      },
+      "guide": "Stol QR-kodlarini chop etish va sozlash",
+      "faq": [
+        {
+          "question": "QR faqat menyuni ko‘rsatishi mumkinmi?",
+          "answer": "Ha. Menyuni MAX va Telegram demosida ko‘r. Aniq stolga yuborish uchun zal moduli va kassa kerak."
+        },
+        {
+          "question": "Kodlar farqi nimada?",
+          "answer": "Umumiy kod joy menyusini ochadi. Stol kodi buyurtma qaysi stolga tegishli ekanini bildiradi."
+        }
+      ]
+    },
+    "iiko": {
+      "label": "iiko bilan integratsiya",
+      "heading": "MAX va Telegram’dan iiko kassasiga buyurtmalar",
+      "lead": "Ikki messenjerda yetkazib berish va olib ketish buyurtmalarini qabul qil. iiko ularni boshqa buyurtmalar bilan bir joyda ko‘rsatadi.",
+      "blocks": {
+        "sync": {
+          "title": "Menyu va mavjudlik kassadan",
+          "text": "Tashqi menyu, narx va qo‘shimchalar iiko’dan olinadi. Mavjud bo‘lmagan taomlar menyuda hisobga olinadi."
+        },
+        "orderIn": {
+          "title": "Buyurtma iiko’ga qanday keladi",
+          "text": "MAX’da mehmon yetkazib berishni, Telegram’da olib ketish vaqtini tanlashi mumkin. Ikkalasi ham iiko’ga keladi. Kassa onlayn to‘lovdan oldin summani tasdiqlaydi.",
+          "link": "Ikki messenjerda buyurtma"
+        },
+        "posPromo": {
+          "title": "Aksiyalarni iiko hisoblaydi",
+          "text": "iikoCard yoqilgan bo‘lsa, mehmon mavjud chegirmalar va bonuslarni ko‘radi."
+        },
+        "key": {
+          "title": "Ulash uchun nima kerak",
+          "text": "iikoWeb API kaliti va tashqi menyu kerak. Ularni topishda va sozlashda yordam beramiz.",
+          "link": "To‘lov, yetkazib berish va integratsiyalar"
+        },
+        "tableQr": {
+          "title": "Stol buyurtmalari iiko’da",
+          "text": "Zal moduli orqali buyurtma va band iiko’dagi kerakli stolga keladi.",
+          "link": "«Zalda ishlash» moduli"
+        }
+      },
+      "guide": "iiko’ni bosqichma-bosqich ulash",
+      "faq": [
+        {
+          "question": "Kassani almashtirish kerakmi?",
+          "answer": "Yo‘q. Mavjud iiko bilan ishlaysan, menyu va mavjudlik kassadan olinadi."
+        },
+        {
+          "question": "Yetkazib berishni kim boshqaradi?",
+          "answer": "Yetkazib berish iiko’dagi mavjud tartib bo‘yicha ishlaydi. Mehmon ikkala messenjerda ham buyurtma bera oladi."
+        }
+      ]
+    },
+    "rkeeper": {
+      "label": "R-Keeper bilan integratsiya",
+      "heading": "MAX va Telegram’dan R-Keeper kassasiga buyurtmalar",
+      "lead": "Yetkazib berish va olib ketish buyurtmalari ikkala messenjerda rasmiylashtiriladi. Kassa taomlar ro‘yxati va kerakli tafsilotlarni oladi.",
+      "blocks": {
+        "sync": {
+          "title": "Menyu va mavjudlik kassadan",
+          "text": "R-Keeper menyu, narx va qo‘shimchalarni beradi. Mavjud bo‘lmagan taom savatga kirmaydi."
+        },
+        "cardPay": {
+          "title": "Buyurtma R-Keeper’ga qanday keladi",
+          "text": "Mehmon MAX’da yetkazib berishni yoki Telegram’da olib ketishni tanlaydi. Kassir ikkala buyurtmani ham ko‘radi. Onlayn to‘lov sening hisobingga tushadi.",
+          "link": "Ikki messenjerda buyurtma"
+        },
+        "courier": {
+          "title": "O‘z kuryerlaring yoki r_k Delivery",
+          "text": "«Jamoa» ilovasi, ulangan kuryer xizmati yoki r_k Delivery’dan foydalan. Buyurtmani kassir kassada yopadi.",
+          "link": "«Jamoa» ilovasi"
+        },
+        "receiptLines": {
+          "title": "NyamClub yoki r_k Friends",
+          "text": "Sodiqlik dasturini tanla. Mehmon mos bonuslar, aksiyalar va promokodlarni buyurtmada ko‘radi.",
+          "link": "Sodiqlik dasturlari"
+        },
+        "status": {
+          "title": "Holatlar chatda",
+          "text": "Mehmon buyurtma holatini chatda kuzatadi. «Jamoa» orqali yetkazilsa, holatni kuryer yangilaydi."
+        },
+        "key": {
+          "title": "Ulash uchun nima kerak",
+          "text": "Diler orqali 640390001 kodli Nyambot WS interfeysi litsenziyasini ol. White Server’dagi obyekt kodi kerak.",
+          "link": "To‘lov, yetkazib berish va integratsiyalar"
+        },
+        "tableQr": {
+          "title": "Stol buyurtmalari R-Keeper’da",
+          "text": "Zal moduli buyurtma va bandlarni R-Keeper kassasiga yuboradi.",
+          "link": "«Zalda ishlash» moduli"
+        }
+      },
+      "guide": "R-Keeper’ni bosqichma-bosqich ulash",
+      "faq": [
+        {
+          "question": "r_k Delivery shartmi?",
+          "answer": "Yo‘q. «Jamoa» ilovasida o‘z kuryerlaring yoki ulangan xizmat bilan ishlash mumkin."
+        },
+        {
+          "question": "Diler litsenziyasi sozlashga kiradimi?",
+          "answer": "Nyambot’ni bepul sozlaymiz. R-Keeper integratsiya litsenziyasini dilerdan alohida olasan."
+        }
+      ]
+    }
+  }
+}

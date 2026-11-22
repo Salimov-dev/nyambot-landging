@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { LINKS } from "@/config/links.config";
-import { LANDING_FROM_PARAM, reachGoal } from "@/config/metrika";
+import { landingLaunchHref, reachGoal } from "@/config/metrika";
 import styles from "./landing-page.module.css";
 
 const CTA_TEXT = {
@@ -22,26 +23,25 @@ const CTA_TEXT = {
 type IProps = {
   /** Slug страницы («rabota-s-zalom») — в цели и в адрес `/zapusk`; нет — без него. */
   page: string | null;
+  localized?: boolean;
 };
 
 /** Кнопки посадочной страницы: те же цели Метрики, что на главной, плюс
  *  страница — иначе конверсии этих страниц не отличить друг от друга. */
-export function LandingPageCta({ page }: IProps) {
+export function LandingPageCta({ page, localized = false }: IProps) {
+  const { t } = useTranslation("landing");
   const pageParam = page ? { page } : {};
-  const zapuskHref = page
-    ? `${LINKS.pages.zapusk}?${LANDING_FROM_PARAM}=${page}`
-    : LINKS.pages.zapusk;
   return (
     <div className={styles.ctaBlock}>
       <div className={styles.ctaRow}>
         <Link
-          href={zapuskHref}
+          href={landingLaunchHref(page)}
           className={styles.primaryBtn}
           onClick={() =>
             reachGoal("click_trial", { to: "zapusk", ...pageParam })
           }
         >
-          {CTA_TEXT.primary}
+          {localized ? t("hero.cta") : CTA_TEXT.primary}
         </Link>
         <a
           href={LINKS.demo.fromLanding.max}
@@ -50,7 +50,7 @@ export function LandingPageCta({ page }: IProps) {
           className={styles.secondaryBtn}
           onClick={() => reachGoal("click_max_demo", pageParam)}
         >
-          {CTA_TEXT.demoMax}
+          {localized ? t("detail.ui.demo_max") : CTA_TEXT.demoMax}
         </a>
         <a
           href={LINKS.demo.fromLanding.telegram}
@@ -59,16 +59,18 @@ export function LandingPageCta({ page }: IProps) {
           className={styles.secondaryBtn}
           onClick={() => reachGoal("click_tg_bot", pageParam)}
         >
-          {CTA_TEXT.demoTelegram}
+          {localized ? t("detail.ui.demo_telegram") : CTA_TEXT.demoTelegram}
         </a>
         <Link href="/" className={styles.tertiaryBtn}>
-          {CTA_TEXT.home}
+          {localized ? t("solutions.items.features.title") : CTA_TEXT.home}
           <span className={styles.tertiaryArrow} aria-hidden="true">
             →
           </span>
         </Link>
       </div>
-      <p className={styles.trial}>{CTA_TEXT.trial}</p>
+      <p className={styles.trial}>
+        {localized ? t("hero.trial") : CTA_TEXT.trial}
+      </p>
     </div>
   );
 }

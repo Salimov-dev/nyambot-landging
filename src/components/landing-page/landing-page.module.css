@@ -41,6 +41,7 @@
 }
 
 .header {
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -60,6 +61,13 @@
   color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .footerLink:hover {
@@ -89,6 +97,13 @@
 .homeLink:hover {
   background: rgba(255, 140, 0, 0.16);
   border-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .headerActions .homeLink {
+    padding-inline: 8px;
+    white-space: normal;
+  }
 }
 
 /* Страница — две узкие части вокруг секций главной во всю ширину:

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { landingPageSlug, readLandingFrom } from "./metrika";
+import { landingLaunchHref, landingPageSlug, readLandingFrom } from "./metrika";
 
 /** Страница посадочной в целях Метрики и в `/zapusk?from=` (Руслан 25.10.2026). */
 describe("страница посадочной в целях Метрики", () => {
@@ -16,6 +16,16 @@ describe("страница посадочной в целях Метрики", (
   it("from читается из адреса /zapusk", () => {
     expect(readLandingFrom("?from=bron-stolov")).toBe("bron-stolov");
     expect(readLandingFrom("?utm_source=yandex&from=moduli")).toBe("moduli");
+  });
+
+  it("ссылка на запуск с посадочной сохраняет страницу для заявки", () => {
+    const page = landingPageSlug("/zakazy-v-max-i-telegram");
+    const href = landingLaunchHref(page);
+    expect(href).toBe("/zapusk?from=zakazy-v-max-i-telegram");
+    expect(readLandingFrom(new URL(href, "https://nyambot.ru").search)).toBe(
+      page,
+    );
+    expect(landingLaunchHref(null)).toBe("/zapusk");
   });
 
   it("кривое или пустое from — без страницы", () => {

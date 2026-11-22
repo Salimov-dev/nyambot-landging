@@ -23,6 +23,8 @@ import {
 import { LinkedText } from "./linked-text";
 import { PageScene } from "./page-scene";
 import { ModulePrice } from "./module-price";
+import { LINKS } from "@/config/links.config";
+import { landingLaunchHref } from "@/config/metrika";
 import styles from "./landing-page.module.css";
 
 const ICONS: Record<IBlockIcon, typeof ListIcon> = {
@@ -50,9 +52,13 @@ const ICONS: Record<IBlockIcon, typeof ListIcon> = {
 export function LandingBlock({
   block,
   index,
+  page,
+  modulePriceLabels,
 }: {
   block: ILandingPageBlock;
   index: number;
+  page: string | null;
+  modulePriceLabels?: { perMonth: string; term: string };
 }) {
   const Icon = ICONS[block.icon];
 
@@ -82,9 +88,18 @@ export function LandingBlock({
           ))}
         </ul>
       ) : null}
-      {block.module ? <ModulePrice module={block.module} /> : null}
+      {block.module ? (
+        <ModulePrice module={block.module} labels={modulePriceLabels} />
+      ) : null}
       {block.link ? (
-        <Link href={block.link.href} className={styles.blockLink}>
+        <Link
+          href={
+            block.link.href === LINKS.pages.zapusk
+              ? landingLaunchHref(page)
+              : block.link.href
+          }
+          className={styles.blockLink}
+        >
           {block.link.label} →
         </Link>
       ) : null}

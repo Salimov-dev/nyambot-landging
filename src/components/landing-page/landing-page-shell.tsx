@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { BRAND_CONFIG } from "@/config/brand.config";
 import { LINKS } from "@/config/links.config";
 import { StructuredData } from "@/components/common/structured-data/structured-data";
+import { LanguageSwitcher } from "@/components/ui/language-switcher/language-switcher";
 import styles from "./landing-page.module.css";
 
 const SHELL_TEXT = {
@@ -22,13 +23,22 @@ const SHELL_TEXT = {
 export function LandingPageShell({
   children,
   wide = false,
+  languageSwitcher = false,
+  translation = SHELL_TEXT,
+  lang,
 }: {
   children: ReactNode;
   /** Шире обычной посадочной: страница с формой рядом с текстом. */
   wide?: boolean;
+  languageSwitcher?: boolean;
+  translation?: { home: string; rights: string; legal: string };
+  lang?: string;
 }) {
   return (
-    <div className={wide ? `${styles.page} ${styles.pageWide}` : styles.page}>
+    <div
+      className={wide ? `${styles.page} ${styles.pageWide}` : styles.page}
+      lang={lang}
+    >
       <StructuredData />
       <div className={styles.glow} />
 
@@ -38,19 +48,23 @@ export function LandingPageShell({
         </Link>
         {/* Возврат на главную — кнопка со стрелкой, а не слово в углу:
             словом «Главная» его не замечали */}
-        <Link href="/" className={styles.homeLink}>
-          <span aria-hidden="true">←</span> {SHELL_TEXT.home}
-        </Link>
+        <div className={languageSwitcher ? styles.headerActions : undefined}>
+          <Link href="/" className={styles.homeLink}>
+            <span aria-hidden="true">←</span> {translation.home}
+          </Link>
+          {languageSwitcher ? <LanguageSwitcher /> : null}
+        </div>
       </header>
 
       {children}
 
       <footer className={styles.footer}>
         <span>
-          © {new Date().getFullYear()} {BRAND_CONFIG.name} · {SHELL_TEXT.rights}
+          © {new Date().getFullYear()} {BRAND_CONFIG.name} ·{" "}
+          {translation.rights}
         </span>
         <Link href={LINKS.legal.offer} className={styles.footerLink}>
-          {SHELL_TEXT.legal}
+          {translation.legal}
         </Link>
       </footer>
     </div>

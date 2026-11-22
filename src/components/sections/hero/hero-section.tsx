@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Button, Flex, Typography } from "antd";
 import { PhoneMockup } from "@/components/ui/phone-mockup/phone-mockup";
 import { LINKS } from "@/config/links.config";
 import { reachGoal } from "@/config/metrika";
+import { useHasTranslation } from "@/hooks/use-has-translation.hook";
 import { theme } from "@/config/theme";
 import {
   getSkolkovoLogo,
@@ -19,8 +21,23 @@ import styles from "./hero-section.module.css";
 
 const { Title, Text } = Typography;
 
+const SCENARIOS = [
+  {
+    id: "messengers",
+    href: LINKS.pages.messengers,
+    label: "hero.scenarios.messengers",
+  },
+  {
+    id: "ownChannels",
+    href: LINKS.pages.ownChannels,
+    label: "hero.scenarios.delivery",
+  },
+  { id: "hall", href: LINKS.pages.hall, label: "hero.scenarios.hall" },
+] as const;
+
 export function HeroSection() {
   const { t, i18n } = useTranslation("landing");
+  const hasScenarios = useHasTranslation("hero.scenarios.messengers");
   const videoRef = useRef<HTMLVideoElement>(null);
   const titleParts = splitAccent(t("hero.title"));
   const skolkovoLogo = getSkolkovoLogo(
@@ -127,6 +144,23 @@ export function HeroSection() {
                 </Button>
               </Flex>
             </div>
+
+            {hasScenarios ? (
+              <nav className={styles.scenarios} aria-label={t("nav.solutions")}>
+                {SCENARIOS.map(({ id, href, label }) => (
+                  <Link
+                    key={id}
+                    href={href}
+                    onClick={() =>
+                      reachGoal("click_solution", { page: id, from: "hero" })
+                    }
+                  >
+                    {t(label)}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
 
             <div>
               <Flex gap={10} wrap className={styles.pills}>

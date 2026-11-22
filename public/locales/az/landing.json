@@ -60,12 +60,17 @@
     "alt": "«Skolkovo» layihəsinin iştirakçısı"
   },
   "hero": {
-    "title": "Sifarişlər və yemək çatdırılması <em>MAX&nbsp;və&nbsp;Telegram-da</em>&nbsp;— hər messencerdə bütün şəbəkəyə bir botla",
-    "subtitle": "Bir nöqtə üçün və bütün şəbəkə üçün: kafelər, restoranlar, çörək evləri, çatdırılma. Qonaq bazası, sifariş tarixi və ballar hər iki messencerdə ortaqdır, menyu, qiymətlər və çatdırılma zonası isə hər nöqtənin özünəməxsusdur",
+    "title": "Kafe və restoranlar üçün sifarişlər <em>MAX&nbsp;və&nbsp;Telegram-da</em>",
+    "subtitle": "Qonaqlar menyundan çatdırılma və gəlib götürmə sifarişi verir. Hər iki messencerdən sifarişləri bir məkana və ya bütün şəbəkəyə bir sistemdə qəbul edirsən.",
     "cta": "Sənin yerinə pulsuz işə salarıq",
     "ctaSecondary": "Demoya bax",
     "trial": "Qiymətlər açıqdır · sifarişdən faiz yoxdur · masalarda QR-kod",
-    "hall": "Zalda — masadan QR ilə sifariş, birbaşa kassaya"
+    "hall": "Zalda — masadan QR ilə sifariş, birbaşa kassaya",
+    "scenarios": {
+      "messengers": "Sifariş botu",
+      "delivery": "Öz çatdırılman",
+      "hall": "Masadan QR-sifariş"
+    }
   },
   "freeReview": {
     "title": "Açar təhvil işə salma — pulsuz",

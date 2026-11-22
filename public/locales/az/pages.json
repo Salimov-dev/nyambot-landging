@@ -1,0 +1,308 @@
+{
+  "ui": {
+    "home": "Ana səhifə",
+    "faq": "Tez-tez verilən suallar",
+    "guide": "Quraşdırma təlimatı",
+    "more": "Ətraflı",
+    "demo_max": "MAX-da demo",
+    "demo_telegram": "Telegram-da demo"
+  },
+  "pages": {
+    "zakazy-v-max-i-telegram": {
+      "label": "Messencerlərdə sifarişlər",
+      "heading": "Restoranlar üçün MAX və Telegram sifariş botu",
+      "lead": "Qonaq menyunu açır, çatdırılma və ya gəlib götürməni seçir və messencerdə ödəyir. Sifarişi əməkdaşların, yaxud qoşulmuş iiko və ya R-Keeper kassası alır. Menyu və botları ödənişsiz quraşdırırıq.",
+      "blocks": {
+        "menuScroll": {
+          "title": "Qonaq necə sifariş verir",
+          "text": "MAX-da menyu botdan, Telegram-da isə mini tətbiqdən açılır. Qonaq yeməkləri və təhvil üsulunu seçir. Telefon nömrəsi sifarişi rəsmiləşdirərkən tələb olunur."
+        },
+        "qrScan": {
+          "title": "Bir QR-kodla menyu",
+          "text": "Kodu zalda və ya qablaşdırmada yerləşdir. Qonaq MAX və ya Telegram seçərək menyunu açır.",
+          "link": "İki messencer üçün bir QR-kod"
+        },
+        "dashboard": {
+          "title": "Sifariş hara gəlir",
+          "text": "Əməkdaşlar sifarişi «Komanda» tətbiqində görür. iiko və ya R-Keeper qoşulubsa, məhsullar və qeydlər kassaya gəlir. Qonaq statusu söhbətdə görür.",
+          "link": "Sifarişləri iiko-ya göndər"
+        },
+        "merge": {
+          "title": "Ortaq qonaq bazası",
+          "text": "Telefon nömrəsi eyni qonağın hər iki messencerdə sifariş tarixçəsini və eyni proqramın ballarını birləşdirir."
+        },
+        "delivery": {
+          "title": "Çatdırılma üsulunu seç",
+          "text": "Öz kuryerlərindən və ya Yandex Delivery-dən istifadə et. iiko ilə çatdırılmanı kassa idarə edir. R-Keeper ilə Nyambot və ya r_k Delivery seçə bilərsən.",
+          "link": "R-Keeper ilə sifariş və çatdırılma"
+        },
+        "retention": {
+          "title": "Sabit abunə",
+          "text": "Nyambot birbaşa sifarişdən faiz tutmur. Qonaq növbəti dəfə menyunu söhbətdən aça bilər.",
+          "link": "Öz çatdırılma tətbiqin"
+        },
+        "together": {
+          "title": "İşə başlamağa kömək edirik",
+          "text": "Botları və menyunu hazırlayır, kassanın və ödənişin qoşulmasına kömək edirik. Açılışdan əvvəl sifarişi birlikdə yoxlayırıq.",
+          "link": "Ödənişsiz quraşdırma üçün müraciət"
+        }
+      },
+      "guide": "Nyambot ilə ilk addımlar",
+      "faq": [
+        {
+          "question": "Kassa mütləqdirmi?",
+          "answer": "Xeyr. Nyambot menyu və sifarişləri müstəqil idarə edir. iiko və ya R-Keeper qoşulanda sifariş kassaya göndərilir."
+        },
+        {
+          "question": "Masadan sifariş mümkündürmü?",
+          "answer": "Bəli. Zal modulu iiko və ya R-Keeper ilə işləyir. Hər masanın öz QR-kodu olur."
+        },
+        {
+          "question": "Lisenziya nə vaxt ödənilir?",
+          "answer": "Quraşdırma ödənişsizdir. Lisenziya açılış tarixindən hesablanır. İlk 14 gündə işi yoxlaya və hesabı ödəyə bilərsən."
+        }
+      ]
+    },
+    "sayt-ili-prilozhenie": {
+      "label": "Öz çatdırılma kanalın",
+      "heading": "Kafe və restoran üçün öz çatdırılma tətbiqin",
+      "lead": "Qonaqlar MAX və Telegram-da sənin menyundan çatdırılma və gəlib götürmə sifarişi verir. Komanda sifarişi görür, qonaq söhbətdə statusu izləyir.",
+      "blocks": {
+        "qrScan": {
+          "title": "Keçiddən və ya QR-koddan menyuya",
+          "text": "Menyu keçidini saytda, sosial şəbəkədə və ya qablaşdırmada paylaş. Qonaq messenceri seçir və sənin menyunu açır.",
+          "link": "Sifariş botu necə işləyir"
+        },
+        "menuScroll": {
+          "title": "Səbətdən mətbəxə",
+          "text": "Sifariş «Komanda» tətbiqində görünür. iiko və ya R-Keeper qoşulubsa, sifariş kassaya gedir.",
+          "link": "«Komanda»da mətbəx və kuryerlər"
+        },
+        "promoCode": {
+          "title": "Kampaniyalar, ballar və promo kodlar",
+          "text": "Qonaq səbətdə mövcud təklifləri görür. iiko ilə iikoCard, R-Keeper ilə NyamClub və ya r_k Friends işləyə bilər."
+        },
+        "cardPay": {
+          "title": "Ödəniş və kuryer",
+          "text": "Onlayn ödəniş sənin hesabına daxil olur. Öz kuryerini və ya qoşulmuş xidməti seç. iiko ilə çatdırılmanı kassa idarə edir."
+        },
+        "chat": {
+          "title": "Çatdırılmadan növbəti sifarişə",
+          "text": "Qonaq statusları söhbətdə alır və menyuya qayıda bilir. Qablaşdırmadakı QR kod birbaşa sifarişə aparır."
+        },
+        "retention": {
+          "title": "Sifarişdən faizsiz abunə",
+          "text": "Nyambot abunəsi sabitdir. Ödəniş və çatdırılma xərcləri xidmət təminatçılarının şərtlərinə görə hesablanır.",
+          "link": "Nyambot tarifləri"
+        },
+        "together": {
+          "title": "Birlikdə quraşdırırıq",
+          "text": "Menyu, botlar, kassa və ödəniş qoşulur. Çatdırılma zonalarını və qiymətlərini kabinetdə yarat. Birlikdə sifarişi yoxlayırıq.",
+          "link": "Ödənişsiz quraşdırma"
+        },
+        "site": {
+          "title": "Mövcud saytın qalır",
+          "text": "Qonaqların yenidən sifariş verməsi üçün mövcud sayta botun keçidini əlavə et."
+        },
+        "chooser": {
+          "title": "Bütün kanallar üçün bir kod",
+          "text": "Bir seçim səhifəsində MAX, Telegram, mövcud sayt və ya tətbiq göstərilə bilər.",
+          "link": "Bütün kanallar üçün bir QR-kod"
+        }
+      },
+      "guide": "Nyambot kömək mərkəzi",
+      "faq": [
+        {
+          "question": "Qonaq ayrıca tətbiq yükləyirmi?",
+          "answer": "Xeyr. Menyu messencerdə açılır. Telefon nömrəsi sifarişi rəsmiləşdirərkən soruşulur."
+        },
+        {
+          "question": "Qiymət necə müəyyən olunur?",
+          "answer": "Quraşdırma ödənişsizdir. Lisenziya açılışdan hesablanır. Tarifləri ana səhifədə görmək olar."
+        }
+      ]
+    },
+    "rabota-s-zalom": {
+      "label": "Zalla iş",
+      "heading": "Masadan QR-kodla sifariş",
+      "lead": "Qonaq MAX və ya Telegram-da menyunu açır və sifarişi birbaşa iiko və ya R-Keeper kassasındakı masaya göndərir. Botda masa da bron etmək olar.",
+      "blocks": {
+        "tableQr": {
+          "title": "Masadakı QR-koddan kassaya",
+          "text": "Hər masa üçün ayrıca kod çap et. Qonaq menyunu açır, masa nömrəsini görür və sifariş verir. Sifariş kassada həmin masaya düşür.",
+          "link": "Elektron QR-menyu"
+        },
+        "waiter": {
+          "title": "Əməkdaş masa nömrəsini görür",
+          "text": "Ofisiant yeməyi hara aparacağını bilir. İcazə verildikdə qonaq onlayn və ya ofisianta ödəyir."
+        },
+        "callWaiter": {
+          "title": "Ofisiantı çağır və ya hesabı istə",
+          "text": "Qonaq sorğunu menyudan göndərir. Növbə rəhbəri masa nömrəsini alır."
+        },
+        "booking": {
+          "title": "Zəng etmədən masa bronu",
+          "text": "Qonaq MAX və ya Telegram-da tarix, saat və qonaq sayını seçir. Bron kassada görünür.",
+          "link": "Onlayn masa bronu"
+        },
+        "status": {
+          "title": "Bron bildirişləri",
+          "text": "Təsdiq, dəyişiklik və xatırlatma söhbətə gəlir. Bronları mini tətbiqdə görmək olar."
+        },
+        "prices": {
+          "title": "Məkan üzrə modul",
+          "text": "Zal modulu Nyambot lisenziyası və qoşulmuş iiko və ya R-Keeper tələb edir. Bir məkandan başlamaq olar.",
+          "link": "Modullar və qiymətlər"
+        }
+      },
+      "guide": "Zal modulunu necə qoşmaq olar",
+      "faq": [
+        {
+          "question": "Qonaqlar ayrıca sifariş verə bilərmi?",
+          "answer": "Bəli. Eyni QR-koddan ayrı sifarişlər eyni masaya göndərilir."
+        },
+        {
+          "question": "Modul necə ödənilir?",
+          "answer": "Modul hər məkan üçün ayrıca qoşulur. Qiyməti bu səhifədə, lisenziya qiymətini tariflərdə görmək olar."
+        }
+      ]
+    },
+    "elektronnoe-menyu": {
+      "label": "Elektron menyu",
+      "heading": "Kafe və restoran üçün elektron QR-menyu",
+      "lead": "Qonaq MAX və ya Telegram-da yeməklərin şəkillərini, tərkibini və qiymətlərini görür. Menyu kabinetdən və ya qoşulmuş kassadan yenilənir.",
+      "blocks": {
+        "menuScroll": {
+          "title": "Aktual yeməklər və qiymətlər",
+          "text": "iiko və ya R-Keeper menyunu və mövcudluğu göndərir. Kassasız menyunu Nyambot kabinetində redaktə et."
+        },
+        "orderIn": {
+          "title": "Menyuya sifariş əlavə et",
+          "text": "Ümumi QR-kod çatdırılma və gəlib götürmə üçün menyunu açır. Masa kodu sifarişi iiko və ya R-Keeper-də düzgün masaya göndərir.",
+          "link": "Masadan QR-sifariş necə işləyir"
+        },
+        "cardPay": {
+          "title": "Menyudan ödəniş",
+          "text": "Qonaq onlayn ödəyə bilər. Ofisianta ödənişi aktiv etsən, gedişdə ödəmək də mümkündür."
+        },
+        "callWaiter": {
+          "title": "Qonaq evdən də sifariş edə bilir",
+          "text": "Sifariş statusu söhbətə gəlir. Qonaq həmin botdan çatdırılma və ya gəlib götürmə sifarişi verə bilər."
+        },
+        "tableQr": {
+          "title": "Hər masanın QR-kodu",
+          "text": "Masa kodlarını kabinetdən çap et. Ümumi kod qablaşdırma və reklam üçün uyğundur.",
+          "link": "MAX və Telegram üçün ümumi QR-kod"
+        },
+        "waiter": {
+          "title": "Masa sifarişi və bron",
+          "text": "Hər ikisi iiko və ya R-Keeper qoşulan məkanlar üçün zal moduluna daxildir.",
+          "link": "Zal modulu"
+        }
+      },
+      "guide": "Masalar üçün QR-kodu çap et və quraşdır",
+      "faq": [
+        {
+          "question": "QR yalnız menyunu aça bilərmi?",
+          "answer": "Bəli. MAX və Telegram demosunda menyunu görmək olar. Konkret masaya sifariş üçün zal modulu və kassa tələb olunur."
+        },
+        {
+          "question": "Kodların fərqi nədir?",
+          "answer": "Ümumi kod məkanın menyusunu açır. Masa kodu sifarişin aid olduğu masanı müəyyən edir."
+        }
+      ]
+    },
+    "iiko": {
+      "label": "iiko inteqrasiyası",
+      "heading": "MAX və Telegram sifarişləri iiko kassasına gəlir",
+      "lead": "Hər iki messencerdən çatdırılma və gəlib götürmə sifarişlərini qəbul et. iiko onları digər sifarişlərlə birlikdə göstərir.",
+      "blocks": {
+        "sync": {
+          "title": "Menyu və mövcudluq kassadan gəlir",
+          "text": "Xarici menyu, qiymətlər, əlavələr və mövcudluq barədə məlumat iiko-dan gəlir."
+        },
+        "orderIn": {
+          "title": "Sifariş iiko-ya necə gəlir",
+          "text": "Qonaq MAX-da çatdırılma, Telegram-da gəlib götürmə vaxtı seçə bilər. Hər iki sifariş iiko-ya gəlir. Kassa onlayn ödənişdən əvvəl məbləği təsdiqləyir.",
+          "link": "Qonaq hər iki messencerdə necə sifariş verir"
+        },
+        "posPromo": {
+          "title": "Endirimləri iiko hesablayır",
+          "text": "iikoCard qoşulubsa, qonaq tətbiqdə mövcud endirimləri və balları görür."
+        },
+        "key": {
+          "title": "Qoşulmaq üçün nə lazımdır",
+          "text": "iikoWeb API açarını və xarici menyunu hazırla. Quraşdırmada kömək edirik.",
+          "link": "Ödəniş, çatdırılma və inteqrasiyalar"
+        },
+        "tableQr": {
+          "title": "Masa sifarişləri iiko-da",
+          "text": "Zal modulu ilə sifariş və bron düzgün masaya gəlir.",
+          "link": "Zal modulu"
+        }
+      },
+      "guide": "iiko-nu addım-addım qoş",
+      "faq": [
+        {
+          "question": "Kassanı və menyunu dəyişməliyəm?",
+          "answer": "Xeyr. Xarici menyu iiko-dan gəlir və mövcudluq sinxronlaşır."
+        },
+        {
+          "question": "Çatdırılmanı kim idarə edir?",
+          "answer": "Çatdırılmanı mövcud iiko prosesi ilə idarə edirsən. Qonaqlar hər iki messencerdən sifariş edə bilər."
+        }
+      ]
+    },
+    "rkeeper": {
+      "label": "R-Keeper inteqrasiyası",
+      "heading": "MAX və Telegram sifarişləri R-Keeper kassasına gəlir",
+      "lead": "Çatdırılma və gəlib götürmə sifarişləri hər iki messencerdən məhsullar və çatdırılma məlumatları ilə kassaya gedir.",
+      "blocks": {
+        "sync": {
+          "title": "Menyu və mövcudluq kassadan gəlir",
+          "text": "R-Keeper menyunu, qiymətləri və əlavələri göndərir. Mövcud olmayan yeməyi qonaq səbətə əlavə edə bilmir."
+        },
+        "cardPay": {
+          "title": "Sifariş R-Keeper-ə necə gəlir",
+          "text": "Qonaq MAX-da çatdırılma və ya Telegram-da gəlib götürmə sifarişi verir. Kassir hər ikisini R-Keeper-də görür. Ödəniş sənin hesabına gəlir.",
+          "link": "Qonaq hər iki messencerdə necə sifariş verir"
+        },
+        "courier": {
+          "title": "Öz kuryerlərin və ya r_k Delivery",
+          "text": "«Komanda» tətbiqində öz kuryerlərindən, qoşulmuş xidmətdən və ya r_k Delivery-dən istifadə et. Sifarişi kassir bağlayır.",
+          "link": "«Komanda» tətbiqi"
+        },
+        "receiptLines": {
+          "title": "NyamClub və ya r_k Friends",
+          "text": "Uyğun loyallıq proqramını seç. Qonaq uyğun kampaniya, promo kod və balları sifarişdə görür.",
+          "link": "Loyallıq proqramları"
+        },
+        "status": {
+          "title": "Statuslar söhbətə gəlir",
+          "text": "Qonaq sifarişin vəziyyətini messencerdə görür. «Komanda» ilə çatdırılmada statusu kuryer yeniləyir."
+        },
+        "key": {
+          "title": "Qoşulmaq üçün nə lazımdır",
+          "text": "Dilerdən 640390001 kodlu Nyambot WS interfeys lisenziyasını al. White Server-də obyekt kodunu hazırla.",
+          "link": "Ödəniş, çatdırılma və inteqrasiyalar"
+        },
+        "tableQr": {
+          "title": "Masa sifarişləri R-Keeper-də",
+          "text": "Zal modulu ilə sifarişlər və bronlar R-Keeper kassasına gəlir.",
+          "link": "Zal modulu"
+        }
+      },
+      "guide": "R-Keeper-i addım-addım qoş",
+      "faq": [
+        {
+          "question": "r_k Delivery mütləqdirmi?",
+          "answer": "Xeyr. «Komanda»da öz kuryerlərin və qoşulmuş xidmətlə işləyə bilərsən."
+        },
+        {
+          "question": "Dilerin lisenziyası quraşdırmaya daxildirmi?",
+          "answer": "Nyambot quraşdırması ödənişsizdir. R-Keeper inteqrasiyasının lisenziyasını dilerdən ayrıca alırsan."
+        }
+      ]
+    }
+  }
+}

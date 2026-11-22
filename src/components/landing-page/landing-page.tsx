@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslation } from "react-i18next";
 import { typograph } from "@/lib/typography/typograph";
 import {
   isPhoneVisual,
@@ -12,6 +15,11 @@ import { DemoQrBlock } from "@/components/sections/try-demo/demo-qr-block";
 import { landingPageSlug } from "@/config/metrika";
 import { LandingPageCta } from "./landing-page-cta";
 import { LandingPageShell } from "./landing-page-shell";
+import {
+  LOCALIZED_LANDING_PATHS,
+  type LandingPageTranslation,
+} from "@/config/landing-page-locales";
+import { hasOwnTranslation } from "@/hooks/use-has-translation.hook";
 import styles from "./landing-page.module.css";
 
 const PAGE_TEXT = {
@@ -31,7 +39,44 @@ type IProps = {
  * показаться человеку из выдачи, а стили Ant приезжают вместе с JS. Шапка и
  * подвал — общий каркас `LandingPageShell`.
  */
-export function LandingPage({ content }: IProps) {
+export function LandingPage({ content: source }: IProps) {
+  const { t, i18n } = useTranslation("landing");
+  const page = landingPageSlug(source.path);
+  const languageSwitcher = LOCALIZED_LANDING_PATHS.some(
+    (path) => path === source.path,
+  );
+  const translationKey = `detail.pages.${page}`;
+  const copy = hasOwnTranslation(i18n, `${translationKey}.heading`)
+    ? (t(translationKey, { returnObjects: true }) as LandingPageTranslation)
+    : null;
+  const content = copy
+    ? {
+        ...source,
+        label: copy.label,
+        heading: copy.heading,
+        lead: copy.lead,
+        blocks: source.blocks.map((block) => {
+          const translated =
+            block.scene && Object.hasOwn(copy.blocks, block.scene)
+              ? copy.blocks[block.scene]
+              : undefined;
+          if (!translated) return block;
+          return {
+            ...block,
+            title: translated.title,
+            text: translated.text,
+            points: undefined,
+            link: block.link && {
+              ...block.link,
+              label: translated.link ?? t("detail.ui.more"),
+            },
+          };
+        }),
+        notNeeded: undefined,
+        faq: copy.faq,
+        guide: { ...source.guide, label: copy.guide },
+      }
+    : source;
   /* Разметка вопросов — за расширенным сниппетом в выдаче. Берётся из тех же
      текстов, что видит человек: расхождение поисковики считают обманом. */
   const faqSchema = {
@@ -47,7 +92,19 @@ export function LandingPage({ content }: IProps) {
   const phoneVisual = content.visual && isPhoneVisual(content.visual);
 
   return (
-    <LandingPageShell>
+    <LandingPageShell
+      languageSwitcher={languageSwitcher}
+      lang={copy ? i18n.resolvedLanguage : undefined}
+      translation={
+        copy
+          ? {
+              home: t("detail.ui.home"),
+              rights: t("footer.allRights"),
+              legal: t("footer.offer"),
+            }
+          : undefined
+      }
+    >
       <main className={styles.main}>
         {/* Живой первый экран (Руслан 06.10.2026): телефон — рядом с
             заголовком, широкий ролик — под кнопками */}
@@ -57,7 +114,7 @@ export function LandingPage({ content }: IProps) {
             <h1 className={styles.heading}>{typograph(content.heading)}</h1>
             <p className={styles.lead}>{typograph(content.lead)}</p>
 
-            <LandingPageCta page={landingPageSlug(content.path)} />
+            <LandingPageCta page={page} localized={Boolean(copy)} />
           </div>
           {phoneVisual && content.visual ? (
             <PageVisual visual={content.visual} />
@@ -74,7 +131,20 @@ export function LandingPage({ content }: IProps) {
 
         <div className={styles.blocks}>
           {content.blocks.map((block, index) => (
-            <LandingBlock key={block.title} block={block} index={index} />
+            <LandingBlock
+              key={block.title}
+              block={block}
+              index={index}
+              page={page}
+              modulePriceLabels={
+                copy
+                  ? {
+                      perMonth: t("pricing.modules.perMonth"),
+                      term: t("pricing.modules.term"),
+                    }
+                  : undefined
+              }
+            />
           ))}
         </div>
 
@@ -99,10 +169,12 @@ export function LandingPage({ content }: IProps) {
       <div className={`${styles.main} ${styles.mainTail}`}>
         {/* Бесплатный запуск — на каждой посадочной, как на главной: страница
             отвечает на запрос, а блок даёт следующий шаг (28.09.2026) */}
-        <FreeReviewSection embedded />
+        <FreeReviewSection embedded page={page} />
 
         <section className={styles.faq}>
-          <h2 className={styles.sectionTitle}>{PAGE_TEXT.faqTitle}</h2>
+          <h2 className={styles.sectionTitle}>
+            {copy ? t("detail.ui.faq") : PAGE_TEXT.faqTitle}
+          </h2>
           <div className={styles.faqList}>
             {content.faq.map((item) => (
               <div key={item.question} className={styles.faqItem}>
@@ -123,7 +195,9 @@ export function LandingPage({ content }: IProps) {
           rel="noopener noreferrer"
           className={styles.guideCard}
         >
-          <span className={styles.guideLabel}>{PAGE_TEXT.guideTitle}</span>
+          <span className={styles.guideLabel}>
+            {copy ? t("detail.ui.guide") : PAGE_TEXT.guideTitle}
+          </span>
           <span className={styles.guideText}>
             {typograph(content.guide.label)}
           </span>
@@ -132,7 +206,7 @@ export function LandingPage({ content }: IProps) {
           </span>
         </a>
 
-        <LandingPageCta page={landingPageSlug(content.path)} />
+        <LandingPageCta page={page} localized={Boolean(copy)} />
       </div>
 
       <script

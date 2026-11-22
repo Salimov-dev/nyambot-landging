@@ -1,4 +1,5 @@
 import { ANALYTICS_CONFIG } from "./analytics.config";
+import { LINKS } from "./links.config";
 
 declare global {
   interface Window {
@@ -70,6 +71,12 @@ export const landingPageSlug = (path: string): string | null => {
   const slug = path.replace(/^\/+/, "");
   return LANDING_PAGE_SLUG.test(slug) ? slug : null;
 };
+
+/** Адрес заявки сохраняет посадочную для цели после отправки формы. */
+export const landingLaunchHref = (page: string | null): string =>
+  page
+    ? `${LINKS.pages.zapusk}?${LANDING_FROM_PARAM}=${page}`
+    : LINKS.pages.zapusk;
 
 /** Откуда пришёл человек на `/zapusk`: `?from=…` из адреса, иначе `null`. */
 export const readLandingFrom = (search: string): string | null => {

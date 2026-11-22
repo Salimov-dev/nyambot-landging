@@ -238,6 +238,33 @@
   margin-bottom: 16px;
 }
 
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 16px;
+}
+
+.scenarios a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding-block: 3px;
+}
+
+.scenarios a:hover,
+.scenarios a:focus-visible {
+  color: var(--text-primary);
+}
+
+.scenarios span {
+  color: var(--accent);
+}
+
 /**
  * 🔴 Выравнивание текста задаём САМИ, не дожидаясь стилей antd.
  *
@@ -392,6 +419,7 @@
     max-width: 100%;
   }
   .ctaRow,
+  .scenarios,
   .pills {
     justify-content: center;
   }

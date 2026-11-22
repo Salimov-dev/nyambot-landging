@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
-import { LINKS } from "@/config/links.config";
-import { reachGoal } from "@/config/metrika";
+import { landingLaunchHref, reachGoal } from "@/config/metrika";
 import styles from "./free-review-section.module.css";
 
 type FreeReviewItem = { title: string; text: string };
@@ -24,9 +23,11 @@ type FreeReviewItem = { title: string; text: string };
  */
 export function FreeReviewSection({
   embedded = false,
+  page = null,
 }: {
   /** Внутри посадочной: у страницы свои поля, внешние отступы блоку не нужны. */
   embedded?: boolean;
+  page?: string | null;
 } = {}) {
   const { t } = useTranslation("landing");
   const { ref, isInView } = useScrollAnimation();
@@ -62,10 +63,14 @@ export function FreeReviewSection({
 
           <div className={styles.actions}>
             <Link
-              href={LINKS.pages.zapusk}
+              href={landingLaunchHref(page)}
               className={styles.button}
               onClick={() =>
-                reachGoal("click_trial", { to: "zapusk", from: "free_review" })
+                reachGoal("click_trial", {
+                  to: "zapusk",
+                  from: "free_review",
+                  ...(page ? { page } : {}),
+                })
               }
             >
               {t("freeReview.button")}
