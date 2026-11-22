@@ -114,7 +114,11 @@ export function LandingPage({ content: source }: IProps) {
             <h1 className={styles.heading}>{typograph(content.heading)}</h1>
             <p className={styles.lead}>{typograph(content.lead)}</p>
 
-            <LandingPageCta page={page} localized={Boolean(copy)} />
+            <LandingPageCta
+              page={page}
+              localized={Boolean(copy)}
+              compactHome={languageSwitcher}
+            />
           </div>
           {phoneVisual && content.visual ? (
             <PageVisual visual={content.visual} />

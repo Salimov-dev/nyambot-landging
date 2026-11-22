@@ -456,3 +456,30 @@
     margin-top: 8px;
   }
 }
+
+@media (max-width: 380px) and (max-height: 700px) {
+  .section {
+    padding-top: 76px;
+  }
+
+  .title {
+    margin-bottom: 12px !important;
+    font-size: 1.75rem !important;
+  }
+
+  .subtitle {
+    margin-bottom: 16px !important;
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .hallLine {
+    margin: -6px 0 12px;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .ctaRow {
+    row-gap: 8px !important;
+  }
+}

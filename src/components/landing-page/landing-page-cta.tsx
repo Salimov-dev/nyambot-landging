@@ -16,6 +16,7 @@ const CTA_TEXT = {
   /** Отсюда человек уходит смотреть продукт целиком: посадочная отвечает на
    *  один запрос, а тарифы, возможности и вопросы живут на главной. */
   home: "Все возможности Нямбота",
+  returnHome: "На главную",
   /** Условия под кнопками — те же, что пилюля первого экрана главной. */
   trial: "Цены открыты · без процента с заказа · QR-код на столах",
 } as const;
@@ -24,11 +25,16 @@ type IProps = {
   /** Slug страницы («rabota-s-zalom») — в цели и в адрес `/zapusk`; нет — без него. */
   page: string | null;
   localized?: boolean;
+  compactHome?: boolean;
 };
 
 /** Кнопки посадочной страницы: те же цели Метрики, что на главной, плюс
  *  страница — иначе конверсии этих страниц не отличить друг от друга. */
-export function LandingPageCta({ page, localized = false }: IProps) {
+export function LandingPageCta({
+  page,
+  localized = false,
+  compactHome = false,
+}: IProps) {
   const { t } = useTranslation("landing");
   const pageParam = page ? { page } : {};
   return (
@@ -62,9 +68,19 @@ export function LandingPageCta({ page, localized = false }: IProps) {
           {localized ? t("detail.ui.demo_telegram") : CTA_TEXT.demoTelegram}
         </a>
         <Link href="/" className={styles.tertiaryBtn}>
-          {localized ? t("solutions.items.features.title") : CTA_TEXT.home}
-          <span className={styles.tertiaryArrow} aria-hidden="true">
-            →
+          {compactHome && (
+            <span className={styles.homeCompact}>
+              <span className={styles.tertiaryArrow} aria-hidden="true">
+                ←
+              </span>
+              {localized ? t("detail.ui.home") : CTA_TEXT.returnHome}
+            </span>
+          )}
+          <span className={styles.homeDetails}>
+            {localized ? t("solutions.items.features.title") : CTA_TEXT.home}
+            <span className={styles.tertiaryArrow} aria-hidden="true">
+              →
+            </span>
           </span>
         </Link>
       </div>
