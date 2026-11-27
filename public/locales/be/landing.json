@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Нямбот у дзеянні",
+    "carousel": "карусель",
+    "previous": "Папярэдні ролік",
+    "next": "Наступны ролік",
+    "play": "Прайграць «{{title}}»",
+    "pause": "Прыпыніць «{{title}}»",
+    "select": "Выбраць «{{title}}»",
+    "fullscreen": "Адкрыць на ўвесь экран",
+    "close": "Закрыць поўнаэкранны рэжым",
+    "volume": "Гучнасць",
+    "seek": "Пазіцыя прайгравання",
+    "playError": "Памылка загрузкі. Націсні кнопку прайгравання яшчэ раз.",
+    "moreVideos": "Больш відэа і інфармацыі ў нашых сацсетках",
+    "videos": {
+      "overview": "Што такое Нямбот?",
+      "pos": "Інтэграцыі з iiko і R-Keeper",
+      "table-qr": "Заказ па QR за сталом",
+      "ai-search": "Пошук са ШІ і адказы гасцям",
+      "office-lunches": "Карпаратыўныя абеды адным рэйсам",
+      "guest-marketing": "Рассылкі і «Прапанова дня»",
+      "restaurant-chain": "Адзін бот на ўсю сетку"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",

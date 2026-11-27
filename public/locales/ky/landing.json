@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Нямбот иш жүзүндө",
+    "carousel": "карусель",
+    "previous": "Мурунку видео",
+    "next": "Кийинки видео",
+    "play": "«{{title}}» видеосун ойнотуу",
+    "pause": "«{{title}}» видеосун тындыруу",
+    "select": "«{{title}}» видеосун тандоо",
+    "fullscreen": "Толук экранда ачуу",
+    "close": "Толук экран режимин жабуу",
+    "volume": "Үндүн бийиктиги",
+    "seek": "Ойнотуу убактысы",
+    "playError": "Жүктөөдө ката кетти. Ойнотуу баскычын кайра бас.",
+    "moreVideos": "Социалдык тармактарда көбүрөөк видео жана маалымат бар",
+    "videos": {
+      "overview": "Нямбот деген эмне?",
+      "pos": "iiko жана R-Keeper менен интеграция",
+      "table-qr": "Столдо QR аркылуу буйрутма",
+      "ai-search": "ЖИ менен издөө жана чатта жооп берүү",
+      "office-lunches": "Кеңседеги түшкү тамактарды бир сапарда жеткирүү",
+      "guest-marketing": "Билдирүүлөр жана күндүн сунушу",
+      "restaurant-chain": "Бүт тармакка бир бот"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",

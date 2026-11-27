@@ -3,9 +3,16 @@ import styles from "./social-section.module.css";
 
 export function SocialSection() {
   return (
-    <section className={styles.section}>
+    <section id="social" className={styles.section} tabIndex={-1}>
       <div className={styles.inner}>
-        <SocialLinks />
+        <div className={styles.group}>
+          <span
+            className={styles.highlight}
+            aria-hidden="true"
+            data-social-highlight
+          />
+          <SocialLinks />
+        </div>
       </div>
     </section>
   );

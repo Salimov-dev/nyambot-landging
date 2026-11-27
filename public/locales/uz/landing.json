@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Nyambot amalda",
+    "carousel": "karusel",
+    "previous": "Oldingi video",
+    "next": "Keyingi video",
+    "play": "{{title}}ni ijro etish",
+    "pause": "{{title}}ni to‘xtatib turish",
+    "select": "{{title}}ni tanlash",
+    "fullscreen": "Butun ekranda ochish",
+    "close": "Butun ekran rejimini yopish",
+    "volume": "Ovoz balandligi",
+    "seek": "Ijro holati",
+    "playError": "Videoni yuklashda xato. Ijro tugmasini yana bos.",
+    "moreVideos": "Ijtimoiy tarmoqlarimizda ko‘proq video va yangiliklar",
+    "videos": {
+      "overview": "Nyambot nima?",
+      "pos": "iiko va R-Keeper integratsiyalari",
+      "table-qr": "Stol yonida QR orqali buyurtma",
+      "ai-search": "AI qidiruv va chatdagi javoblar",
+      "office-lunches": "Ofis tushliklari bir yetkazuvda",
+      "guest-marketing": "Xabarlar va kun taklifi",
+      "restaurant-chain": "Butun tarmoq uchun bitta bot"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",

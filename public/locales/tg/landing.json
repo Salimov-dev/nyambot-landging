@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Нямбот дар амал",
+    "carousel": "карусел",
+    "previous": "Видеои пешина",
+    "next": "Видеои навбатӣ",
+    "play": "Пахши «{{title}}»",
+    "pause": "Таваққуфи «{{title}}»",
+    "select": "Интихоби «{{title}}»",
+    "fullscreen": "Кушодан дар экрани пурра",
+    "close": "Пӯшидани ҳолати экрани пурра",
+    "volume": "Сатҳи садо",
+    "seek": "Мавқеи пахш",
+    "playError": "Хатои боркунӣ. Тугмаи пахшро боз зер кун.",
+    "moreVideos": "Видеову маълумоти бештар дар шабакаҳои иҷтимоии мо",
+    "videos": {
+      "overview": "Нямбот чист?",
+      "pos": "Ҳамгироӣ бо iiko ва R-Keeper",
+      "table-qr": "Фармоиш бо QR дар сари миз",
+      "ai-search": "Ҷустуҷӯ бо ИИ ва ҷавоб дар чат",
+      "office-lunches": "Нисфирӯзии идора дар як расондан",
+      "guest-marketing": "Паёмҳо ва пешниҳоди рӯз",
+      "restaurant-chain": "Як бот барои тамоми шабака"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",

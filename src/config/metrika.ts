@@ -25,6 +25,9 @@ export type MetrikaGoal =
   | "scroll_pricing"
   /** Уход на вынесенную страницу: параметр page — какая именно */
   | "click_solution"
+  // Шортсы на главной
+  | "shorts_video_start"
+  | "shorts_video_complete"
   // Глубина просмотра страницы
   | "scroll_25"
   | "scroll_50"

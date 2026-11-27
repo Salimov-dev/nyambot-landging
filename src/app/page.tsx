@@ -8,6 +8,7 @@ import { HeroSection } from "@/components/sections/hero/hero-section";
 import { KillerSection } from "@/components/sections/killer/killer-section";
 import { FreeReviewSection } from "@/components/sections/free-review/free-review-section";
 import { WhyNowSection } from "@/components/sections/why-now/why-now-section";
+import { ShortsSection } from "@/components/sections/shorts/shorts-section";
 import { VitrinaSection } from "@/components/sections/vitrina/vitrina-section";
 import { CompareSection } from "@/components/sections/compare/compare-section";
 import { IntegrationsSection } from "@/components/sections/integrations/integrations-section";
@@ -51,7 +52,8 @@ export default function LandingPage() {
       <main className="landing-main">
         {/* Порядок (Руслан 13.10.2026) — по вопросам, которые ресторатор задаёт
             себе по ходу чтения, чтобы картина сервиса складывалась по шагам:
-            А. Что это и зачем мне — Hero → «Почему сейчас» → «Для любого формата».
+            А. Что это и зачем мне — Hero → «Почему сейчас» → шортсы →
+               «Для любого формата».
             Б. Путь одного заказа — что видит гость («Витрина» с «попробуй сам»)
                → откуда он приходит → а ещё зал («Работа с залом», модуль: QR на
                столе и обычная бронь) → куда уходит
@@ -64,6 +66,9 @@ export default function LandingPage() {
             после пути заказа это повтор, страница /vozmozhnosti — в «Решениях» */}
         <HeroSection />
         <WhyNowSection />
+        <div>
+          <ShortsSection />
+        </div>
         <ForWhomSection />
         <VitrinaSection />
         <GuestsPathSection />

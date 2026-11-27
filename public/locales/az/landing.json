@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Nyambot iş başında",
+    "carousel": "karusel",
+    "previous": "Əvvəlki video",
+    "next": "Növbəti video",
+    "play": "«{{title}}» videosunu oynat",
+    "pause": "«{{title}}» videosunu dayandır",
+    "select": "«{{title}}» videosunu seç",
+    "fullscreen": "Tam ekranı aç",
+    "close": "Tam ekran rejimini bağla",
+    "volume": "Səs səviyyəsi",
+    "seek": "Oynatma mövqeyi",
+    "playError": "Yükləmə xətası. Oynatma düyməsini yenidən bas.",
+    "moreVideos": "Sosial şəbəkələrimizdə daha çox video və məlumat",
+    "videos": {
+      "overview": "Nyambot nədir?",
+      "pos": "iiko və R-Keeper inteqrasiyaları",
+      "table-qr": "Masada QR ilə sifariş",
+      "ai-search": "Süni intellektlə axtarış və çatda cavablar",
+      "office-lunches": "Ofis naharları bir çatdırılmada",
+      "guest-marketing": "Göndərişlər və günün təklifi",
+      "restaurant-chain": "Bütün şəbəkə üçün bir bot"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",

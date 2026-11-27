@@ -1,4 +1,28 @@
 {
+  "shorts": {
+    "title": "Nyambot in action",
+    "carousel": "carousel",
+    "previous": "Previous video",
+    "next": "Next video",
+    "play": "Play {{title}}",
+    "pause": "Pause {{title}}",
+    "select": "Select {{title}}",
+    "fullscreen": "Open fullscreen",
+    "close": "Close fullscreen",
+    "volume": "Volume",
+    "seek": "Playback position",
+    "playError": "The video failed to load. Tap play to try again.",
+    "moreVideos": "More videos and updates on our social channels",
+    "videos": {
+      "overview": "What is Nyambot?",
+      "pos": "iiko and R-Keeper integrations",
+      "table-qr": "Ordering at the table by QR",
+      "ai-search": "AI search and chat replies",
+      "office-lunches": "Office lunches in one delivery",
+      "guest-marketing": "Campaigns and offer of the day",
+      "restaurant-chain": "One bot for the whole chain"
+    }
+  },
   "corporateBlock": {
     "label": "Corporate lunches module",
     "title": "Individual employee lunches, delivered to the office together",
