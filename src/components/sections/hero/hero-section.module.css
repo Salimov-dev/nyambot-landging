@@ -418,6 +418,14 @@
   .subtitle {
     max-width: 100%;
   }
+  .hallLine {
+    display: block;
+  }
+  .hallLine svg {
+    display: inline-block;
+    margin-inline-end: 8px;
+    vertical-align: -3px;
+  }
   .ctaRow,
   .scenarios,
   .pills {
