@@ -274,9 +274,10 @@
 }
 
 .volumePopover {
+  --volume-popover-gap: 8px;
   position: absolute;
   z-index: 5;
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + var(--volume-popover-gap));
   left: 0;
   display: grid;
   width: 170px;
@@ -289,6 +290,13 @@
   color: #fff7ef;
   background: #191825;
   box-shadow: 0 8px 30px #0008;
+}
+
+.volumePopover::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--volume-popover-gap) + 1px);
 }
 
 .timeline input {

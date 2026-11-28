@@ -154,6 +154,7 @@ export function ShortsSection() {
   const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const volumeButtonRef = useRef<HTMLButtonElement>(null);
+  const volumePressedWithMouse = useRef(false);
   const volumeGraph = useRef<VolumeGraph | null>(null);
   const startedVideos = useRef(new Set<string>());
   const completedVideos = useRef(new Set<string>());
@@ -176,6 +177,16 @@ export function ShortsSection() {
     },
     [],
   );
+
+  useEffect(() => {
+    function pauseWhenHidden() {
+      if (document.hidden) videoRef.current?.pause();
+    }
+
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () =>
+      document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, []);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -296,7 +307,7 @@ export function ShortsSection() {
 
   function togglePlayback() {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || document.hidden) return;
     if (!video.paused) {
       video.pause();
       return;
@@ -492,7 +503,17 @@ export function ShortsSection() {
                                 setTime(event.currentTarget.currentTime)
                             : undefined
                         }
-                        onPlay={current ? () => setPlaying(true) : undefined}
+                        onPlay={
+                          current
+                            ? ({ currentTarget }) => {
+                                if (document.hidden) {
+                                  currentTarget.pause();
+                                  return;
+                                }
+                                setPlaying(true);
+                              }
+                            : undefined
+                        }
                         onPlaying={
                           current
                             ? () => {
@@ -577,6 +598,16 @@ export function ShortsSection() {
                 <div className={styles.timeline}>
                   <div
                     className={styles.sound}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setVolumeOpen(true);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (
+                        event.pointerType === "mouse" &&
+                        !event.currentTarget.querySelector(":focus-visible")
+                      )
+                        setVolumeOpen(false);
+                    }}
                     onBlur={(event) => {
                       if (!event.currentTarget.contains(event.relatedTarget))
                         setVolumeOpen(false);
@@ -589,7 +620,15 @@ export function ShortsSection() {
                       aria-expanded={volumeOpen}
                       aria-controls="shorts-volume"
                       aria-label={t("shorts.volume")}
-                      onClick={() => setVolumeOpen(!volumeOpen)}
+                      onPointerDown={(event) => {
+                        volumePressedWithMouse.current =
+                          event.pointerType === "mouse";
+                      }}
+                      onClick={(event) => {
+                        const mouseClick =
+                          event.detail > 0 && volumePressedWithMouse.current;
+                        setVolumeOpen((open) => mouseClick || !open);
+                      }}
                     >
                       {volume === 0 ? (
                         <MutedOutlined aria-hidden="true" />

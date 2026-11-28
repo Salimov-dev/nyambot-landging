@@ -35,6 +35,7 @@ export function CorporateSection() {
         >
           <Typography.Text className={styles.label}>
             {t("corporateBlock.label")}
+            <span className={styles.moduleTag}>{t("hallBlock.moduleTag")}</span>
           </Typography.Text>
           <Typography.Title level={2} className={styles.title}>
             {t("corporateBlock.title")}

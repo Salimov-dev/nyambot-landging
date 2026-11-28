@@ -24,7 +24,7 @@
     }
   },
   "corporateBlock": {
-    "label": "Corporate lunches module",
+    "label": "Korporativ naharlar",
     "title": "Individual employee lunches, delivered to the office together",
     "subtitle": "Everyone chooses and pays for their own meal. You pack individual orders and deliver the whole batch to the office.",
     "price": "{{price}} RUB per month per location · the complete module for your Nyambot license",
