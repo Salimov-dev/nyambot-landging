@@ -12,7 +12,7 @@ import { LandingBlock } from "./landing-block";
 import { HomeSections } from "./home-sections";
 import { FreeReviewSection } from "@/components/sections/free-review/free-review-section";
 import { DemoQrBlock } from "@/components/sections/try-demo/demo-qr-block";
-import { landingPageSlug } from "@/config/metrika";
+import { landingLaunchHref, landingPageSlug } from "@/config/metrika";
 import { LandingPageCta } from "./landing-page-cta";
 import { LandingPageShell } from "./landing-page-shell";
 import {
@@ -20,6 +20,14 @@ import {
   type LandingPageTranslation,
 } from "@/config/landing-page-locales";
 import { hasOwnTranslation } from "@/hooks/use-has-translation.hook";
+import {
+  LANDING_SCENARIOS,
+  SCENARIO_ID,
+  type ScenarioCopy,
+} from "@/config/landing-scenarios.config";
+import { ShortsSection } from "@/components/sections/shorts/shorts-section";
+import { LandingScenario } from "./landing-scenario";
+import scenarioStyles from "./landing-scenario.module.css";
 import styles from "./landing-page.module.css";
 
 const PAGE_TEXT = {
@@ -49,6 +57,14 @@ export function LandingPage({ content: source }: IProps) {
   const copy = hasOwnTranslation(i18n, `${translationKey}.heading`)
     ? (t(translationKey, { returnObjects: true }) as LandingPageTranslation)
     : null;
+  const scenario = LANDING_SCENARIOS[source.path];
+  const scenarioLanguage = copy ? "en" : "ru";
+  const scenarioCopy = scenario
+    ? (t(`scenarios.pages.${scenario.key}`, {
+        returnObjects: true,
+        lng: scenarioLanguage,
+      }) as ScenarioCopy)
+    : undefined;
   const content = copy
     ? {
         ...source,
@@ -94,6 +110,7 @@ export function LandingPage({ content: source }: IProps) {
   return (
     <LandingPageShell
       languageSwitcher={languageSwitcher}
+      blogLabel={scenario ? t("nav.blog") : undefined}
       lang={copy ? i18n.resolvedLanguage : undefined}
       translation={
         copy
@@ -119,6 +136,11 @@ export function LandingPage({ content: source }: IProps) {
               localized={Boolean(copy)}
               compactHome={languageSwitcher}
             />
+            {scenario ? (
+              <a className={scenarioStyles.jump} href={`#${SCENARIO_ID}`}>
+                {t("scenarios.jump", { lng: scenarioLanguage })}
+              </a>
+            ) : null}
           </div>
           {phoneVisual && content.visual ? (
             <PageVisual visual={content.visual} />
@@ -132,6 +154,17 @@ export function LandingPage({ content: source }: IProps) {
         {/* Страницы про общий QR-код и брендирование показывают сам код:
             навести телефон убедительнее любого описания */}
         {content.demoQr ? <DemoQrBlock showMore={false} inPage /> : null}
+
+        {scenario && scenarioCopy ? (
+          <LandingScenario
+            copy={scenarioCopy}
+            related={scenario.related}
+            calculator={scenario.calculator}
+            article={scenario.article}
+            launchUrl={landingLaunchHref(page)}
+            language={scenarioLanguage}
+          />
+        ) : null}
 
         <div className={styles.blocks}>
           {content.blocks.map((block, index) => (
@@ -168,6 +201,10 @@ export function LandingPage({ content: source }: IProps) {
 
       {content.homeSections?.length ? (
         <HomeSections sections={content.homeSections} />
+      ) : null}
+
+      {scenario ? (
+        <ShortsSection selection={scenario.shorts} page={page ?? undefined} />
       ) : null}
 
       <div className={`${styles.main} ${styles.mainTail}`}>

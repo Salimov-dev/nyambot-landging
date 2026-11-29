@@ -1,0 +1,226 @@
+.scenario {
+  margin: 0 0 36px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--accent-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, var(--accent-bg), transparent 75%),
+    var(--bg-section);
+  scroll-margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.scenario h2 {
+  max-width: 690px;
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3.8vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.024em;
+}
+
+.scenario h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.scenario p,
+.scenario dd {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.answer {
+  max-width: 710px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li,
+.options dl > div {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.steps h3,
+.options dt {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.steps p,
+.options dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.options,
+.calculator {
+  margin-top: 24px;
+}
+
+.options dl {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.options dl > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.45fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.note {
+  margin: 22px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+}
+
+.calculator {
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.calculator h3,
+.calculator p {
+  margin: 0 0 10px;
+}
+
+.inputs,
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inputs label {
+  display: grid;
+  align-content: end;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.inputs input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  background: var(--bg-section);
+  font: inherit;
+}
+
+.results {
+  margin: 16px 0 8px;
+}
+
+.results dt {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.results dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator .calculatorNote {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.actions,
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.actions {
+  margin-top: 22px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primary,
+.primary:visited {
+  border-color: #d26723;
+  color: #fff;
+  background: #a63c05;
+}
+
+.primary:hover,
+.primary:focus-visible {
+  color: #fff;
+  background: #b44708;
+}
+
+.secondary,
+.related a,
+.jump {
+  color: var(--accent);
+}
+
+.related {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.related a,
+.jump {
+  text-underline-offset: 3px;
+}
+
+.jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 660px) {
+  .steps,
+  .options dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .inputs,
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

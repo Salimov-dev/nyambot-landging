@@ -9,6 +9,11 @@ declare global {
 
 /** Идентификаторы целей Яндекс.Метрики */
 export type MetrikaGoal =
+  | "blog_open"
+  | "blog_article_open"
+  | "blog_article_read"
+  | "blog_demo_click"
+  | "blog_launch_click"
   // Конверсии: кнопка «Запустим за тебя бесплатно» и заявка на запуск.
   // Саморегистрация скрыта (17.10.2026) — цели регистрации, первого заказа и
   // оплаты лендинг не шлёт.

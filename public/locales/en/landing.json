@@ -72,6 +72,7 @@
     "menuLink": "QR menu with table ordering"
   },
   "nav": {
+    "blog": "Blog",
     "features": "Features",
     "solutions": "Solutions",
     "pricing": "Pricing",
@@ -155,8 +156,6 @@
   "benefits": {
     "label": "Features",
     "title": "Earn more from the same guests",
-    "subtitle": "Six things that drive revenue — the rest is on the features page",
-    "moreCta": "All features",
     "items": {
       "retention": {
         "title": "Repeat orders with no commission",
@@ -476,10 +475,6 @@
     "title": "Want to dig deeper?",
     "subtitle": "Separate pages on the topics people ask about most",
     "items": {
-      "features": {
-        "title": "All features",
-        "text": "Everything Nyambot can do: loyalty, dish builder, delivery, team, analytics"
-      },
       "hall": {
         "title": "Dine-in service",
         "text": "Guests scan the QR on the table and order themselves, no waiter needed — the order goes straight into iiko and R-Keeper. Plus table booking with no phone calls"

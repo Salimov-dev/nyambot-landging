@@ -4,9 +4,11 @@ import { landingPageTranslations } from "./landing-page-locales";
 
 // ru
 import ruLanding from "../../public/locales/ru/landing.json";
+import ruScenarios from "../../public/locales/ru/scenarios.json";
 
 // en
 import enLanding from "../../public/locales/en/landing.json";
+import enScenarios from "../../public/locales/en/scenarios.json";
 
 // uz
 import uzLanding from "../../public/locales/uz/landing.json";
@@ -36,13 +38,49 @@ export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: SupportedLanguage = "ru";
 
 const resources = {
-  ru: { landing: ruLanding },
-  en: { landing: { ...enLanding, detail: landingPageTranslations.en } },
-  uz: { landing: { ...uzLanding, detail: landingPageTranslations.uz } },
-  be: { landing: { ...beLanding, detail: landingPageTranslations.be } },
-  tg: { landing: { ...tgLanding, detail: landingPageTranslations.tg } },
-  ky: { landing: { ...kyLanding, detail: landingPageTranslations.ky } },
-  az: { landing: { ...azLanding, detail: landingPageTranslations.az } },
+  ru: { landing: { ...ruLanding, scenarios: ruScenarios } },
+  en: {
+    landing: {
+      ...enLanding,
+      detail: landingPageTranslations.en,
+      scenarios: enScenarios,
+    },
+  },
+  uz: {
+    landing: {
+      ...uzLanding,
+      detail: landingPageTranslations.uz,
+      scenarios: enScenarios,
+    },
+  },
+  be: {
+    landing: {
+      ...beLanding,
+      detail: landingPageTranslations.be,
+      scenarios: enScenarios,
+    },
+  },
+  tg: {
+    landing: {
+      ...tgLanding,
+      detail: landingPageTranslations.tg,
+      scenarios: enScenarios,
+    },
+  },
+  ky: {
+    landing: {
+      ...kyLanding,
+      detail: landingPageTranslations.ky,
+      scenarios: enScenarios,
+    },
+  },
+  az: {
+    landing: {
+      ...azLanding,
+      detail: landingPageTranslations.az,
+      scenarios: enScenarios,
+    },
+  },
 };
 
 /**

@@ -72,6 +72,7 @@
     "menuLink": "Masadan sifarişli QR menyu"
   },
   "nav": {
+    "blog": "Bloq",
     "features": "İmkanlar",
     "solutions": "Həllər",
     "pricing": "Tariflər",
@@ -155,8 +156,6 @@
   "benefits": {
     "label": "İmkanlar",
     "title": "Eyni qonaqlardan daha çox qazan",
-    "subtitle": "Gəlir gətirən altı şey — qalanı imkanlar səhifəsində",
-    "moreCta": "Bütün imkanlar",
     "items": {
       "retention": {
         "title": "Komissiyasız təkrar sifarişlər",
@@ -480,10 +479,6 @@
     "title": "Daha ətraflı anlamaq istəyirsənsə",
     "subtitle": "Ən çox soruşulan mövzular üzrə ayrıca səhifələr",
     "items": {
-      "features": {
-        "title": "Bütün imkanlar",
-        "text": "Nyambot tam olaraq nələri bacarır: loyallıq, yemək konstruktoru, çatdırılma, komanda, analitika"
-      },
       "hall": {
         "title": "Zalla iş",
         "text": "Qonaq masadakı QR-u skan edir və ofisiantsız özü sifariş verir — sifariş birbaşa iiko və R-Keeper kassasına. Üstəlik zəngsiz masa bronu"

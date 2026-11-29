@@ -14,6 +14,7 @@ describe("robots.txt", () => {
       "Clean-param: etext&ybaip",
       `Host: ${BRAND_CONFIG.siteUrl}`,
       `Sitemap: ${BRAND_CONFIG.siteUrl}/sitemap.xml`,
+      `Sitemap: ${BRAND_CONFIG.siteUrl}/blog/sitemap.xml`,
       "",
     ]);
   });

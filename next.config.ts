@@ -29,6 +29,9 @@ const assertBuildEnv = (): void => {
 const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   output: "standalone",
+  async redirects() {
+    return [{ source: "/vozmozhnosti", destination: "/", permanent: true }];
+  },
 };
 
 /** Next вызывает конфиг с фазой — по ней и отличается сборка от dev-сервера. */

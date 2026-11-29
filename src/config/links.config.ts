@@ -42,12 +42,12 @@ export const LINKS = {
 
   /** Посадочные страницы под поисковые запросы (тексты — landing-pages.config) */
   pages: {
+    blog: "/blog",
     iiko: "/iiko",
     rkeeper: "/rkeeper",
     /** Все интеграции разом: кассы, оплата, доставка */
     integrations: "/integracii",
     messengers: "/zakazy-v-max-i-telegram",
-    features: "/vozmozhnosti",
     faq: "/voprosy",
     network: "/set-i-franshiza",
     ownChannels: "/sayt-ili-prilozhenie",

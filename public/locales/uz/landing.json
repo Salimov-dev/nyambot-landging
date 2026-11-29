@@ -72,6 +72,7 @@
     "menuLink": "Stoldan buyurtmali QR menyu"
   },
   "nav": {
+    "blog": "Blog",
     "features": "Imkoniyatlar",
     "solutions": "Yechimlar",
     "pricing": "Tariflar",
@@ -155,8 +156,6 @@
   "benefits": {
     "label": "Imkoniyatlar",
     "title": "O'sha mehmonlardan ko'proq daromad ol",
-    "subtitle": "Tushum keltiradigan oltita narsa — qolgani imkoniyatlar sahifasida",
-    "moreCta": "Barcha imkoniyatlar",
     "items": {
       "retention": {
         "title": "Takroriy buyurtmalar komissiyasiz",
@@ -480,10 +479,6 @@
     "title": "Batafsilroq tushunmoqchi bo‘lsang",
     "subtitle": "Eng ko‘p so‘raladigan mavzular bo‘yicha alohida sahifalar",
     "items": {
-      "features": {
-        "title": "Barcha imkoniyatlar",
-        "text": "Nyambot nimalarni qila oladi: sodiqlik, taom konstruktori, yetkazib berish, jamoa, tahlil"
-      },
       "hall": {
         "title": "Zal bilan ishlash",
         "text": "Mehmon stoldagi QR'ni skanerlaydi va ofitsiantsiz oʻzi buyurtma beradi — buyurtma toʻgʻridan-toʻgʻri iiko va R-Keeper kassasiga. Yana qoʻngʻiroqsiz stol bron qilish"

@@ -23,10 +23,13 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { reachGoal } from "@/config/metrika";
-import { SHORTS } from "./shorts-section.config";
+import {
+  getShortVideo,
+  HOME_SHORTS,
+  type ShortSelection,
+} from "./shorts-section.config";
 import styles from "./shorts-section.module.css";
 
-const LAST_OFFSET = Math.floor(SHORTS.length / 2);
 const SWIPE_SLOP = 10;
 const SWIPE_DISTANCE = 44;
 const VIDEO_FADE = 260;
@@ -41,8 +44,8 @@ function watchedMost({ duration, played }: HTMLVideoElement) {
   return watched >= duration * COMPLETE_FRACTION;
 }
 
-function wrap(index: number) {
-  return (index + SHORTS.length) % SHORTS.length;
+function wrap(index: number, count: number) {
+  return (index + count) % count;
 }
 
 function clock(seconds: number) {
@@ -137,7 +140,12 @@ type VolumeGraph = {
   connected?: MediaElementAudioSourceNode;
 };
 
-export function ShortsSection() {
+type ShortsSectionProps = { selection?: ShortSelection; page?: string };
+
+export function ShortsSection({
+  selection = HOME_SHORTS,
+  page,
+}: ShortsSectionProps) {
   const { t } = useTranslation("landing");
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -162,7 +170,10 @@ export function ShortsSection() {
   const restoreFullscreenFocus = useRef(false);
   const swipe = useRef<Swipe | null>(null);
   const suppressClickUntil = useRef(0);
-  const selected = SHORTS[active];
+  const videos = selection.map(getShortVideo);
+  const count = videos.length;
+  const lastOffset = Math.floor(count / 2);
+  const selected = videos[active];
 
   useEffect(() => {
     if (leaving === null) return;
@@ -253,7 +264,7 @@ export function ShortsSection() {
   }
 
   function select(index: number) {
-    const next = wrap(index);
+    const next = wrap(index, count);
     if (next === active) return;
     videoRef.current?.pause();
     if (volumeGraph.current?.connected) {
@@ -454,8 +465,9 @@ export function ShortsSection() {
                 }
               }}
             >
-              {SHORTS.map((video, index) => {
-                const offset = wrap(index - active + LAST_OFFSET) - LAST_OFFSET;
+              {videos.map((video, index) => {
+                const offset =
+                  wrap(index - active + lastOffset, count) - lastOffset;
                 const current = offset === 0;
                 const hidden = Math.abs(offset) > 1;
                 const title = t(video.title);
@@ -521,6 +533,7 @@ export function ShortsSection() {
                                 startedVideos.current.add(video.id);
                                 reachGoal("shorts_video_start", {
                                   video_id: video.id,
+                                  ...(page ? { page } : {}),
                                 });
                               }
                             : undefined
@@ -539,6 +552,7 @@ export function ShortsSection() {
                                 completedVideos.current.add(video.id);
                                 reachGoal("shorts_video_complete", {
                                   video_id: video.id,
+                                  ...(page ? { page } : {}),
                                 });
                               }
                             : undefined
@@ -674,14 +688,16 @@ export function ShortsSection() {
                 </div>
               )}
               <div className={styles.navigation}>
-                <button
-                  type="button"
-                  className={styles.iconButton}
-                  aria-label={t("shorts.previous")}
-                  onClick={() => select(active - 1)}
-                >
-                  <LeftOutlined aria-hidden="true" />
-                </button>
+                {count > 1 ? (
+                  <button
+                    type="button"
+                    className={styles.iconButton}
+                    aria-label={t("shorts.previous")}
+                    onClick={() => select(active - 1)}
+                  >
+                    <LeftOutlined aria-hidden="true" />
+                  </button>
+                ) : null}
                 <div
                   aria-live="polite"
                   aria-atomic="true"
@@ -690,18 +706,22 @@ export function ShortsSection() {
                   <span className={styles.captionTitle}>
                     {t(selected.title)}
                   </span>
-                  <span className={styles.count}>
-                    {active + 1} / {SHORTS.length}
-                  </span>
+                  {count > 1 ? (
+                    <span className={styles.count}>
+                      {active + 1} / {count}
+                    </span>
+                  ) : null}
                 </div>
-                <button
-                  type="button"
-                  className={styles.iconButton}
-                  aria-label={t("shorts.next")}
-                  onClick={() => select(active + 1)}
-                >
-                  <RightOutlined aria-hidden="true" />
-                </button>
+                {count > 1 ? (
+                  <button
+                    type="button"
+                    className={styles.iconButton}
+                    aria-label={t("shorts.next")}
+                    onClick={() => select(active + 1)}
+                  >
+                    <RightOutlined aria-hidden="true" />
+                  </button>
+                ) : null}
               </div>
               {failed && (
                 <p className={styles.error} role="status">
@@ -711,7 +731,11 @@ export function ShortsSection() {
             </div>
           </div>
         </div>
-        <a className={styles.social} href="#social" onClick={openSocialLinks}>
+        <a
+          className={styles.social}
+          href={page ? "/#social" : "#social"}
+          onClick={page ? undefined : openSocialLinks}
+        >
           {t("shorts.moreVideos")}
           <ArrowDownOutlined aria-hidden="true" />
         </a>

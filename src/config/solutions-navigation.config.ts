@@ -67,7 +67,6 @@ export const SOLUTION_GROUPS = [
 ] as const;
 
 export const FOOTER_SOLUTION_LINKS = [
-  { labelKey: "solutions.items.features.title", href: LINKS.pages.features },
   { labelKey: "pricing.modules.allCta", href: LINKS.pages.modules },
   {
     labelKey: "solutions.items.integrations.title",

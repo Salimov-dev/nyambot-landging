@@ -77,7 +77,7 @@ export function LandingPageCta({
             </span>
           )}
           <span className={styles.homeDetails}>
-            {localized ? t("solutions.items.features.title") : CTA_TEXT.home}
+            {localized ? t("detail.ui.home") : CTA_TEXT.home}
             <span className={styles.tertiaryArrow} aria-hidden="true">
               →
             </span>

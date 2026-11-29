@@ -20,21 +20,17 @@ import styles from "./header.module.css";
 
 const { Text } = Typography;
 
-/** Целей на пунктах нет: показ секции отмечает SectionViewTracker — клик по
- *  пункту всё равно прокручивает страницу к ней. «Возможности» — страница:
- *  секцию с главной сняли 13.10.2026 (после пути заказа она повторялась) */
+/** Показы секций отмечает SectionViewTracker. */
 const NAV_ITEMS = [
-  { labelKey: "nav.features", href: LINKS.pages.features },
   { labelKey: "nav.pricing", href: "#pricing" },
+  { labelKey: "nav.blog", href: LINKS.pages.blog },
   { labelKey: "nav.faq", href: "#faq" },
 ] as const;
 
 /** На телефоне «Решения» — якорь на общий список разделов. */
 const MOBILE_NAV_ITEMS = [
-  { labelKey: "nav.features", href: LINKS.pages.features },
   { labelKey: "nav.solutions", href: "#solutions" },
-  { labelKey: "nav.pricing", href: "#pricing" },
-  { labelKey: "nav.faq", href: "#faq" },
+  ...NAV_ITEMS,
 ] as const;
 
 export function Header() {
@@ -55,12 +51,6 @@ export function Header() {
 
         {/* Desktop nav */}
         <Flex align="center" gap={4} className={styles.nav}>
-          <Link href={LINKS.pages.features} className={styles.navLink}>
-            <Text style={{ fontSize: 14, fontWeight: 500 }}>
-              {t("nav.features")}
-            </Text>
-          </Link>
-
           <div className={styles.navDropdown}>
             <button type="button" className={styles.navLink}>
               <Text style={{ fontSize: 14, fontWeight: 500 }}>
@@ -96,15 +86,13 @@ export function Header() {
             </div>
           </div>
 
-          {NAV_ITEMS.filter((item) => item.href !== LINKS.pages.features).map(
-            (item) => (
-              <a key={item.href} href={item.href} className={styles.navLink}>
-                <Text style={{ fontSize: 14, fontWeight: 500 }}>
-                  {t(item.labelKey)}
-                </Text>
-              </a>
-            ),
-          )}
+          {NAV_ITEMS.map((item) => (
+            <Link key={item.href} href={item.href} className={styles.navLink}>
+              <Text style={{ fontSize: 14, fontWeight: 500 }}>
+                {t(item.labelKey)}
+              </Text>
+            </Link>
+          ))}
         </Flex>
 
         <Flex align="center" gap={8} className={styles.actions}>

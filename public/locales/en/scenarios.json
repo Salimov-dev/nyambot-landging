@@ -1,0 +1,178 @@
+{
+  "jump": "See how it works",
+  "blog": "All blog articles",
+  "readArticle": "Read the full guide",
+  "demo": "Open the Nyambot demo",
+  "launch": "Discuss your launch",
+  "calculator": {
+    "title": "Compare the cost of each sales channel",
+    "intro": "Use your own figures for one month and the same order volume. These starting values are examples.",
+    "turnover": "Order revenue, RUB",
+    "commission": "Marketplace commission, %",
+    "aggregatorExtras": "Other marketplace costs, RUB",
+    "delivery": "Direct delivery costs, RUB",
+    "operating": "Service, payments and promotion, RUB",
+    "aggregator": "Marketplace costs",
+    "direct": "Direct channel costs",
+    "difference": "Difference in costs",
+    "note": "The difference is marketplace costs minus direct channel costs. Include delivery and promotion in the channel where you pay for them."
+  },
+  "shorts": {
+    "direct-orders": "How guests order in MAX and Telegram",
+    "menu-in-chat": "Your menu in the messenger",
+    "packaging-qr": "Repeat orders from a QR code on packaging",
+    "branded-menu": "A menu in your restaurant's colors",
+    "repeat-order": "Loyalty points and repeat orders",
+    "online-payment": "Paying for an order online",
+    "table-additions": "Ordering more from the table",
+    "branch-picker": "How guests choose a location",
+    "kitchen-queue": "Keeping track of kitchen orders",
+    "delivery-pickup": "Delivery and pickup",
+    "order-status": "Order status notifications"
+  },
+  "pages": {
+    "orders": {
+      "title": "An ordering bot your guests can come back to",
+      "answer": "Give guests one link or QR code. They can open your menu in MAX or Telegram, choose delivery or pickup, and place an order. Your menu stays in the chat for their next order.",
+      "steps": [
+        {
+          "title": "Guests get a complete menu",
+          "text": "Dishes, photos, sizes, extras, the basket, and available payment options are all in one storefront."
+        },
+        {
+          "title": "Orders go straight to your team",
+          "text": "Use the Team app for standalone locations. With iiko or R-Keeper connected, orders arrive in your POS with items, totals, and notes."
+        },
+        {
+          "title": "Returning guests stay in touch",
+          "text": "When guests share the same phone number, Nyambot recognizes them in both messengers and keeps one order history."
+        }
+      ],
+      "options": {
+        "title": "Choose a setup for your restaurant",
+        "items": [
+          {
+            "title": "Bot builder",
+            "text": "A fit for teams that want to build their own catalog, checkout, and notifications."
+          },
+          {
+            "title": "Ready-to-use ordering",
+            "text": "Nyambot provides a storefront, payments, and a workspace for your team. Start with delivery or pickup."
+          },
+          {
+            "title": "Ordering with POS integration",
+            "text": "If you already use iiko or R-Keeper, orders go directly into your POS with the requested sizes and extras."
+          }
+        ]
+      },
+      "note": "We help set up your menu and check the first order together.",
+      "links": [
+        "Send orders to iiko",
+        "Send orders to R-Keeper",
+        "How your team handles orders"
+      ]
+    },
+    "iiko": {
+      "title": "How an order from MAX or Telegram reaches iiko",
+      "answer": "The guest orders from your menu and your team sees the order in iiko. Nyambot sends the items, extras, and payment information and brings order statuses back to the guest.",
+      "steps": [
+        {
+          "title": "Prepare the menu in iikoWeb",
+          "text": "Connect the published external menu and the right terminal group. Continue managing prices and availability in iiko."
+        },
+        {
+          "title": "The guest places the order",
+          "text": "They choose sizes, extras, and delivery or pickup. The order arrives with the requested items and comments."
+        },
+        {
+          "title": "Your team sees it in iiko",
+          "text": "iiko receives the order in the selected terminal group. Online payment is passed through using the configured payment type."
+        }
+      ],
+      "note": "You need iikoCloud API access and a published external menu. We can test an order end to end before you open to guests.",
+      "links": ["iiko setup guide", "Orders in MAX and Telegram"]
+    },
+    "rkeeper": {
+      "title": "How an order from a messenger reaches R-Keeper",
+      "answer": "Nyambot sends orders directly to a connected R-Keeper 7 POS. Your team sees the dishes, sizes, extras, and comments with the order type you selected.",
+      "steps": [
+        {
+          "title": "Connect your location",
+          "text": "Ask your dealer for the WS Nyambot license. We'll check your R-Keeper version, WSAgent, location code, and price list."
+        },
+        {
+          "title": "Your team receives the order",
+          "text": "Guests choose delivery or pickup. Nyambot passes online prepayment to the POS and the cashier closes the order there."
+        },
+        {
+          "title": "Choose how delivery is handled",
+          "text": "During setup, choose delivery managed by Nyambot or by your POS module. Staff and guests get updates that match your workflow."
+        }
+      ],
+      "note": "We prepare the storefront and help you check the route from checkout to R-Keeper.",
+      "links": ["R-Keeper setup guide", "Orders in MAX and Telegram"]
+    },
+    "table": {
+      "title": "From a QR code at the table to an order in the kitchen",
+      "answer": "The guest scans the QR code, opens the menu, and places an order from their table. With iiko or R-Keeper connected, Nyambot sends the order and table number to your POS.",
+      "steps": [
+        {
+          "title": "Use a QR code for each table",
+          "text": "Guests open the right menu for their location and table in MAX or Telegram."
+        },
+        {
+          "title": "Guests can order more",
+          "text": "They choose items on their phone and can place another order for the same table during the visit."
+        },
+        {
+          "title": "Your team knows which table to serve",
+          "text": "The cashier sees the items and the table number and can close the order in the POS."
+        }
+      ],
+      "note": "Useful for dining rooms where guests can start an order or add an item between visits from the server.",
+      "links": ["QR menu", "Dining-room setup guide", "Table reservations"]
+    },
+    "delivery": {
+      "title": "Give your regulars an easy way to order directly",
+      "answer": "A link or QR code on packaging opens your menu in MAX or Telegram. Nyambot connects the basket, checkout, and updates guests need for pickup or delivery.",
+      "steps": [
+        {
+          "title": "Put your QR code where guests see it",
+          "text": "Print it on a pizza box, pickup bag, or counter sign. One code offers a choice of messenger."
+        },
+        {
+          "title": "Set your delivery and pickup rules",
+          "text": "Guests see what is available while ordering. Your team receives the items and the delivery address or pickup location."
+        },
+        {
+          "title": "Compare costs at the same revenue",
+          "text": "Use a month of orders you could move to your direct channel. Compare marketplace commission with delivery, payments, subscription, and promotion costs."
+        }
+      ],
+      "note": "Start with pickup or regulars in a familiar delivery area. See how many guests order directly again.",
+      "links": ["One QR code for both messengers", "How guests place an order"]
+    },
+    "menu": {
+      "title": "What guests see after scanning your QR menu",
+      "answer": "Your location's menu opens with photos, prices, sizes, and extras. Guests can browse before a visit, choose takeaway, or place a table order when the dining-room module is connected.",
+      "steps": [
+        {
+          "title": "Scan the code",
+          "text": "Put a shared code on packaging or at the counter. At the table, use the code for that table."
+        },
+        {
+          "title": "See the current menu",
+          "text": "Guests see the categories, ingredients, and available dishes. With a POS integration, updates come from the connected menu."
+        },
+        {
+          "title": "Take the next step",
+          "text": "Guests can choose delivery or pickup. At locations with table ordering, their table order goes into the POS."
+        }
+      ],
+      "links": [
+        "Send table orders to your POS",
+        "One QR code for two messengers"
+      ]
+    }
+  }
+}
