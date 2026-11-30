@@ -9,7 +9,10 @@ import { Logo } from "@/components/common/logo/logo";
 import { LanguageSwitcher } from "@/components/ui/language-switcher/language-switcher";
 import { useLandingStore } from "@/store/use-landing.store";
 import { LINKS } from "@/config/links.config";
-import { SOLUTION_GROUPS } from "@/config/solutions-navigation.config";
+import {
+  isSolutionVisible,
+  SOLUTION_GROUPS,
+} from "@/config/solutions-navigation.config";
 import { reachGoal } from "@/config/metrika";
 import {
   getSkolkovoLogo,
@@ -66,21 +69,25 @@ export function Header() {
                   <span className={styles.navPanelHeading}>
                     {t(group.labelKey)}
                   </span>
-                  {group.links.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={styles.navPanelLink}
-                      onClick={() =>
-                        reachGoal("click_solution", {
-                          page: item.id,
-                          from: "menu",
-                        })
-                      }
-                    >
-                      {t(item.labelKey)}
-                    </Link>
-                  ))}
+                  {group.links
+                    .filter(({ href }) =>
+                      isSolutionVisible(href, i18n.language),
+                    )
+                    .map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={styles.navPanelLink}
+                        onClick={() =>
+                          reachGoal("click_solution", {
+                            page: item.id,
+                            from: "menu",
+                          })
+                        }
+                      >
+                        {t(item.labelKey)}
+                      </Link>
+                    ))}
                 </div>
               ))}
             </div>

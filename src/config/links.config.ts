@@ -48,6 +48,7 @@ export const LINKS = {
     /** Все интеграции разом: кассы, оплата, доставка */
     integrations: "/integracii",
     messengers: "/zakazy-v-max-i-telegram",
+    miniapp: "/mini-prilozhenie-dlya-restorana",
     faq: "/voprosy",
     network: "/set-i-franshiza",
     ownChannels: "/sayt-ili-prilozhenie",

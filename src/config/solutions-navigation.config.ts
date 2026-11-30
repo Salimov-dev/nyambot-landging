@@ -6,6 +6,11 @@ export const SOLUTION_GROUPS = [
     labelKey: "nav.features",
     links: [
       {
+        id: "miniapp",
+        labelKey: "scenarios.pages.miniapp.nav",
+        href: LINKS.pages.miniapp,
+      },
+      {
         id: "messengers",
         labelKey: "footer.pageMessengers",
         href: LINKS.pages.messengers,
@@ -67,6 +72,7 @@ export const SOLUTION_GROUPS = [
 ] as const;
 
 export const FOOTER_SOLUTION_LINKS = [
+  { labelKey: "scenarios.pages.miniapp.nav", href: LINKS.pages.miniapp },
   { labelKey: "pricing.modules.allCta", href: LINKS.pages.modules },
   {
     labelKey: "solutions.items.integrations.title",
@@ -75,3 +81,7 @@ export const FOOTER_SOLUTION_LINKS = [
   { labelKey: "solutions.items.network.title", href: LINKS.pages.network },
   { labelKey: "solutions.items.faq.title", href: LINKS.pages.faq },
 ] as const;
+
+export function isSolutionVisible(href: string, language: string) {
+  return href !== LINKS.pages.miniapp || language.split("-")[0] === "ru";
+}

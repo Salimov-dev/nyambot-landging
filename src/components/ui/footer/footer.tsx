@@ -4,7 +4,10 @@ import { useTranslation } from "react-i18next";
 import { Col, Divider, Flex, Row, Typography } from "antd";
 import { Logo } from "@/components/common/logo/logo";
 import { LINKS } from "@/config/links.config";
-import { FOOTER_SOLUTION_LINKS } from "@/config/solutions-navigation.config";
+import {
+  isSolutionVisible,
+  FOOTER_SOLUTION_LINKS,
+} from "@/config/solutions-navigation.config";
 import { reachGoal } from "@/config/metrika";
 import { BRAND_CONFIG } from "@/config/brand.config";
 import { theme } from "@/config/theme";
@@ -14,7 +17,7 @@ import styles from "./footer.module.css";
 const { Text, Link } = Typography;
 
 export function Footer() {
-  const { t } = useTranslation("landing");
+  const { t, i18n } = useTranslation("landing");
   const year = new Date().getFullYear();
 
   return (
@@ -86,7 +89,9 @@ export function Footer() {
               <Text strong className={styles.colTitle}>
                 {t("footer.solutions")}
               </Text>
-              {FOOTER_SOLUTION_LINKS.map(({ href, labelKey }) => (
+              {FOOTER_SOLUTION_LINKS.filter(({ href }) =>
+                isSolutionVisible(href, i18n.language),
+              ).map(({ href, labelKey }) => (
                 <Link key={href} href={href} className={styles.footerLink}>
                   {t(labelKey)}
                 </Link>

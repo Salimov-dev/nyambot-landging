@@ -17,11 +17,17 @@ import {
 } from "@/config/skolkovo.config";
 import { CheckIcon, QrCodeIcon } from "@/components/ui/icons/icons";
 import { TypedAccent, splitAccent } from "./typed-accent";
+import { isSolutionVisible } from "@/config/solutions-navigation.config";
 import styles from "./hero-section.module.css";
 
 const { Title, Text } = Typography;
 
 const SCENARIOS = [
+  {
+    id: "miniapp",
+    href: LINKS.pages.miniapp,
+    label: "scenarios.pages.miniapp.nav",
+  },
   {
     id: "messengers",
     href: LINKS.pages.messengers,
@@ -147,7 +153,9 @@ export function HeroSection() {
 
             {hasScenarios ? (
               <nav className={styles.scenarios} aria-label={t("nav.solutions")}>
-                {SCENARIOS.map(({ id, href, label }) => (
+                {SCENARIOS.filter(({ href }) =>
+                  isSolutionVisible(href, i18n.language),
+                ).map(({ id, href, label }) => (
                   <Link
                     key={id}
                     href={href}

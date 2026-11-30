@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { SOLUTION_GROUPS } from "@/config/solutions-navigation.config";
+import {
+  isSolutionVisible,
+  SOLUTION_GROUPS,
+} from "@/config/solutions-navigation.config";
 import { reachGoal } from "@/config/metrika";
 import styles from "./solutions-section.module.css";
 
 /** На этот блок ведёт пункт «Решения» в мобильной шапке. */
 export function SolutionsSection() {
-  const { t } = useTranslation("landing");
+  const { t, i18n } = useTranslation("landing");
 
   return (
     <section
@@ -25,23 +28,25 @@ export function SolutionsSection() {
             <div key={group.id} className={styles.group}>
               <h3 className={styles.groupHeading}>{t(group.labelKey)}</h3>
               <ul className={styles.links}>
-                {group.links.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={styles.link}
-                      onClick={() =>
-                        reachGoal("click_solution", {
-                          page: item.id,
-                          from: "cards",
-                        })
-                      }
-                    >
-                      {t(item.labelKey)}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
+                {group.links
+                  .filter(({ href }) => isSolutionVisible(href, i18n.language))
+                  .map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={styles.link}
+                        onClick={() =>
+                          reachGoal("click_solution", {
+                            page: item.id,
+                            from: "cards",
+                          })
+                        }
+                      >
+                        {t(item.labelKey)}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </div>
           ))}

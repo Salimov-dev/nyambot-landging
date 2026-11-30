@@ -31,6 +31,16 @@ const scenarioHref = (pathname: string) => `${pathname}#${SCENARIO_ID}`;
 
 export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
   {
+    [page.miniapp]: {
+      key: "miniapp",
+      related: [
+        scenarioHref(page.messengers),
+        scenarioHref(page.hall),
+        scenarioHref(page.integrations),
+      ],
+      shorts: ["menu-in-chat", "direct-orders", "table-qr"],
+      article: "chem-otlichaetsya-nyambot",
+    },
     [page.messengers]: {
       key: "orders",
       related: [
@@ -48,7 +58,7 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
         scenarioHref(page.messengers),
       ],
       shorts: ["pos", "direct-orders", "online-payment"],
-      article: "integracii-iiko-rkeeper",
+      article: "mini-prilozhenie-iiko",
     },
     [page.rkeeper]: {
       key: "rkeeper",
@@ -57,7 +67,7 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
         scenarioHref(page.messengers),
       ],
       shorts: ["pos", "direct-orders", "order-status"],
-      article: "integracii-iiko-rkeeper",
+      article: "mini-prilozhenie-rkeeper",
     },
     [page.hall]: {
       key: "table",
@@ -67,7 +77,7 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
         scenarioHref(page.tableBooking),
       ],
       shorts: ["table-qr", "table-additions", "kitchen-queue"],
-      article: "dozakazy-v-zale",
+      article: "zakaz-so-stola-po-qr",
     },
     [page.ownChannels]: {
       key: "delivery",
@@ -86,7 +96,7 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
       key: "qr",
       related: [scenarioHref(page.ownChannels), scenarioHref(page.hall)],
       shorts: ["packaging-qr", "direct-orders", "table-qr"],
-      article: "qr-na-upakovke",
+      article: "odin-qr-kod-max-telegram",
     },
     [page.tableBooking]: {
       key: "booking",
@@ -103,7 +113,7 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
       key: "network",
       related: [scenarioHref(page.branding), scenarioHref(page.komanda)],
       shorts: ["branch-picker", "restaurant-chain", "branded-menu"],
-      article: "vybor-filiala",
+      article: "upravlenie-tochkami",
     },
     [page.corporateLunches]: {
       key: "lunch",

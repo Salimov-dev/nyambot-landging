@@ -29,7 +29,7 @@ type Props = { params: Promise<{ slug: string }> };
 const COPY = {
   back: "Все статьи",
   demo: "Открыть демо Нямбота",
-  launch: "Обсудить запуск",
+  launch: "Оставить заявку на подключение",
   related: "Ещё по теме",
 } as const;
 
