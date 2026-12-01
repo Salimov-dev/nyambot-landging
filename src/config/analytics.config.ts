@@ -11,6 +11,7 @@ export const ANALYTICS_CONFIG = {
     ssr: true,
     webvisor: true,
     clickmap: true,
+    defer: true,
     ecommerce: "dataLayer",
     accurateTrackBounce: true,
     trackLinks: true,

@@ -51,6 +51,7 @@ export function DemoQrBlock({
   return (
     <div
       className={[styles.qrBlock, inPage ? styles.qrBlockInPage : ""].join(" ")}
+      data-analytics-section="qr-demo"
     >
       <a
         href={LINKS.demo.chooser}

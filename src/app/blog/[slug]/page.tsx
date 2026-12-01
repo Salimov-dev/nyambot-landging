@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: Props) {
         <Link className={styles.back} href={BLOG_PATH}>
           {COPY.back}
         </Link>
-        <article>
+        <article data-analytics-section="article">
           <p className={styles.date}>
             <time dateTime={article.editorialDate}>
               {formatBlogDate(article.editorialDate)}
@@ -139,7 +139,10 @@ export default async function ArticlePage({ params }: Props) {
             </ReactMarkdown>
           </div>
           <BlogMetrics slug={slug} />
-          <div className={styles.actions}>
+          <div
+            className={styles.actions}
+            data-analytics-section="article-actions"
+          >
             <BlogAction
               article={slug}
               goal="blog_demo_click"
@@ -168,7 +171,10 @@ export default async function ArticlePage({ params }: Props) {
           />
         </article>
         {related.length ? (
-          <aside className={styles.related}>
+          <aside
+            className={styles.related}
+            data-analytics-section="related-articles"
+          >
             <h2>{COPY.related}</h2>
             {related.map((item) => (
               <Link key={item.slug} href={blogPostPath(item.slug)}>

@@ -19,7 +19,7 @@ const SCROLL_THRESHOLDS: { percent: number; goal: MetrikaGoal }[] = [
  * Отслеживает глубину прокрутки страницы и отправляет цели Метрики
  * (scroll_25 / scroll_50 / scroll_75 / scroll_100) — каждую один раз.
  */
-export function ScrollDepthTracker() {
+export function ScrollDepthTracker({ page }: { page: string }) {
   useEffect(() => {
     const fired = new Set<number>();
 
@@ -28,14 +28,14 @@ export function ScrollDepthTracker() {
       const viewport = window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
       const scrollable = fullHeight - viewport;
-      if (scrollable <= 0) return;
+      if (scrollTop <= 0 || scrollable <= 0) return;
 
       const percent = ((scrollTop + viewport) / fullHeight) * 100;
 
       for (const { percent: threshold, goal } of SCROLL_THRESHOLDS) {
         if (percent >= threshold && !fired.has(threshold)) {
           fired.add(threshold);
-          reachGoal(goal);
+          reachGoal(goal, { page });
         }
       }
 
@@ -45,9 +45,8 @@ export function ScrollDepthTracker() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [page]);
 
   return null;
 }

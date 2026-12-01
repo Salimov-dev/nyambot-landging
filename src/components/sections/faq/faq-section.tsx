@@ -7,7 +7,7 @@ import { Collapse, Flex, Typography } from "antd";
 import type { CollapseProps } from "antd";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { LINKS } from "@/config/links.config";
-import { reachGoal } from "@/config/metrika";
+import { LANDING_EVENT, reachGoal, trackLandingEvent } from "@/config/metrika";
 import { theme } from "@/config/theme";
 import ruLanding from "../../../../public/locales/ru/landing.json";
 import styles from "./faq-section.module.css";
@@ -108,6 +108,12 @@ export function FaqSection() {
             ghost
             expandIconPlacement="end"
             className={styles.collapse}
+            onChange={([question]) => {
+              if (question)
+                trackLandingEvent(LANDING_EVENT.ACTION, {
+                  faq_open: String(question),
+                });
+            }}
           />
         </motion.div>
 

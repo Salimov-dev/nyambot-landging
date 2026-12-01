@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { LINKS } from "@/config/links.config";
+import { LANDING_EVENT, trackLandingEvent } from "@/config/metrika";
 import {
   SCENARIO_ID,
   type ScenarioCopy,
@@ -36,6 +37,7 @@ function ChannelCalculator({ language }: { language: "ru" | "en" }) {
     lng: language,
   });
   const [values, setValues] = useState(CALCULATOR_DEFAULTS);
+  const edited = useRef(false);
   const commission = Math.min(100, numericInput(values.commission));
   const aggregator =
     (numericInput(values.turnover) * commission) / 100 +
@@ -49,7 +51,7 @@ function ChannelCalculator({ language }: { language: "ru" | "en" }) {
   });
 
   return (
-    <div className={styles.calculator}>
+    <div className={styles.calculator} data-analytics-section="calculator">
       <h3>{t("title")}</h3>
       <p>{t("intro")}</p>
       <div className={styles.inputs}>
@@ -64,6 +66,10 @@ function ChannelCalculator({ language }: { language: "ru" | "en" }) {
               step="any"
               value={values[field]}
               onChange={({ currentTarget }) => {
+                if (!edited.current) {
+                  edited.current = true;
+                  trackLandingEvent(LANDING_EVENT.ACTION, "calculator_edit");
+                }
                 const { value } = currentTarget;
                 setValues((previous) => ({ ...previous, [field]: value }));
               }}

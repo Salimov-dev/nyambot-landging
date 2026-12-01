@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LINKS } from "@/config/links.config";
-import { reachGoal, readLandingFrom } from "@/config/metrika";
+import {
+  LANDING_EVENT,
+  reachGoal,
+  readLandingFrom,
+  trackLandingEvent,
+} from "@/config/metrika";
 import {
   BRIEF_ERROR_TARGET,
   BRIEF_FIELD_ERROR,
@@ -114,6 +119,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   const [restored, setRestored] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
   const startedAt = useRef<number | null>(null);
+  const startedEditing = useRef(false);
   const storage = useRef<BriefDraftStorage | null>(null);
 
   // Черновик читаем после гидратации: на сервере браузерного хранилища нет,
@@ -148,14 +154,32 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   };
 
   const showError = (error: ShownError) => {
+    trackLandingEvent(
+      LANDING_EVENT.FORM_STEP,
+      { field_error: error.target },
+      undefined,
+      "landing_form_error",
+    );
     setShownError(error);
     revealBriefTarget(error.target);
+  };
+
+  const markEditing = () => {
+    if (startedEditing.current) return;
+    startedEditing.current = true;
+    trackLandingEvent(
+      LANDING_EVENT.FORM_STEP,
+      "start",
+      undefined,
+      "landing_form_start",
+    );
   };
 
   const api: BriefFormApi = {
     state,
     disabled: isSending,
     setText: (field, value) => {
+      markEditing();
       setState((prev) => ({
         ...prev,
         texts: { ...prev.texts, [field]: value },
@@ -167,6 +191,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
       field: TField,
       value: BriefChoices[TField],
     ) => {
+      markEditing();
       setState((prev) => ({
         ...prev,
         choices: { ...prev.choices, [field]: value },
@@ -191,6 +216,12 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSending) return;
+    trackLandingEvent(
+      LANDING_EVENT.FORM_STEP,
+      "submit",
+      undefined,
+      "landing_form_submit",
+    );
 
     const missing = missingOf(state, consent);
     if (missing) {
@@ -235,11 +266,18 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
         // С какой посадочной пришла заявка — параметром цели (Руслан 25.10).
         const from = readLandingFrom(window.location.search);
         reachGoal("lead_form", from ? { page: from } : undefined);
+        trackLandingEvent(LANDING_EVENT.FORM_STEP, "accepted");
         onSuccess();
         return;
       }
 
       if (reply.error === BRIEF_ERROR.RATE_LIMITED) {
+        trackLandingEvent(
+          LANDING_EVENT.FORM_STEP,
+          "rate_limit",
+          undefined,
+          "landing_form_error",
+        );
         setStatus(STATUS.RATE_LIMITED);
         return;
       }
@@ -249,8 +287,20 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
         showError(byField);
         return;
       }
+      trackLandingEvent(
+        LANDING_EVENT.FORM_STEP,
+        "server_error",
+        undefined,
+        "landing_form_error",
+      );
       setStatus(STATUS.ERROR);
     } catch {
+      trackLandingEvent(
+        LANDING_EVENT.FORM_STEP,
+        "network_error",
+        undefined,
+        "landing_form_error",
+      );
       setStatus(STATUS.ERROR);
     }
   };
@@ -294,6 +344,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
               type="checkbox"
               checked={consent}
               onChange={(event) => {
+                markEditing();
                 setConsent(event.target.checked);
                 dismissError([BRIEF_ERROR_TARGET.CONSENT]);
                 resetFailure();

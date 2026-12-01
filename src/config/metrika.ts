@@ -38,6 +38,14 @@ export type MetrikaGoal =
   | "scroll_50"
   | "scroll_75"
   | "scroll_100"
+  | "landing_visible_15"
+  | "landing_visible_30"
+  | "landing_visible_60"
+  | "landing_visible_120"
+  | "landing_article_click"
+  | "landing_form_start"
+  | "landing_form_submit"
+  | "landing_form_error"
   // Демо-боты
   | "click_max_demo"
   | "click_tg_bot"
@@ -97,5 +105,34 @@ export function reachGoal(goal: MetrikaGoal, params?: Record<string, unknown>) {
   const id = ANALYTICS_CONFIG.yandexMetrikaId;
   if (typeof window !== "undefined" && window.ym && id) {
     window.ym(Number(id), "reachGoal", goal, params);
+  }
+}
+
+export const LANDING_EVENT = {
+  VISIBLE_TIME: "visible_time",
+  VISIBLE_SECONDS: "visible_seconds",
+  SECTION_VIEW: "section_view",
+  LINK_CLICK: "link_click",
+  ACTION: "action",
+  FORM_STEP: "form_step",
+} as const;
+
+type LandingEvent = (typeof LANDING_EVENT)[keyof typeof LANDING_EVENT];
+
+/** Параметры событий группируются по адресу страницы и виду действия. */
+export function trackLandingEvent(
+  event: LandingEvent,
+  detail: string | number | Record<string, string>,
+  page = window.location.pathname,
+  goal?: MetrikaGoal,
+) {
+  const params = { landing: { [page]: { [event]: detail } } };
+  if (goal) {
+    reachGoal(goal, params);
+    return;
+  }
+  const { yandexMetrikaId } = ANALYTICS_CONFIG;
+  if (yandexMetrikaId) {
+    window.ym?.(Number(yandexMetrikaId), "params", params);
   }
 }

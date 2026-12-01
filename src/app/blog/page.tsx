@@ -31,7 +31,7 @@ export default async function BlogPage() {
   const articles = await listBlogPosts();
   return (
     <LandingPageShell lang="ru" frameClassName={styles.frame}>
-      <main className={styles.main}>
+      <main className={styles.main} data-analytics-section="article-list">
         <BlogMetrics />
         <h1>{COPY.heading}</h1>
         <p className={styles.lead}>{typograph(COPY.description)}</p>

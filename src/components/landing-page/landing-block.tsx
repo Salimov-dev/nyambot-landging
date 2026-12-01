@@ -64,6 +64,7 @@ export function LandingBlock({
 
   return (
     <section
+      data-analytics-section={`block-${index + 1}-${block.scene ?? block.icon}`}
       className={
         block.wide ? `${styles.block} ${styles.blockWide}` : styles.block
       }

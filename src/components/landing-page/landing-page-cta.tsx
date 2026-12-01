@@ -26,6 +26,7 @@ type IProps = {
   page: string | null;
   localized?: boolean;
   compactHome?: boolean;
+  bottom?: boolean;
 };
 
 /** Кнопки посадочной страницы: те же цели Метрики, что на главной, плюс
@@ -34,11 +35,15 @@ export function LandingPageCta({
   page,
   localized = false,
   compactHome = false,
+  bottom = false,
 }: IProps) {
   const { t } = useTranslation("landing");
   const pageParam = page ? { page } : {};
   return (
-    <div className={styles.ctaBlock}>
+    <div
+      className={styles.ctaBlock}
+      data-analytics-section={bottom ? "bottom-cta" : undefined}
+    >
       <div className={styles.ctaRow}>
         <Link
           href={landingLaunchHref(page)}

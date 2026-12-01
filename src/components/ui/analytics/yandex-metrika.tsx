@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import Script from "next/script";
 import { ANALYTICS_CONFIG } from "@/config/analytics.config";
+import { PageAnalytics } from "./page-analytics";
 
 export function YandexMetrika() {
   const { yandexMetrikaId, yandexMetrikaOptions } = ANALYTICS_CONFIG;
+  const [ready, setReady] = useState(false);
 
   if (!yandexMetrikaId) return null;
 
@@ -14,6 +19,7 @@ export function YandexMetrika() {
     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=${yandexMetrikaId}", "ym");
 
     ym(${yandexMetrikaId}, "init", Object.assign(${JSON.stringify(yandexMetrikaOptions)}, {referrer: document.referrer, url: location.href}));
+    ym(${yandexMetrikaId}, "hit", location.href, {referer: document.referrer});
   `.trim();
 
   return (
@@ -21,8 +27,10 @@ export function YandexMetrika() {
       <Script
         id="yandex-metrika"
         strategy="afterInteractive"
+        onReady={() => setReady(true)}
         dangerouslySetInnerHTML={{ __html: initScript }}
       />
+      {ready && <PageAnalytics counterId={Number(yandexMetrikaId)} />}
       <noscript>
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

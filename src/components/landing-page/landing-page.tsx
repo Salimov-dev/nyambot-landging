@@ -125,7 +125,10 @@ export function LandingPage({ content: source }: IProps) {
       <main className={styles.main}>
         {/* Живой первый экран (Руслан 06.10.2026): телефон — рядом с
             заголовком, широкий ролик — под кнопками */}
-        <div className={phoneVisual ? styles.intro : undefined}>
+        <div
+          className={phoneVisual ? styles.intro : undefined}
+          data-analytics-section="intro"
+        >
           <div>
             <span className={styles.label}>{content.label}</span>
             <h1 className={styles.heading}>{typograph(content.heading)}</h1>
@@ -212,7 +215,7 @@ export function LandingPage({ content: source }: IProps) {
             отвечает на запрос, а блок даёт следующий шаг (28.09.2026) */}
         <FreeReviewSection embedded page={page} />
 
-        <section className={styles.faq}>
+        <section className={styles.faq} data-analytics-section="faq">
           <h2 className={styles.sectionTitle}>
             {copy ? t("detail.ui.faq") : PAGE_TEXT.faqTitle}
           </h2>
@@ -247,7 +250,7 @@ export function LandingPage({ content: source }: IProps) {
           </span>
         </a>
 
-        <LandingPageCta page={page} localized={Boolean(copy)} />
+        <LandingPageCta page={page} localized={Boolean(copy)} bottom />
       </div>
 
       <script

@@ -2,7 +2,6 @@ import { StructuredData } from "@/components/common/structured-data/structured-d
 import { Header } from "@/components/ui/header/header";
 import { Footer } from "@/components/ui/footer/footer";
 import { DotNav } from "@/components/ui/dot-nav/dot-nav";
-import { ScrollDepthTracker } from "@/components/ui/analytics/scroll-depth-tracker";
 import { SectionViewTracker } from "@/components/ui/analytics/section-view-tracker";
 import { HeroSection } from "@/components/sections/hero/hero-section";
 import { KillerSection } from "@/components/sections/killer/killer-section";
@@ -42,7 +41,6 @@ export default function LandingPage() {
       <StructuredData withFaq />
       <Header />
       <DotNav />
-      <ScrollDepthTracker />
       <SectionViewTracker />
       {/* 🔴 Длина — не украшение, а причина отказа: медиана визита 15 секунд,
           до четверти прежней страницы доходили 5,5% визитов с рекламы. Разделы
