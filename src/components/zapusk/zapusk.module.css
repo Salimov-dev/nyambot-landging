@@ -6,6 +6,10 @@
   text-align: center;
 }
 
+.intro > p {
+  margin-block: 10px 12px;
+}
+
 /* Заголовок — двумя строками, каждая со своей строки */
 .heading {
   max-width: none;
