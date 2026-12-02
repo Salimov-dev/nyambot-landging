@@ -26,6 +26,7 @@ type IProps = {
   page: string | null;
   localized?: boolean;
   compactHome?: boolean;
+  primaryLabel?: string;
   bottom?: boolean;
 };
 
@@ -35,6 +36,7 @@ export function LandingPageCta({
   page,
   localized = false,
   compactHome = false,
+  primaryLabel,
   bottom = false,
 }: IProps) {
   const { t } = useTranslation("landing");
@@ -49,10 +51,14 @@ export function LandingPageCta({
           href={landingLaunchHref(page)}
           className={styles.primaryBtn}
           onClick={() =>
-            reachGoal("click_trial", { to: "zapusk", ...pageParam })
+            reachGoal("click_trial", {
+              to: "zapusk",
+              placement: bottom ? "bottom" : "intro",
+              ...pageParam,
+            })
           }
         >
-          {localized ? t("hero.cta") : CTA_TEXT.primary}
+          {primaryLabel ?? (localized ? t("hero.cta") : CTA_TEXT.primary)}
         </Link>
         <a
           href={LINKS.demo.fromLanding.max}

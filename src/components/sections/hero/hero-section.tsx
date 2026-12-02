@@ -24,11 +24,6 @@ const { Title, Text } = Typography;
 
 const SCENARIOS = [
   {
-    id: "miniapp",
-    href: LINKS.pages.miniapp,
-    label: "scenarios.pages.miniapp.nav",
-  },
-  {
     id: "messengers",
     href: LINKS.pages.messengers,
     label: "hero.scenarios.messengers",
@@ -37,6 +32,11 @@ const SCENARIOS = [
     id: "ownChannels",
     href: LINKS.pages.ownChannels,
     label: "hero.scenarios.delivery",
+  },
+  {
+    id: "miniapp",
+    href: LINKS.pages.miniapp,
+    label: "scenarios.pages.miniapp.nav",
   },
   { id: "hall", href: LINKS.pages.hall, label: "hero.scenarios.hall" },
 ] as const;

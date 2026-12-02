@@ -19,7 +19,6 @@ type LandingScenarioConfig = {
   key: ScenarioKey;
   related: readonly string[];
   shorts: ShortSelection;
-  calculator?: true;
   article?: string;
 };
 
@@ -83,7 +82,6 @@ export const LANDING_SCENARIOS: Partial<Record<string, LandingScenarioConfig>> =
       key: "delivery",
       related: [scenarioHref(page.qrCode), scenarioHref(page.messengers)],
       shorts: ["delivery-pickup", "packaging-qr", "direct-orders"],
-      calculator: true,
       article: "dostavka-i-samovyvoz",
     },
     [page.electronicMenu]: {

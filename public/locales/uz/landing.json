@@ -1,4 +1,8 @@
 {
+  "launchByPage": {
+    "orders": "Buyurtmalarni kassamga ulash",
+    "delivery": "Maskanim uchun yetkazib berishni yo‘lga qo‘yish"
+  },
   "shorts": {
     "title": "Nyambot amalda",
     "carousel": "karusel",

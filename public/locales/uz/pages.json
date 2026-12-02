@@ -11,7 +11,7 @@
     "zakazy-v-max-i-telegram": {
       "label": "Messenjerda buyurtmalar",
       "heading": "Restoranlar uchun MAX va Telegram’da buyurtma boti",
-      "lead": "Mehmon menyuni ochadi, yetkazib berish yoki olib ketishni tanlaydi va messenjerda to‘laydi. Buyurtma xodimlarga yoki ulangan iiko yoxud R-Keeper kassasiga keladi. Menyu va botlarni bepul sozlaymiz.",
+      "lead": "Mehmon MAX yoki Telegram orqali yetkazib berish yoki olib ketishni tanlaydi. Ulangan iiko yoki R-Keeper kassasiga taomlar, jami summa va mehmonning izohi keladi. Kassa ulanmagan bo‘lsa, xodimlar buyurtmani «Jamoa» ilovasida qabul qiladi.",
       "blocks": {
         "menuScroll": {
           "title": "Mehmon qanday buyurtma beradi",
@@ -66,7 +66,7 @@
     "sayt-ili-prilozhenie": {
       "label": "O‘z yetkazib berish kanaling",
       "heading": "Kafe va restoran uchun o‘z yetkazib berish ilovang",
-      "lead": "Mehmonlar MAX yoki Telegram’dagi menyudan yetkazib berish va olib ketishni tanlaydi. Xodimlar buyurtmani oladi, mehmon holatni chatda kuzatadi.",
+      "lead": "Mehmon MAX yoki Telegramda menyuni ochib, manzilini kiritadi. Tasdiqlashdan oldin shu manzilga yetkazish mumkinligini, narxini va eng kam buyurtma summasini ko‘radi. Xodimlarga manzil va taomlar ro‘yxati keladi.",
       "blocks": {
         "qrScan": {
           "title": "Havola yoki QR-koddan menyuga",

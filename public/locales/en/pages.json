@@ -11,7 +11,7 @@
     "zakazy-v-max-i-telegram": {
       "label": "Orders in messengers",
       "heading": "Restaurant ordering bot for MAX and Telegram",
-      "lead": "Guests open your menu, choose delivery or pickup, and pay in the messenger. Orders reach your staff or your connected iiko or R-Keeper POS. We set up your menu and bots at no setup fee.",
+      "lead": "Guests order delivery or pickup in MAX or Telegram. A connected iiko or R-Keeper till receives the items, total and guest’s note. Staff can also take orders in the Team app.",
       "blocks": {
         "menuScroll": {
           "title": "How a guest orders",
@@ -66,7 +66,7 @@
     "sayt-ili-prilozhenie": {
       "label": "Your own delivery channel",
       "heading": "Your own food delivery app for cafés and restaurants",
-      "lead": "Guests place delivery and pickup orders from your branded menu in MAX or Telegram. Staff get the order and the guest sees updates in chat. Add the menu link to your existing website.",
+      "lead": "Guests open your menu in MAX or Telegram and enter their address. Before confirming, they see whether you deliver there, the delivery fee and the minimum order. Your team receives the address and the items.",
       "blocks": {
         "qrScan": {
           "title": "From link or QR code to menu",

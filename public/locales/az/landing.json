@@ -1,4 +1,8 @@
 {
+  "launchByPage": {
+    "orders": "Sifarişləri kassama qoş",
+    "delivery": "Restoranım üçün çatdırılmanı qur"
+  },
   "shorts": {
     "title": "Nyambot iş başında",
     "carousel": "karusel",

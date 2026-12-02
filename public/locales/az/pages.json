@@ -11,7 +11,7 @@
     "zakazy-v-max-i-telegram": {
       "label": "Messencerlərdə sifarişlər",
       "heading": "Restoranlar üçün MAX və Telegram sifariş botu",
-      "lead": "Qonaq menyunu açır, çatdırılma və ya gəlib götürməni seçir və messencerdə ödəyir. Sifarişi əməkdaşların, yaxud qoşulmuş iiko və ya R-Keeper kassası alır. Menyu və botları ödənişsiz quraşdırırıq.",
+      "lead": "Qonaq MAX və ya Telegram-da çatdırılma və ya gəlib götürməni seçir. Qoşulmuş iiko və ya R-Keeper kassasına yeməklərin siyahısı, məbləğ və qonağın qeydi gəlir. Kassa qoşulmayıbsa, əməkdaşlar sifarişi «Komanda» tətbiqində qəbul edirlər.",
       "blocks": {
         "menuScroll": {
           "title": "Qonaq necə sifariş verir",
@@ -66,7 +66,7 @@
     "sayt-ili-prilozhenie": {
       "label": "Öz çatdırılma kanalın",
       "heading": "Kafe və restoran üçün öz çatdırılma tətbiqin",
-      "lead": "Qonaqlar MAX və Telegram-da sənin menyundan çatdırılma və gəlib götürmə sifarişi verir. Komanda sifarişi görür, qonaq söhbətdə statusu izləyir.",
+      "lead": "Qonaq MAX və ya Telegram-da menyunu açıb ünvanını daxil edir. Təsdiqdən əvvəl həmin ünvana çatdırılmanın mümkün olub-olmadığını, çatdırılma haqqını və minimum sifariş məbləğini görür. Əməkdaşlara ünvan və yeməklərin siyahısı göndərilir.",
       "blocks": {
         "qrScan": {
           "title": "Keçiddən və ya QR-koddan menyuya",

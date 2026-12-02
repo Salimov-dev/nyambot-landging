@@ -12,7 +12,7 @@ import { LandingBlock } from "./landing-block";
 import { HomeSections } from "./home-sections";
 import { FreeReviewSection } from "@/components/sections/free-review/free-review-section";
 import { DemoQrBlock } from "@/components/sections/try-demo/demo-qr-block";
-import { landingLaunchHref, landingPageSlug } from "@/config/metrika";
+import { landingPageSlug } from "@/config/metrika";
 import { LandingPageCta } from "./landing-page-cta";
 import { LandingPageShell } from "./landing-page-shell";
 import {
@@ -58,6 +58,7 @@ export function LandingPage({ content: source }: IProps) {
     ? (t(translationKey, { returnObjects: true }) as LandingPageTranslation)
     : null;
   const scenario = LANDING_SCENARIOS[source.path];
+  const scenarioKey = scenario?.key;
   const scenarioLanguage = copy ? "en" : "ru";
   const scenarioCopy = scenario
     ? (t(`scenarios.pages.${scenario.key}`, {
@@ -138,6 +139,11 @@ export function LandingPage({ content: source }: IProps) {
               page={page}
               localized={Boolean(copy)}
               compactHome={languageSwitcher}
+              primaryLabel={
+                scenarioKey === "orders" || scenarioKey === "delivery"
+                  ? t(`launchByPage.${scenarioKey}`)
+                  : undefined
+              }
             />
             {scenario ? (
               <a className={scenarioStyles.jump} href={`#${SCENARIO_ID}`}>
@@ -162,9 +168,8 @@ export function LandingPage({ content: source }: IProps) {
           <LandingScenario
             copy={scenarioCopy}
             related={scenario.related}
-            calculator={scenario.calculator}
             article={scenario.article}
-            launchUrl={landingLaunchHref(page)}
+            page={page}
             language={scenarioLanguage}
           />
         ) : null}

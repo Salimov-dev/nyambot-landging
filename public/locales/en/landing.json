@@ -1,4 +1,8 @@
 {
+  "launchByPage": {
+    "orders": "Connect orders to my POS",
+    "delivery": "Set up delivery for my restaurant"
+  },
   "shorts": {
     "title": "Nyambot in action",
     "carousel": "carousel",

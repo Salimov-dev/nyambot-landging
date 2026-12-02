@@ -4,19 +4,6 @@
   "readArticle": "Read the full guide",
   "demo": "Open the Nyambot demo",
   "launch": "Discuss your launch",
-  "calculator": {
-    "title": "Compare the cost of each sales channel",
-    "intro": "Use your own figures for one month and the same order volume. These starting values are examples.",
-    "turnover": "Order revenue, RUB",
-    "commission": "Marketplace commission, %",
-    "aggregatorExtras": "Other marketplace costs, RUB",
-    "delivery": "Direct delivery costs, RUB",
-    "operating": "Service, payments and promotion, RUB",
-    "aggregator": "Marketplace costs",
-    "direct": "Direct channel costs",
-    "difference": "Difference in costs",
-    "note": "The difference is marketplace costs minus direct channel costs. Include delivery and promotion in the channel where you pay for them."
-  },
   "shorts": {
     "direct-orders": "How guests order in MAX and Telegram",
     "menu-in-chat": "Your menu in the messenger",
