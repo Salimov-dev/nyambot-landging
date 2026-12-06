@@ -12,6 +12,7 @@ import {
   formatErrorOf,
   missingOf,
   parseOutletsInput,
+  type BriefContactField,
   type BriefMissing,
 } from "./launch-brief.validation";
 
@@ -33,7 +34,9 @@ type TextCase = { field: BriefTextInputField; value: string };
 
 describe("missingOf — обязательные поля", () => {
   it("пустая форма: первым не хватает имени", () => {
-    expect(missingOf(createEmptyBriefState(), true)).toBe(BRIEF_MISSING.NAME);
+    expect(missingOf(createEmptyBriefState(), true, BRIEF_FIELD.PHONE)).toBe(
+      BRIEF_MISSING.NAME,
+    );
   });
 
   it("порядок — как поля стоят в форме: имя, контакт, согласие", () => {
@@ -54,19 +57,21 @@ describe("missingOf — обязательные поля", () => {
     ];
     for (const step of steps) {
       step.fill();
-      expect(missingOf(state, false)).toBe(step.next);
+      expect(missingOf(state, false, BRIEF_FIELD.PHONE)).toBe(step.next);
     }
-    expect(missingOf(state, true)).toBeNull();
+    expect(missingOf(state, true, BRIEF_FIELD.PHONE)).toBeNull();
   });
 
   it("пробелы — не ответ", () => {
     const state = requiredOnly();
     state.texts.name = "  ";
-    expect(missingOf(state, true)).toBe(BRIEF_MISSING.NAME);
+    expect(missingOf(state, true, BRIEF_FIELD.TELEGRAM)).toBe(
+      BRIEF_MISSING.NAME,
+    );
   });
 
-  it("контакт — любой из трёх: телефон, MAX или Телеграм", () => {
-    const contacts: TextCase[] = [
+  it("принимает заполненный контакт выбранного канала", () => {
+    const contacts: Array<{ field: BriefContactField; value: string }> = [
       { field: BRIEF_FIELD.PHONE, value: "89001234567" },
       { field: BRIEF_FIELD.MAX, value: "89001234567" },
       { field: BRIEF_FIELD.TELEGRAM, value: "@romashka" },
@@ -75,19 +80,26 @@ describe("missingOf — обязательные поля", () => {
       const state = requiredOnly();
       state.texts.telegram = "";
       state.texts[field] = value;
-      expect(missingOf(state, true)).toBeNull();
+      expect(missingOf(state, true, field)).toBeNull();
     }
   });
 
-  it("почта — не способ связи: без телефона и мессенджера заявку не отправить", () => {
+  it("выбранная почта обязательна и годится как единственный контакт", () => {
     const state = requiredOnly();
     state.texts.telegram = "";
+    expect(missingOf(state, true, BRIEF_FIELD.EMAIL)).toBe(
+      BRIEF_MISSING.CONTACT,
+    );
     state.texts.email = "anna@mail.ru";
-    expect(missingOf(state, true)).toBe(BRIEF_MISSING.CONTACT);
+    expect(missingOf(state, true, BRIEF_FIELD.EMAIL)).toBeNull();
+    expect(formatErrorOf(state)).toBeNull();
+    expect(missingOf(state, true, BRIEF_FIELD.PHONE)).toBe(
+      BRIEF_MISSING.CONTACT,
+    );
   });
 
   it("принимает имя и контакт с согласием", () => {
-    expect(missingOf(requiredOnly(), true)).toBeNull();
+    expect(missingOf(requiredOnly(), true, BRIEF_FIELD.TELEGRAM)).toBeNull();
   });
 
   it("сайт, почта, точки, платёжная система и комментарий — не обязательны", () => {
@@ -97,7 +109,7 @@ describe("missingOf — обязательные поля", () => {
     expect(state.texts.outletsTotal).toBe("");
     expect(state.texts.comment).toBe("");
     expect(state.choices.onlinePayment).toBeNull();
-    expect(missingOf(state, true)).toBeNull();
+    expect(missingOf(state, true, BRIEF_FIELD.TELEGRAM)).toBeNull();
     expect(formatErrorOf(state)).toBeNull();
   });
 });

@@ -130,6 +130,7 @@ export const BRIEF_CONTACT_CHANNEL = {
   PHONE: "phone",
   MAX: "max",
   TELEGRAM: "telegram",
+  EMAIL: "email",
 } as const;
 
 export type BriefContactChannel =
@@ -140,6 +141,7 @@ export const BRIEF_CONTACT_CHANNEL_FIELD = {
   [BRIEF_CONTACT_CHANNEL.PHONE]: BRIEF_FIELD.PHONE,
   [BRIEF_CONTACT_CHANNEL.MAX]: BRIEF_FIELD.MAX,
   [BRIEF_CONTACT_CHANNEL.TELEGRAM]: BRIEF_FIELD.TELEGRAM,
+  [BRIEF_CONTACT_CHANNEL.EMAIL]: BRIEF_FIELD.EMAIL,
 } as const satisfies Record<BriefContactChannel, BriefTextInputField>;
 
 /**
@@ -149,6 +151,8 @@ export const BRIEF_CONTACT_CHANNEL_FIELD = {
 export const BRIEF_FORM_TEXT = {
   /** Одно поле контакта и переключатель канала. */
   contactLabel: "Как с тобой связаться",
+  emailChannel: "Почта",
+  emailRequired: "Укажи свою почту",
   /** Метка обязательного поля рядом с подписью. */
   requiredMark: "*",
   draftRestored: "Продолжаем с того места, где ты остановился",
@@ -200,7 +204,7 @@ export const BRIEF_INPUT_TEXT: Record<BriefTextInputField, InputCopy> = {
 /** Над серой кнопкой — первое, чего не хватает (правило «серая кнопка говорит, что сделать»). */
 export const BRIEF_MISSING_TEXT: Record<BriefMissing, string> = {
   [BRIEF_MISSING.NAME]: "Напиши, как тебя зовут",
-  [BRIEF_MISSING.CONTACT]: "Оставь телефон, MAX или Телеграм",
+  [BRIEF_MISSING.CONTACT]: "Укажи контакт для выбранного способа связи",
   [BRIEF_MISSING.CONSENT]: "Отметь согласие на обработку данных",
 };
 

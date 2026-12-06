@@ -10,10 +10,17 @@
  */
 import {
   BRIEF_ERROR,
+  BRIEF_FIELD,
   BRIEF_LIMIT,
   type BriefErrorCode,
   type LaunchBriefFormState,
 } from "./launch-brief.model";
+
+export type BriefContactField =
+  | typeof BRIEF_FIELD.PHONE
+  | typeof BRIEF_FIELD.MAX
+  | typeof BRIEF_FIELD.TELEGRAM
+  | typeof BRIEF_FIELD.EMAIL;
 
 /** Чего не хватает для отправки — по порядку полей в форме. */
 export const BRIEF_MISSING = {
@@ -92,10 +99,11 @@ export const parseOutletsInput = (
 export const missingOf = (
   state: LaunchBriefFormState,
   consent: boolean,
+  contactField: BriefContactField,
 ): BriefMissing | null => {
   const { texts } = state;
   if (!texts.name.trim()) return BRIEF_MISSING.NAME;
-  if (!texts.phone.trim() && !texts.telegram.trim() && !texts.max.trim()) {
+  if (!texts[contactField].trim()) {
     return BRIEF_MISSING.CONTACT;
   }
   if (!consent) return BRIEF_MISSING.CONSENT;

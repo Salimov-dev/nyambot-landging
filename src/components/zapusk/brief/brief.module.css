@@ -320,6 +320,16 @@
 /* ===== Планшет и телефон ===== */
 
 @media (max-width: 520px) {
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .segment {
+    padding-inline: 4px;
+  }
+
   .rowHalf {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   BRIEF_CONTACT_CHANNEL,
   BRIEF_CONTACT_CHANNEL_FIELD,
@@ -32,37 +31,46 @@ const CONTACT_TARGETS = [
   BRIEF_ERROR_TARGET.MAX,
 ] as const;
 
-/** Канал, в который человек уже что-то ввёл (после черновика), иначе телефон. */
-const initialChannel = (form: BriefFormApi): BriefContactChannel =>
-  CHANNELS.find(
-    (channel) => form.state.texts[BRIEF_CONTACT_CHANNEL_FIELD[channel]] !== "",
-  ) ?? BRIEF_CONTACT_CHANNEL.PHONE;
-
-export function SectionQuick({ form }: { form: BriefFormApi }) {
-  const [channel, setChannel] = useState<BriefContactChannel>(() =>
-    initialChannel(form),
-  );
+export function SectionQuick({
+  form,
+  channel,
+  setChannel,
+}: {
+  form: BriefFormApi;
+  channel: BriefContactChannel;
+  setChannel: (channel: BriefContactChannel) => void;
+}) {
   const field = BRIEF_CONTACT_CHANNEL_FIELD[channel];
   const isPhone = channel === BRIEF_CONTACT_CHANNEL.PHONE;
+  const isEmail = channel === BRIEF_CONTACT_CHANNEL.EMAIL;
+  const contactTargets = isEmail
+    ? [...CONTACT_TARGETS, BRIEF_ERROR_TARGET.EMAIL]
+    : CONTACT_TARGETS;
   const contactError =
-    CONTACT_TARGETS.map((target) => form.errorFor(target)).find(
-      (text): text is string => text !== null,
-    ) ?? null;
+    contactTargets
+      .map((target) => form.errorFor(target))
+      .find((text): text is string => text !== null) ?? null;
 
   const switchChannel = (next: BriefContactChannel) => {
     if (next === channel) return;
     const value = form.state.texts[field];
-    form.setText(field, "");
-    form.setText(
-      BRIEF_CONTACT_CHANNEL_FIELD[next],
-      next === BRIEF_CONTACT_CHANNEL.PHONE ? maskPhoneInput(value) : value,
-    );
+    if (!isEmail) form.setText(field, "");
+    if (next !== BRIEF_CONTACT_CHANNEL.EMAIL) {
+      form.setText(
+        BRIEF_CONTACT_CHANNEL_FIELD[next],
+        next === BRIEF_CONTACT_CHANNEL.PHONE
+          ? maskPhoneInput(isEmail ? "" : value)
+          : isEmail
+            ? ""
+            : value,
+      );
+    }
     setChannel(next);
   };
 
   return (
     <div className={styles.quick}>
-      <div className={styles.rowHalf}>
+      <div className={isEmail ? styles.field : styles.rowHalf}>
         <BriefTextField
           form={form}
           field={BRIEF_FIELD.NAME}
@@ -70,14 +78,16 @@ export function SectionQuick({ form }: { form: BriefFormApi }) {
           target={BRIEF_ERROR_TARGET.NAME}
           autoComplete="given-name"
         />
-        <BriefTextField
-          form={form}
-          field={BRIEF_FIELD.EMAIL}
-          target={BRIEF_ERROR_TARGET.EMAIL}
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-        />
+        {!isEmail && (
+          <BriefTextField
+            form={form}
+            field={BRIEF_FIELD.EMAIL}
+            target={BRIEF_ERROR_TARGET.EMAIL}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+          />
+        )}
       </div>
 
       <div
@@ -110,7 +120,9 @@ export function SectionQuick({ form }: { form: BriefFormApi }) {
                 onClick={() => switchChannel(option)}
                 disabled={form.disabled}
               >
-                {BRIEF_INPUT_TEXT[BRIEF_CONTACT_CHANNEL_FIELD[option]].label}
+                {option === BRIEF_CONTACT_CHANNEL.EMAIL
+                  ? BRIEF_FORM_TEXT.emailChannel
+                  : BRIEF_INPUT_TEXT[BRIEF_CONTACT_CHANNEL_FIELD[option]].label}
               </button>
             ))}
           </div>
@@ -118,9 +130,9 @@ export function SectionQuick({ form }: { form: BriefFormApi }) {
         <input
           id="brief-contact"
           name={field}
-          type={isPhone ? "tel" : "text"}
-          inputMode={isPhone ? "tel" : "text"}
-          autoComplete={isPhone ? "tel" : "off"}
+          type={isEmail ? "email" : isPhone ? "tel" : "text"}
+          inputMode={isEmail ? "email" : isPhone ? "tel" : "text"}
+          autoComplete={isEmail ? "email" : isPhone ? "tel" : "off"}
           maxLength={isPhone ? RU_PHONE_MASK_LENGTH : inputMaxLengthOf(field)}
           placeholder={BRIEF_INPUT_TEXT[field].hint}
           value={form.state.texts[field]}

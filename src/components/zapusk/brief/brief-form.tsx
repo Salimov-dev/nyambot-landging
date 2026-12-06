@@ -10,11 +10,14 @@ import {
   trackLandingEvent,
 } from "@/config/metrika";
 import {
+  BRIEF_CONTACT_CHANNEL,
+  BRIEF_CONTACT_CHANNEL_FIELD,
   BRIEF_ERROR_TARGET,
   BRIEF_FIELD_ERROR,
   BRIEF_FORM_TEXT,
   BRIEF_MISSING_TEXT,
   LEAD_API,
+  type BriefContactChannel,
   type BriefErrorTarget,
 } from "@/config/zapusk-page.config";
 import {
@@ -78,7 +81,7 @@ const TARGETS_OF_FIELD: Partial<
   [BRIEF_FIELD.VENUE]: [BRIEF_ERROR_TARGET.VENUE],
   [BRIEF_FIELD.OUTLETS_TOTAL]: [BRIEF_ERROR_TARGET.OUTLETS],
   [BRIEF_FIELD.SITE]: [BRIEF_ERROR_TARGET.SITE],
-  [BRIEF_FIELD.EMAIL]: [BRIEF_ERROR_TARGET.EMAIL],
+  [BRIEF_FIELD.EMAIL]: [BRIEF_ERROR_TARGET.EMAIL, BRIEF_ERROR_TARGET.CONTACT],
 };
 
 /** Где показать «не хватает» — под тем полем, которое пустое. */
@@ -107,6 +110,9 @@ const fieldErrorOf = (code: string | null): ShownError | null => {
 export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   const [state, setState] = useState<LaunchBriefFormState>(
     createEmptyBriefState,
+  );
+  const [channel, setChannel] = useState<BriefContactChannel>(
+    BRIEF_CONTACT_CHANNEL.PHONE,
   );
   const [consent, setConsent] = useState(false);
   const [trap, setTrap] = useState("");
@@ -137,6 +143,11 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
         comment,
       };
       setState(shortDraft);
+      setChannel(
+        Object.values(BRIEF_CONTACT_CHANNEL).find((option) =>
+          shortDraft.texts[BRIEF_CONTACT_CHANNEL_FIELD[option]].trim(),
+        ) ?? BRIEF_CONTACT_CHANNEL.PHONE,
+      );
       setRestored(Object.values(shortDraft.texts).some(Boolean));
     }
     setDraftLoaded(true);
@@ -202,6 +213,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   const startOver = () => {
     clearBriefDraft(storage.current);
     setState(createEmptyBriefState());
+    setChannel(BRIEF_CONTACT_CHANNEL.PHONE);
     setConsent(false);
     setShownError(null);
     setRestored(false);
@@ -218,11 +230,19 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
       "landing_form_submit",
     );
 
-    const missing = missingOf(state, consent);
+    const missing = missingOf(
+      state,
+      consent,
+      BRIEF_CONTACT_CHANNEL_FIELD[channel],
+    );
     if (missing) {
       showError({
         target: MISSING_TARGET[missing],
-        text: BRIEF_MISSING_TEXT[missing],
+        text:
+          missing === BRIEF_MISSING.CONTACT &&
+          channel === BRIEF_CONTACT_CHANNEL.EMAIL
+            ? BRIEF_FORM_TEXT.emailRequired
+            : BRIEF_MISSING_TEXT[missing],
       });
       return;
     }
@@ -320,7 +340,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
       ) : null}
 
       <div className={styles.quickCard}>
-        <SectionQuick key={draftLoaded ? "ready" : "loading"} form={api} />
+        <SectionQuick form={api} channel={channel} setChannel={setChannel} />
 
         {/* Ловушка для ботов: человек её не видит и не попадает в неё с клавиатуры */}
         <div className={styles.trap} aria-hidden="true">
