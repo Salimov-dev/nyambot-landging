@@ -14,7 +14,6 @@ import {
   inputMaxLengthOf,
 } from "@/lib/launch-brief/launch-brief.model";
 import {
-  BriefChoiceGroup,
   BriefTextField,
   FieldError,
   briefTargetId,
@@ -39,15 +38,6 @@ const initialChannel = (form: BriefFormApi): BriefContactChannel =>
     (channel) => form.state.texts[BRIEF_CONTACT_CHANNEL_FIELD[channel]] !== "",
   ) ?? BRIEF_CONTACT_CHANNEL.PHONE;
 
-/**
- * Поля заявки — одна колонка, только основное (Руслан 10.10: «детали
- * выясним в диалоге»): имя, контакт, заведение, сколько точек, сайт, почта,
- * касса, платёжная система. Обязательны имя, контакт, заведение и касса.
- *
- * Контакт — одно поле с переключателем канала: значение лежит в том из
- * `phone` / `max` / `telegram`, чей канал выбран. Сменил канал — значение
- * переезжает, в двух полях сразу оно не живёт.
- */
 export function SectionQuick({ form }: { form: BriefFormApi }) {
   const [channel, setChannel] = useState<BriefContactChannel>(() =>
     initialChannel(form),
@@ -150,35 +140,6 @@ export function SectionQuick({ form }: { form: BriefFormApi }) {
         <FieldError text={contactError} />
       </div>
 
-      <div className={styles.rowVenue}>
-        <BriefTextField
-          form={form}
-          field={BRIEF_FIELD.VENUE}
-          required
-          target={BRIEF_ERROR_TARGET.VENUE}
-          autoComplete="organization"
-        />
-        <BriefTextField
-          form={form}
-          field={BRIEF_FIELD.SITE}
-          target={BRIEF_ERROR_TARGET.SITE}
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-        />
-        <BriefTextField
-          form={form}
-          field={BRIEF_FIELD.OUTLETS_TOTAL}
-          target={BRIEF_ERROR_TARGET.OUTLETS}
-        />
-      </div>
-      <BriefChoiceGroup
-        form={form}
-        field={BRIEF_FIELD.POS}
-        required
-        target={BRIEF_ERROR_TARGET.POS}
-      />
-      <BriefChoiceGroup form={form} field={BRIEF_FIELD.ONLINE_PAYMENT} />
       <BriefTextField form={form} field={BRIEF_FIELD.COMMENT} multiline />
     </div>
   );

@@ -6,8 +6,7 @@
  * после круга до сервера. Правда всё равно за сервером — его код ошибки форма
  * показывает тем же текстом.
  *
- * Обязательны имя и контакт, название и касса — город в короткой форме не
- * спрашиваем (Руслан 10.10), main-server его тоже не требует.
+ * Обязательны имя, контакт и согласие.
  */
 import {
   BRIEF_ERROR,
@@ -20,8 +19,6 @@ import {
 export const BRIEF_MISSING = {
   NAME: "name",
   CONTACT: "contact",
-  VENUE: "venue",
-  POS: "pos",
   CONSENT: "consent",
 } as const;
 export type BriefMissing = (typeof BRIEF_MISSING)[keyof typeof BRIEF_MISSING];
@@ -96,13 +93,11 @@ export const missingOf = (
   state: LaunchBriefFormState,
   consent: boolean,
 ): BriefMissing | null => {
-  const { texts, choices } = state;
+  const { texts } = state;
   if (!texts.name.trim()) return BRIEF_MISSING.NAME;
   if (!texts.phone.trim() && !texts.telegram.trim() && !texts.max.trim()) {
     return BRIEF_MISSING.CONTACT;
   }
-  if (!texts.venue.trim()) return BRIEF_MISSING.VENUE;
-  if (!choices.pos) return BRIEF_MISSING.POS;
   if (!consent) return BRIEF_MISSING.CONSENT;
   return null;
 };

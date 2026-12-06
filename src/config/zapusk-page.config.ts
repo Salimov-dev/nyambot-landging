@@ -2,10 +2,6 @@ import { LINKS } from "@/config/links.config";
 import {
   BRIEF_ERROR,
   BRIEF_FIELD,
-  BRIEF_ONLINE_PAYMENT,
-  BRIEF_POS,
-  type BriefChoiceField,
-  type BriefChoiceValue,
   type BriefErrorCode,
   type BriefTextInputField,
 } from "@/lib/launch-brief/launch-brief.model";
@@ -41,10 +37,10 @@ export const ZAPUSK_PAGE = {
   path: LINKS.pages.zapusk,
   metaTitle: "Заявка на запуск — запустим за тебя бесплатно | Нямбот",
   metaDescription:
-    "Расскажи о заведении — бесплатно настроим меню, кассу и доставку и заведём бота в Телеграм. Свяжемся в течение 24 часов",
+    "Оставь контакты — бесплатно настроим меню, кассу и доставку и заведём бота в Телеграм. Свяжемся в течение 24 часов",
   label: "Заявка на запуск",
   /** Заголовок — двумя строками (Руслан 10.10). */
-  headingLines: ["Расскажи о заведении —", "запустим за тебя бесплатно"],
+  headingLines: ["Оставь контакты —", "запустим за тебя бесплатно"],
   lead: "Свяжемся в течение 24 часов, чтобы обсудить твою задачу, подходящий вариант и стоимость лицензии.",
 } as const;
 
@@ -182,7 +178,7 @@ type InputCopy = {
 
 export const BRIEF_INPUT_TEXT: Record<BriefTextInputField, InputCopy> = {
   [BRIEF_FIELD.NAME]: { label: "Как тебя зовут", hint: "Имя" },
-  [BRIEF_FIELD.EMAIL]: { label: "Почта", hint: "name@mail.ru" },
+  [BRIEF_FIELD.EMAIL]: { label: "Почта (необязательно)", hint: "name@mail.ru" },
   [BRIEF_FIELD.PHONE]: { label: "Телефон", hint: "+7 (999) 123-45-67" },
   [BRIEF_FIELD.MAX]: { label: "MAX", hint: "номер или ссылка" },
   [BRIEF_FIELD.TELEGRAM]: {
@@ -201,42 +197,10 @@ export const BRIEF_INPUT_TEXT: Record<BriefTextInputField, InputCopy> = {
   },
 };
 
-type Option<TValue extends string> = { value: TValue; label: string };
-
-/** Вопросы с одним ответом — значения ровно enum main-server. */
-export const BRIEF_CHOICE_QUESTION: {
-  [TField in BriefChoiceField]: {
-    label: string;
-    options: ReadonlyArray<Option<BriefChoiceValue<TField>>>;
-  };
-} = {
-  [BRIEF_FIELD.POS]: {
-    label: "Какая у тебя касса",
-    options: [
-      { value: BRIEF_POS.IIKO, label: "iiko" },
-      { value: BRIEF_POS.RKEEPER, label: "R-Keeper" },
-      { value: BRIEF_POS.OTHER, label: "Другая" },
-      { value: BRIEF_POS.NONE, label: "Нет кассы" },
-      { value: BRIEF_POS.UNKNOWN, label: "Не знаю" },
-    ],
-  },
-  [BRIEF_FIELD.ONLINE_PAYMENT]: {
-    label: "Платёжная система",
-    options: [
-      { value: BRIEF_ONLINE_PAYMENT.YOOKASSA, label: "ЮKassa" },
-      { value: BRIEF_ONLINE_PAYMENT.YANDEX_PAY, label: "Яндекс Пэй" },
-      { value: BRIEF_ONLINE_PAYMENT.OTHER_BANK, label: "Другой банк" },
-      { value: BRIEF_ONLINE_PAYMENT.NONE, label: "Пока нет" },
-    ],
-  },
-};
-
 /** Над серой кнопкой — первое, чего не хватает (правило «серая кнопка говорит, что сделать»). */
 export const BRIEF_MISSING_TEXT: Record<BriefMissing, string> = {
   [BRIEF_MISSING.NAME]: "Напиши, как тебя зовут",
   [BRIEF_MISSING.CONTACT]: "Оставь телефон, MAX или Телеграм",
-  [BRIEF_MISSING.VENUE]: "Укажи название заведения",
-  [BRIEF_MISSING.POS]: "Выбери кассу — или «Не знаю»",
   [BRIEF_MISSING.CONSENT]: "Отметь согласие на обработку данных",
 };
 
@@ -291,7 +255,7 @@ export const BRIEF_FIELD_ERROR: Partial<
   },
   [BRIEF_ERROR.VENUE_REQUIRED]: {
     target: BRIEF_ERROR_TARGET.VENUE,
-    text: BRIEF_MISSING_TEXT[BRIEF_MISSING.VENUE],
+    text: "Укажи название заведения",
   },
   [BRIEF_ERROR.INVALID_SITE]: {
     target: BRIEF_ERROR_TARGET.SITE,
@@ -303,7 +267,7 @@ export const BRIEF_FIELD_ERROR: Partial<
   },
   [BRIEF_ERROR.POS_REQUIRED]: {
     target: BRIEF_ERROR_TARGET.POS,
-    text: BRIEF_MISSING_TEXT[BRIEF_MISSING.POS],
+    text: "Выбери кассу — или «Не знаю»",
   },
   [BRIEF_ERROR.CONSENT_REQUIRED]: {
     target: BRIEF_ERROR_TARGET.CONSENT,

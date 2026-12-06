@@ -30,8 +30,6 @@ import {
   BRIEF_FORM_PART,
   createEmptyBriefState,
   enumValueOf,
-  type BriefChoiceField,
-  type BriefChoices,
   type BriefTextInputField,
   type LaunchBriefFormState,
 } from "@/lib/launch-brief/launch-brief.model";
@@ -87,8 +85,6 @@ const TARGETS_OF_FIELD: Partial<
 const MISSING_TARGET: Record<BriefMissing, BriefErrorTarget> = {
   [BRIEF_MISSING.NAME]: BRIEF_ERROR_TARGET.NAME,
   [BRIEF_MISSING.CONTACT]: BRIEF_ERROR_TARGET.CONTACT,
-  [BRIEF_MISSING.VENUE]: BRIEF_ERROR_TARGET.VENUE,
-  [BRIEF_MISSING.POS]: BRIEF_ERROR_TARGET.POS,
   [BRIEF_MISSING.CONSENT]: BRIEF_ERROR_TARGET.CONSENT,
 };
 
@@ -129,8 +125,19 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
     storage.current = getBriefDraftStorage();
     const draft = readBriefDraft(storage.current);
     if (draft) {
-      setState(draft);
-      setRestored(true);
+      const shortDraft = createEmptyBriefState();
+      const { name, email, phone, max, telegram, comment } = draft.texts;
+      shortDraft.texts = {
+        ...shortDraft.texts,
+        name,
+        email,
+        phone,
+        max,
+        telegram,
+        comment,
+      };
+      setState(shortDraft);
+      setRestored(Object.values(shortDraft.texts).some(Boolean));
     }
     setDraftLoaded(true);
   }, []);
@@ -185,18 +192,6 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
         texts: { ...prev.texts, [field]: value },
       }));
       dismissError(TARGETS_OF_FIELD[field] ?? []);
-      resetFailure();
-    },
-    setChoice: <TField extends BriefChoiceField>(
-      field: TField,
-      value: BriefChoices[TField],
-    ) => {
-      markEditing();
-      setState((prev) => ({
-        ...prev,
-        choices: { ...prev.choices, [field]: value },
-      }));
-      if (field === BRIEF_FIELD.POS) dismissError([BRIEF_ERROR_TARGET.POS]);
       resetFailure();
     },
     errorFor: (target) =>
@@ -325,7 +320,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
       ) : null}
 
       <div className={styles.quickCard}>
-        <SectionQuick form={api} />
+        <SectionQuick key={draftLoaded ? "ready" : "loading"} form={api} />
 
         {/* Ловушка для ботов: человек её не видит и не попадает в неё с клавиатуры */}
         <div className={styles.trap} aria-hidden="true">

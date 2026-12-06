@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   BRIEF_ERROR,
   BRIEF_FIELD,
-  BRIEF_POS,
   createEmptyBriefState,
   type BriefErrorCode,
   type BriefTextInputField,
@@ -18,17 +17,15 @@ import {
 
 /**
  * Проверка заявки на запуск в браузере (план `brif-zapuska-2026-10-09`, Ф2):
- * обязательны имя и контакт, название и касса; форматы и коды — как у
+ * обязательны имя и контакт; форматы и коды — как у
  * main-server.
  */
 
 /** Заявка с заполненными обязательными полями и ничем больше. */
 const requiredOnly = (): LaunchBriefFormState => {
   const state = createEmptyBriefState();
-  state.texts.venue = "Ромашка";
   state.texts.name = "Анна";
   state.texts.telegram = "@romashka_cafe";
-  state.choices.pos = BRIEF_POS.UNKNOWN;
   return state;
 };
 
@@ -39,7 +36,7 @@ describe("missingOf — обязательные поля", () => {
     expect(missingOf(createEmptyBriefState(), true)).toBe(BRIEF_MISSING.NAME);
   });
 
-  it("порядок — как поля стоят в форме: имя, контакт, название, касса, согласие", () => {
+  it("порядок — как поля стоят в форме: имя, контакт, согласие", () => {
     const state = createEmptyBriefState();
     const steps: Array<{ fill: () => void; next: BriefMissing }> = [
       {
@@ -51,18 +48,6 @@ describe("missingOf — обязательные поля", () => {
       {
         fill: () => {
           state.texts.phone = "+7 900 123-45-67";
-        },
-        next: BRIEF_MISSING.VENUE,
-      },
-      {
-        fill: () => {
-          state.texts.venue = "Ромашка";
-        },
-        next: BRIEF_MISSING.POS,
-      },
-      {
-        fill: () => {
-          state.choices.pos = BRIEF_POS.IIKO;
         },
         next: BRIEF_MISSING.CONSENT,
       },
@@ -76,9 +61,6 @@ describe("missingOf — обязательные поля", () => {
 
   it("пробелы — не ответ", () => {
     const state = requiredOnly();
-    state.texts.venue = "   ";
-    expect(missingOf(state, true)).toBe(BRIEF_MISSING.VENUE);
-    state.texts.venue = "Ромашка";
     state.texts.name = "  ";
     expect(missingOf(state, true)).toBe(BRIEF_MISSING.NAME);
   });
@@ -104,7 +86,7 @@ describe("missingOf — обязательные поля", () => {
     expect(missingOf(state, true)).toBe(BRIEF_MISSING.CONTACT);
   });
 
-  it("«Не знаю» — тоже ответ про кассу", () => {
+  it("принимает имя и контакт с согласием", () => {
     expect(missingOf(requiredOnly(), true)).toBeNull();
   });
 

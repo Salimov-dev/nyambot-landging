@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  BRIEF_CHOICE_QUESTION,
   BRIEF_FORM_TEXT,
   BRIEF_ERROR_TARGET,
   BRIEF_INPUT_TEXT,
@@ -9,8 +8,6 @@ import {
 } from "@/config/zapusk-page.config";
 import {
   inputMaxLengthOf,
-  type BriefChoiceField,
-  type BriefChoices,
   type BriefTextInputField,
   type LaunchBriefFormState,
 } from "@/lib/launch-brief/launch-brief.model";
@@ -21,10 +18,6 @@ export type BriefFormApi = {
   state: LaunchBriefFormState;
   disabled: boolean;
   setText: (field: BriefTextInputField, value: string) => void;
-  setChoice: <TField extends BriefChoiceField>(
-    field: TField,
-    value: BriefChoices[TField],
-  ) => void;
   errorFor: (target: BriefErrorTarget) => string | null;
 };
 
@@ -141,50 +134,5 @@ export function BriefTextField({
       )}
       <FieldError id={errorId} text={error} />
     </div>
-  );
-}
-
-/** Один вариант из списка — кнопки-переключатели, все варианты видны сразу. */
-export function BriefChoiceGroup<TField extends BriefChoiceField>({
-  form,
-  field,
-  required = false,
-  target,
-}: {
-  form: BriefFormApi;
-  field: TField;
-  required?: boolean;
-  target?: BriefErrorTarget;
-}) {
-  const question = BRIEF_CHOICE_QUESTION[field];
-  const current = form.state.choices[field];
-  const error = target ? form.errorFor(target) : null;
-
-  return (
-    <fieldset
-      className={styles.group}
-      id={target ? briefTargetId(target) : undefined}
-    >
-      <legend className={styles.label}>
-        {question.label}
-        {required ? <RequiredMark /> : null}
-      </legend>
-      <div className={styles.chips}>
-        {question.options.map((option) => (
-          <label key={option.value} className={styles.chip}>
-            <input
-              type="radio"
-              name={inputId(field)}
-              value={option.value}
-              checked={current === option.value}
-              onChange={() => form.setChoice(field, option.value)}
-              disabled={form.disabled}
-            />
-            <span>{option.label}</span>
-          </label>
-        ))}
-      </div>
-      <FieldError text={error} />
-    </fieldset>
   );
 }
