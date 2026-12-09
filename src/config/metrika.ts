@@ -58,6 +58,7 @@ export type MetrikaGoal =
   // Поддержка
   | "click_tg_support"
   | "click_max_support"
+  | "click_messenger_support"
   | "click_email_support"
   /** Открыта плавающая кнопка связи (план аудита Гуляша, С7) */
   | "open_contact_widget"
@@ -105,6 +106,9 @@ export function reachGoal(goal: MetrikaGoal, params?: Record<string, unknown>) {
   const id = ANALYTICS_CONFIG.yandexMetrikaId;
   if (typeof window !== "undefined" && window.ym && id) {
     window.ym(Number(id), "reachGoal", goal, params);
+    if (goal === "click_max_support" || goal === "click_tg_support") {
+      window.ym(Number(id), "reachGoal", "click_messenger_support", params);
+    }
   }
 }
 
