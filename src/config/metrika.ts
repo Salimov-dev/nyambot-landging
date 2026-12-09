@@ -49,6 +49,7 @@ export type MetrikaGoal =
   // Демо-боты
   | "click_max_demo"
   | "click_tg_bot"
+  | "click_messenger_demo"
   /** Демо-QR на лендинге открыт кнопкой или нажатием на картинку, а не
    *  сканом — скан приходит на `/demo` с `utm_campaign=demo_qr` */
   | "open_demo_chooser"
@@ -108,6 +109,9 @@ export function reachGoal(goal: MetrikaGoal, params?: Record<string, unknown>) {
     window.ym(Number(id), "reachGoal", goal, params);
     if (goal === "click_max_support" || goal === "click_tg_support") {
       window.ym(Number(id), "reachGoal", "click_messenger_support", params);
+    }
+    if (goal === "click_max_demo" || goal === "click_tg_bot") {
+      window.ym(Number(id), "reachGoal", "click_messenger_demo", params);
     }
   }
 }
