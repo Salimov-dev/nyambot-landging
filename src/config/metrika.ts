@@ -25,11 +25,7 @@ export type MetrikaGoal =
    *  слал `click_trial` и засчитывался бы в Директе как заявка (17.10.2026) */
   | "click_crm_login"
   // Навигация / интерес к разделам
-  | "click_features"
-  | "scroll_features"
   | "scroll_pricing"
-  /** Уход на вынесенную страницу: параметр page — какая именно */
-  | "click_solution"
   // Шортсы на главной
   | "shorts_video_start"
   | "shorts_video_complete"
@@ -47,6 +43,7 @@ export type MetrikaGoal =
   | "landing_form_submit"
   | "landing_form_error"
   // Демо-боты
+  | "click_demo_section"
   | "click_max_demo"
   | "click_tg_bot"
   | "click_messenger_demo"
@@ -72,31 +69,24 @@ export type MetrikaGoal =
   | "click_social_max"
   | "click_social_dzen";
 
-/**
- * С какой посадочной пришёл человек (Руслан 25.10.2026): кнопка «Запустим за
- * тебя бесплатно» на вынесенной странице ведёт на `/zapusk?from=<страница>`, а
- * цели `click_trial`, демо и `lead_form` несут параметр `page` — заявки и
- * клики видно по каждой странице. Имена целей не меняются: на них опираются
- * кампании Директа.
- */
+/** Источник заявки из блога или старой ссылки. */
 export const LANDING_FROM_PARAM = "from";
 
-/** Страница — slug адреса без «/»: «rabota-s-zalom». Кривое значение — `null`. */
+/** Slug источника без «/». */
 const LANDING_PAGE_SLUG = /^[a-z0-9-]{1,48}$/;
 
-/** Slug посадочной из её адреса: «/rabota-s-zalom» → «rabota-s-zalom». */
 export const landingPageSlug = (path: string): string | null => {
   const slug = path.replace(/^\/+/, "");
   return LANDING_PAGE_SLUG.test(slug) ? slug : null;
 };
 
-/** Адрес заявки сохраняет посадочную для цели после отправки формы. */
+/** Ссылка из другой страницы на форму с атрибуцией источника. */
 export const landingLaunchHref = (page: string | null): string =>
   page
-    ? `${LINKS.pages.zapusk}?${LANDING_FROM_PARAM}=${page}`
-    : LINKS.pages.zapusk;
+    ? `/?${LANDING_FROM_PARAM}=${page}${LINKS.anchors.launch}`
+    : `/${LINKS.anchors.launch}`;
 
-/** Откуда пришёл человек на `/zapusk`: `?from=…` из адреса, иначе `null`. */
+/** Источник заявки из параметра `from`. */
 export const readLandingFrom = (search: string): string | null => {
   const value = new URLSearchParams(search).get(LANDING_FROM_PARAM);
   return value && LANDING_PAGE_SLUG.test(value) ? value : null;

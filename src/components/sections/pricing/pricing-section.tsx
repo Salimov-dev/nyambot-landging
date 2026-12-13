@@ -85,7 +85,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
           </Text>
           {/* «Запуск бесплатно» — строкой, без отдельной плашки
               (Руслан 06.10.2026: «слишком много всего»); срок оплаты здесь не
-              пишем (Руслан 16.10.2026) — он в FAQ и на /zapusk. */}
+              пишем (Руслан 16.10.2026) — он в FAQ и в порядке запуска. */}
           <p className={styles.trialNote}>
             <GiftIcon size={20} />
             {t("pricing.trialNote")}
@@ -273,7 +273,7 @@ function PricingList({ plans, t }: { plans: PricingPlan[]; t: Translate }) {
         type="primary"
         block
         size="large"
-        href={LINKS.pages.zapusk}
+        href={LINKS.anchors.launch}
         className={styles.primaryBtn}
         onClick={() =>
           reachGoal("click_trial", { to: "zapusk", from: "pricing" })
@@ -360,7 +360,7 @@ function PricingCard({ plan, t }: { plan: PricingPlan; t: Translate }) {
           type={isPopular ? "primary" : "default"}
           block
           size="large"
-          href={LINKS.pages.zapusk}
+          href={LINKS.anchors.launch}
           className={isPopular ? styles.primaryBtn : styles.defaultBtn}
           style={{ marginTop: "auto" }}
           onClick={() =>

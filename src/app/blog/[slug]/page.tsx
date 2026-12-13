@@ -7,8 +7,6 @@ import remarkGfm from "remark-gfm";
 import { LandingPageShell } from "@/components/landing-page/landing-page-shell";
 import { ShortsSection } from "@/components/sections/shorts/shorts-section";
 import { isShortId } from "@/components/sections/shorts/shorts-section.config";
-import { LANDING_PAGES } from "@/config/landing-pages.config";
-import { SCENARIO_ID } from "@/config/landing-scenarios.config";
 import { BRAND_CONFIG } from "@/config/brand.config";
 import { LINKS } from "@/config/links.config";
 import { createPageMetadata } from "@/config/seo.config";
@@ -70,9 +68,6 @@ export default async function ArticlePage({ params }: Props) {
   ]);
   if (!article) notFound();
   const [first, ...remaining] = article.shortIds.filter(isShortId);
-  const solution = Object.values(LANDING_PAGES).find(
-    ({ path }) => path === article.relatedPath,
-  );
   const related = articles
     .filter((item) => item.slug !== slug)
     .sort(
@@ -157,11 +152,6 @@ export default async function ArticlePage({ params }: Props) {
             >
               {COPY.launch}
             </BlogAction>
-            {solution ? (
-              <Link href={`${solution.path}#${SCENARIO_ID}`}>
-                {solution.label}
-              </Link>
-            ) : null}
           </div>
           <script
             type="application/ld+json"

@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/step-video/use-video-steps.hook";
 import { MaxIcon } from "@/components/ui/messenger-icons/max-icon";
 import { TelegramIcon } from "@/components/ui/messenger-icons/telegram-icon";
-import { DEMO_QR_IMAGE } from "@/components/sections/try-demo/demo-qr-block";
 import { LINKS } from "@/config/links.config";
 import { reachGoal } from "@/config/metrika";
 import {
@@ -33,6 +32,7 @@ const LEFT_COUNT = 5;
 
 /** QR-код демо в полосе «Попробуй сам» — компактный, рядом с текстом */
 const DEMO_QR_SIZE = 132;
+const DEMO_QR_IMAGE = "/images/qr/demo-qr.svg";
 
 interface ChapterListProps {
   chapters: readonly VitrinaChapter[];

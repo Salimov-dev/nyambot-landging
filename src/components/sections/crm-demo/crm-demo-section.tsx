@@ -141,7 +141,7 @@ export function CrmDemoSection() {
           <Button
             type="primary"
             size="large"
-            href={LINKS.pages.zapusk}
+            href={LINKS.anchors.launch}
             onClick={() =>
               reachGoal("click_trial", { to: "zapusk", from: "crm_demo" })
             }

@@ -39,19 +39,3 @@ export const INTEGRATIONS_VIDEO = {
     [VideoCash.rkeeper]: PART,
   } satisfies Record<VideoCash, number>,
 };
-
-/** Петли одной кассы — для /iiko и /rkeeper: та же сцена, собранная с
- *  вариантом (render.cjs <папка> 30 iiko), 8,5 с; шаги — те же, от нуля */
-export const IIKO_VIDEO = {
-  src: "/videos/home/integracii/kassy-iiko.mp4",
-  poster: "/videos/home/integracii/kassy-iiko-poster.jpg",
-  steps: INTEGRATIONS_VIDEO.steps.filter((s) => s.group === VideoCash.iiko),
-};
-
-export const RKEEPER_VIDEO = {
-  src: "/videos/home/integracii/kassy-rkeeper.mp4",
-  poster: "/videos/home/integracii/kassy-rkeeper-poster.jpg",
-  steps: INTEGRATIONS_VIDEO.steps
-    .filter((s) => s.group === VideoCash.rkeeper)
-    .map((s) => ({ ...s, from: s.from - PART })),
-};

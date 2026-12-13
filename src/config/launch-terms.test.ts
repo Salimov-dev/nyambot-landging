@@ -1,19 +1,11 @@
 import { readdirSync, readFileSync } from "fs";
 import { join, relative, resolve } from "path";
 import { describe, expect, it } from "vitest";
-import {
-  LANDING_PAGE,
-  LANDING_PAGES,
-  LAUNCH_AND_PAYMENT_FAQ,
-  LICENSE_PRICE_TERMS,
-} from "@/config/landing-pages.config";
-import { PRICING_PLANS } from "@/config/pricing.config";
-import { glueDash } from "@/lib/typography/typograph";
 import { SEO_CONFIG } from "@/config/seo.config";
 import {
   ZAPUSK_AFTER,
   ZAPUSK_HOW,
-  ZAPUSK_PAGE,
+  ZAPUSK_SECTION,
 } from "@/config/zapusk-page.config";
 
 /**
@@ -84,9 +76,6 @@ const readLanding = (lng: string): ILandingLocale =>
     readFileSync(join(LOCALES_DIR, lng, "landing.json"), "utf8"),
   ) as ILandingLocale;
 
-const formatRub = (value: number): string =>
-  String(value).replace(/\B(?=(\d{3})+(?!\d))/gu, " ");
-
 describe("бесплатного периода на лендинге нет", () => {
   it("языки найдены", () => {
     expect(languages).toContain(RU);
@@ -105,9 +94,8 @@ describe("бесплатного периода на лендинге нет", (
 
   it("тексты конфигов без бесплатного периода", () => {
     const texts = collectStrings([
-      LANDING_PAGES,
       SEO_CONFIG,
-      ZAPUSK_PAGE,
+      ZAPUSK_SECTION,
       ZAPUSK_HOW,
       ZAPUSK_AFTER,
     ]);
@@ -139,14 +127,6 @@ describe("бесплатного периода на лендинге нет", (
 });
 
 describe("«Как проходит запуск и когда платить»", () => {
-  // Словарь держит неразрывный пробел перед тире сам, конфиг — склейкой при отрисовке
-  it("ru — в FAQ главной тот же ответ, что на подстраницах", () => {
-    expect(readLanding(RU).faq.items).toContainEqual({
-      question: glueDash(LAUNCH_AND_PAYMENT_FAQ.question),
-      answer: glueDash(LAUNCH_AND_PAYMENT_FAQ.answer),
-    });
-  });
-
   it.each(languages)(
     "%s — вопрос есть: 14 дней и строка про R-Keeper",
     (lng) => {
@@ -156,30 +136,9 @@ describe("«Как проходит запуск и когда платить»"
       expect(launch?.question).toBeTruthy();
     },
   );
-
-  it("на /voprosy — тот же вопрос", () => {
-    expect(LANDING_PAGES[LANDING_PAGE.VOPROSY].faq).toContainEqual(
-      LAUNCH_AND_PAYMENT_FAQ,
-    );
-  });
-
-  it("цена в ответе «Сколько это стоит?» — из тарифов, без помесячной", () => {
-    const year = PRICING_PLANS.find((plan) => plan.months === 12);
-    const month = PRICING_PLANS.find((plan) => plan.months === 1);
-    expect(LICENSE_PRICE_TERMS).toContain(
-      `${formatRub(year?.pricePerMonth ?? 0)} ₽`,
-    );
-    expect(LICENSE_PRICE_TERMS).toContain(
-      `${formatRub(year?.priceRub ?? 0)} ₽ одним платежом`,
-    );
-    // Руслан 25.10: помесячную цену в ответах не называем.
-    const monthly = `${formatRub(month?.priceRub ?? 0)} ₽`;
-    expect(LICENSE_PRICE_TERMS).not.toContain(monthly);
-    expect(JSON.stringify(LANDING_PAGES)).not.toContain(monthly);
-  });
 });
 
-describe("/zapusk — как мы работаем", () => {
+describe("Диалог «Как мы работаем»", () => {
   const texts = collectStrings([ZAPUSK_HOW, ZAPUSK_AFTER]);
 
   it("для клиента — «автоматическая приёмка», без «раннера»", () => {
@@ -192,38 +151,5 @@ describe("/zapusk — как мы работаем", () => {
     const howTitles = ZAPUSK_HOW.steps.map((step) => step.title);
     for (const step of ZAPUSK_AFTER.steps)
       expect(howTitles).not.toContain(step.title);
-  });
-});
-
-describe("R-Keeper — лицензия у дилера", () => {
-  const LICENSE_CODE = "640390001";
-  const page = LANDING_PAGES[LANDING_PAGE.RKEEPER];
-  const setupBlock = page.blocks.find(
-    (block) => block.title === "Что нужно для подключения",
-  );
-
-  it("в «Что нужно для подключения» и в вопросе — модуль и код", () => {
-    expect(setupBlock?.text).toContain(LICENSE_CODE);
-    const question = page.faq.find(
-      (item) => item.question === "Что купить у дилера R-Keeper?",
-    );
-    expect(question?.answer).toContain(LICENSE_CODE);
-    expect(question?.answer).toContain("Интерфейс подключения к WS Нямбот");
-  });
-
-  it("наших цен и реквизитов лицензии на сайте нет", () => {
-    const all = JSON.stringify(LANDING_PAGES);
-    expect(all).not.toMatch(/13[\s ]?500/u);
-    expect(all).not.toMatch(/Салимов/u);
-  });
-
-  it("карточки страницы — одной длины ±15%", () => {
-    const lengths = page.blocks.map((block) => block.text.length);
-    const average =
-      lengths.reduce((sum, length) => sum + length, 0) / lengths.length;
-    for (const length of lengths) {
-      expect(length).toBeGreaterThanOrEqual(average * 0.85);
-      expect(length).toBeLessThanOrEqual(average * 1.15);
-    }
   });
 });

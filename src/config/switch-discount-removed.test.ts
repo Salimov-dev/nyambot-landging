@@ -1,12 +1,11 @@
 import { readdirSync, readFileSync } from "fs";
 import { join, relative, resolve } from "path";
 import { describe, expect, it } from "vitest";
-import { LANDING_PAGES } from "@/config/landing-pages.config";
 import { SEO_CONFIG } from "@/config/seo.config";
 import {
   ZAPUSK_AFTER,
   ZAPUSK_HOW,
-  ZAPUSK_PAGE,
+  ZAPUSK_SECTION,
 } from "@/config/zapusk-page.config";
 
 /**
@@ -89,9 +88,8 @@ describe("акции «скидка 50% при переходе» на ленд�
 
   it("тексты страниц без скидки", () => {
     const texts = collectStrings([
-      LANDING_PAGES,
       SEO_CONFIG,
-      ZAPUSK_PAGE,
+      ZAPUSK_SECTION,
       ZAPUSK_HOW,
       ZAPUSK_AFTER,
     ]);

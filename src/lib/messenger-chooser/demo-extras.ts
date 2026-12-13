@@ -59,7 +59,7 @@ const DEMO_EXTRA_TEXT: Record<IDemoExtraKind, { title: string; text: string }> =
   };
 
 export const DEMO_EXTRA_ACTION = {
-  href: LINKS.pages.qrCode,
+  href: `/${LINKS.anchors.guestsPath}`,
   label: "Как работает один QR-код",
 } as const;
 

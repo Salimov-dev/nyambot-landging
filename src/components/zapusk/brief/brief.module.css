@@ -5,6 +5,7 @@
 
 /* Форма и шаги — одной узкой колонкой: поле на всю ширину читается легче */
 .area {
+  scroll-margin-top: 80px;
   display: grid;
   gap: 24px;
   width: 100%;

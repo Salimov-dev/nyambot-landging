@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from "fs";
 import { join, resolve } from "path";
 import { describe, expect, it } from "vitest";
-import { LANDING_PAGES } from "@/config/landing-pages.config";
 
 /**
  * Сторож секции «Лояльность» (план «Лендинг: блок Лояльность», 11.10.2026).
@@ -43,20 +42,18 @@ describe("секция «Лояльность» в локалях", () => {
     expect(languages.length).toBeGreaterThan(1);
   });
 
-  it.each(languages)("%s — заголовок, ссылка и все три карточки", (lng) => {
+  it.each(languages)("%s — заголовок и все три карточки", (lng) => {
     const block = readLanding(lng)[SECTION] as
       | {
           title: string;
           subtitle: string;
           badgeNew: string;
-          more: string;
           items: Record<string, { name: string; note: string }>;
         }
       | undefined;
     expect(block?.title).toBeTruthy();
     expect(block?.subtitle).toBeTruthy();
     expect(block?.badgeNew).toBeTruthy();
-    expect(block?.more).toBeTruthy();
     for (const id of CARD_IDS) {
       expect(block?.items[id]?.name).toBeTruthy();
       expect(block?.items[id]?.note).toBeTruthy();
@@ -78,16 +75,9 @@ describe("секция «Лояльность» в локалях", () => {
 });
 
 describe("r_k Friends на страницах лендинга", () => {
-  const pages = Object.values(LANDING_PAGES);
-  const friendsTexts = [
-    ...pages.flatMap((page) => [
-      page.metaDescription,
-      page.lead,
-      ...page.blocks.map((block) => block.text),
-      ...page.faq.map((item) => item.answer),
-    ]),
-    ...collectStrings(readLanding(RU)),
-  ].filter((text) => text.includes(FRIENDS));
+  const friendsTexts = collectStrings(readLanding(RU)).filter((text) =>
+    text.includes(FRIENDS),
+  );
 
   it("о Friends говорят страницы", () => {
     expect(friendsTexts.length).toBeGreaterThan(0);
@@ -98,7 +88,6 @@ describe("r_k Friends на страницах лендинга", () => {
   });
 
   it("ссылок на гайд по Friends нет", () => {
-    expect(JSON.stringify(LANDING_PAGES)).not.toMatch(FRIENDS_GUIDE);
     expect(JSON.stringify(readLanding(RU))).not.toMatch(FRIENDS_GUIDE);
   });
 });

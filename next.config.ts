@@ -30,7 +30,35 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   output: "standalone",
   async redirects() {
-    return [{ source: "/vozmozhnosti", destination: "/", permanent: true }];
+    const retiredLandingPages = [
+      "/vozmozhnosti",
+      "/bezopasnost",
+      "/brendirovanie",
+      "/bron-stolov",
+      "/elektronnoe-menyu",
+      "/iiko",
+      "/integracii",
+      "/komanda",
+      "/korporativnye-obedy",
+      "/loyalnost",
+      "/mini-prilozhenie-dlya-restorana",
+      "/moduli",
+      "/odin-qr-kod",
+      "/rabota-s-zalom",
+      "/rkeeper",
+      "/sayt-ili-prilozhenie",
+      "/set-i-franshiza",
+      "/voprosy",
+      "/zakazy-v-max-i-telegram",
+    ];
+    return [
+      ...retiredLandingPages.map((source) => ({
+        source,
+        destination: "/",
+        permanent: true,
+      })),
+      { source: "/zapusk", destination: "/#zayavka", permanent: true },
+    ];
   },
 };
 

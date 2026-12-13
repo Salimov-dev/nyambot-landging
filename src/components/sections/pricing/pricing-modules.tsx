@@ -1,17 +1,15 @@
 "use client";
 
-import { PageLink as Link } from "@/components/ui/page-link/page-link";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { CheckIcon } from "@/components/ui/icons/icons";
 import { useHasTranslation } from "@/hooks/use-has-translation.hook";
-import { LINKS } from "@/config/links.config";
 import {
   LICENSE_MODULE,
   LICENSE_MODULES,
   type ILicenseModule,
 } from "@/config/modules-pricing.config";
-import { ModulePrice } from "@/components/landing-page/module-price";
+import { ModulePrice } from "./module-price";
 import {
   CONTACT_WIDGET_SOURCE,
   openContactWidget,
@@ -45,13 +43,6 @@ const MODULE_POINTS: Record<ILicenseModule, readonly IModulePoint[]> = {
     MODULE_POINT.MENU,
     MODULE_POINT.ADMIN,
   ],
-};
-
-/** Куда ведёт «Подробнее»: у зала свой хаб, у ИИ — раздел на странице модулей */
-const MODULE_MORE_HREF: Record<ILicenseModule, string> = {
-  [LICENSE_MODULE.CORPORATE]: LINKS.pages.corporateLunches,
-  [LICENSE_MODULE.HALL]: LINKS.pages.hall,
-  [LICENSE_MODULE.AI_CHAT]: LINKS.pages.modules,
 };
 
 /** Условия модулей — ключи `pricing.modules.rules.<ключ>` */
@@ -105,7 +96,6 @@ export function PricingModules({ isInView }: { isInView: boolean }) {
             </h4>
             <ModulePrice
               module={licenseModule}
-              className={styles.price}
               labels={{
                 perMonth: t("pricing.modules.perMonth"),
                 term: t("pricing.modules.term"),
@@ -124,13 +114,6 @@ export function PricingModules({ isInView }: { isInView: boolean }) {
             <p className={styles.note}>
               {t(`pricing.modules.items.${licenseModule}.note`)}
             </p>
-
-            <Link
-              href={MODULE_MORE_HREF[licenseModule]}
-              className={styles.more}
-            >
-              {t("pricing.modules.more")} →
-            </Link>
           </article>
         ))}
       </div>
@@ -144,9 +127,6 @@ export function PricingModules({ isInView }: { isInView: boolean }) {
       </ul>
 
       <div className={styles.actions}>
-        <Link href={LINKS.pages.modules} className={styles.more}>
-          {t("pricing.modules.allCta")} →
-        </Link>
         {/* Канал гость выбирает сам: кнопка связи — MAX, Телеграм и почта */}
         <button
           type="button"

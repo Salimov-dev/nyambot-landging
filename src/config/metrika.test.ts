@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { landingLaunchHref, landingPageSlug, readLandingFrom } from "./metrika";
 
-/** Страница посадочной в целях Метрики и в `/zapusk?from=` (Руслан 25.10.2026). */
-describe("страница посадочной в целях Метрики", () => {
+describe("источник заявки в целях Метрики", () => {
   it("slug — адрес страницы без «/»", () => {
-    expect(landingPageSlug("/rabota-s-zalom")).toBe("rabota-s-zalom");
-    expect(landingPageSlug("/elektronnoe-menyu")).toBe("elektronnoe-menyu");
+    expect(landingPageSlug("/blog-kak-rabotaet")).toBe("blog-kak-rabotaet");
   });
 
   it("корень и вложенные адреса — без страницы", () => {
@@ -13,19 +11,21 @@ describe("страница посадочной в целях Метрики", (
     expect(landingPageSlug("/a/b")).toBeNull();
   });
 
-  it("from читается из адреса /zapusk", () => {
-    expect(readLandingFrom("?from=bron-stolov")).toBe("bron-stolov");
-    expect(readLandingFrom("?utm_source=yandex&from=moduli")).toBe("moduli");
+  it("from читается из адреса главной", () => {
+    expect(readLandingFrom("?from=blog-kak-rabotaet")).toBe(
+      "blog-kak-rabotaet",
+    );
+    expect(readLandingFrom("?utm_source=yandex&from=blog")).toBe("blog");
   });
 
-  it("ссылка на запуск с посадочной сохраняет страницу для заявки", () => {
-    const page = landingPageSlug("/zakazy-v-max-i-telegram");
+  it("ссылка из блога прокручивает главную к форме и сохраняет источник", () => {
+    const page = landingPageSlug("blog-kak-rabotaet");
     const href = landingLaunchHref(page);
-    expect(href).toBe("/zapusk?from=zakazy-v-max-i-telegram");
+    expect(href).toBe("/?from=blog-kak-rabotaet#zayavka");
     expect(readLandingFrom(new URL(href, "https://nyambot.ru").search)).toBe(
       page,
     );
-    expect(landingLaunchHref(null)).toBe("/zapusk");
+    expect(landingLaunchHref(null)).toBe("/#zayavka");
   });
 
   it("кривое или пустое from — без страницы", () => {

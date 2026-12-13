@@ -4,7 +4,6 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { PageLink as Link } from "@/components/ui/page-link/page-link";
 import { Typography } from "antd";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { theme } from "@/config/theme";
@@ -165,25 +164,6 @@ export function IntegrationsSection() {
             onGroupChange={onCashChange}
             className={styles.videoWrap}
           />
-        </motion.div>
-
-        {/* Ссылки рядом с логотипами касс: тому, кто узнал свою кассу,
-            дальше нужна не общая страница, а разбор именно этой интеграции */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className={styles.moreRow}
-        >
-          <Link href={LINKS.pages.iiko} className={styles.moreLink}>
-            {t("integrations.moreIiko")}
-          </Link>
-          <Link href={LINKS.pages.rkeeper} className={styles.moreLink}>
-            {t("integrations.moreRkeeper")}
-          </Link>
-          <Link href={LINKS.pages.integrations} className={styles.moreLink}>
-            {t("integrations.moreAll")}
-          </Link>
         </motion.div>
 
         <motion.div

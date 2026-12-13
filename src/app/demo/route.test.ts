@@ -46,10 +46,10 @@ describe("GET /demo/<ресурс>", () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("Здесь будет сайт заведения");
-    expect(html).toContain(`href="${LINKS.pages.qrCode}"`);
+    expect(html).toContain(`href="/${LINKS.anchors.guestsPath}"`);
     // У заглушки — обычная кнопка, ярлыки только в блоке «Ещё у заведения».
     expect(html).toContain(
-      `<a class="btn btn-extra" href="${LINKS.pages.qrCode}">`,
+      `<a class="btn btn-extra" href="/${LINKS.anchors.guestsPath}">`,
     );
     expect(html).not.toContain('class="extra-tile"');
   });

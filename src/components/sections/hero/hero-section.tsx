@@ -2,13 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Button, Flex, Typography } from "antd";
 import { PhoneMockup } from "@/components/ui/phone-mockup/phone-mockup";
 import { LINKS } from "@/config/links.config";
 import { reachGoal } from "@/config/metrika";
-import { useHasTranslation } from "@/hooks/use-has-translation.hook";
 import { theme } from "@/config/theme";
 import {
   getSkolkovoLogo,
@@ -17,33 +15,12 @@ import {
 } from "@/config/skolkovo.config";
 import { CheckIcon, QrCodeIcon } from "@/components/ui/icons/icons";
 import { TypedAccent, splitAccent } from "./typed-accent";
-import { isSolutionVisible } from "@/config/solutions-navigation.config";
 import styles from "./hero-section.module.css";
 
 const { Title, Text } = Typography;
 
-const SCENARIOS = [
-  {
-    id: "messengers",
-    href: LINKS.pages.messengers,
-    label: "hero.scenarios.messengers",
-  },
-  {
-    id: "ownChannels",
-    href: LINKS.pages.ownChannels,
-    label: "hero.scenarios.delivery",
-  },
-  {
-    id: "miniapp",
-    href: LINKS.pages.miniapp,
-    label: "scenarios.pages.miniapp.nav",
-  },
-  { id: "hall", href: LINKS.pages.hall, label: "hero.scenarios.hall" },
-] as const;
-
 export function HeroSection() {
   const { t, i18n } = useTranslation("landing");
-  const hasScenarios = useHasTranslation("hero.scenarios.messengers");
   const videoRef = useRef<HTMLVideoElement>(null);
   const titleParts = splitAccent(t("hero.title"));
   const skolkovoLogo = getSkolkovoLogo(
@@ -124,7 +101,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Основная дорога — запуск нашими руками на `/zapusk`, вторая
+            {/* Основная дорога — заявка на запуск, вторая
                 кнопка — демо (Руслан 11.10.2026: живое демо убеждает раньше
                 выбора). «Настрою сам» с сайта убрана 17.10.2026 —
                 саморегистрация в СРМ закрыта */}
@@ -133,7 +110,7 @@ export function HeroSection() {
                 <Button
                   type="primary"
                   size="large"
-                  href={LINKS.pages.zapusk}
+                  href={LINKS.anchors.launch}
                   className={styles.primaryBtn}
                   onClick={() => reachGoal("click_trial", { to: "zapusk" })}
                 >
@@ -144,31 +121,12 @@ export function HeroSection() {
                   size="large"
                   href={LINKS.anchors.tryDemo}
                   className={styles.secondaryBtn}
-                  onClick={() => reachGoal("click_features")}
+                  onClick={() => reachGoal("click_demo_section")}
                 >
                   {t("hero.ctaSecondary")}
                 </Button>
               </Flex>
             </div>
-
-            {hasScenarios ? (
-              <nav className={styles.scenarios} aria-label={t("nav.solutions")}>
-                {SCENARIOS.filter(({ href }) =>
-                  isSolutionVisible(href, i18n.language),
-                ).map(({ id, href, label }) => (
-                  <Link
-                    key={id}
-                    href={href}
-                    onClick={() =>
-                      reachGoal("click_solution", { page: id, from: "hero" })
-                    }
-                  >
-                    {t(label)}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                ))}
-              </nav>
-            ) : null}
 
             <div>
               <Flex gap={10} wrap className={styles.pills}>

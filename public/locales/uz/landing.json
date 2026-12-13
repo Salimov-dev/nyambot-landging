@@ -1,8 +1,4 @@
 {
-  "launchByPage": {
-    "orders": "Buyurtmalarni kassamga ulash",
-    "delivery": "Maskanim uchun yetkazib berishni yo‘lga qo‘yish"
-  },
   "shorts": {
     "title": "Nyambot amalda",
     "carousel": "karusel",
@@ -32,7 +28,6 @@
     "title": "Individual employee lunches, delivered to the office together",
     "subtitle": "Everyone chooses and pays for their own meal. You pack individual orders and deliver the whole batch to the office.",
     "price": "{{price}} RUB per month per location · the complete module for your Nyambot license",
-    "more": "More about corporate lunches",
     "points": {
       "order": {
         "title": "Everyone orders independently",
@@ -71,19 +66,16 @@
         "text": "Mehmon sana, vaqt va stolni tanlaydi; bron iiko yoki R-Keeper’ga tushadi. Bot tasdiq va eslatma yuboradi"
       }
     },
-    "moduleNote": "«Zal bilan ishlash» moduli Nyambot litsenziyasiga ulanadi — iiko yoki R-Keeper bor har bir nuqta uchun oyiga {{price}} ₽",
-    "more": "Zal bilan ishlash haqida",
-    "menuLink": "Stoldan buyurtmali QR menyu"
+    "moduleNote": "«Zal bilan ishlash» moduli Nyambot litsenziyasiga ulanadi — iiko yoki R-Keeper bor har bir nuqta uchun oyiga {{price}} ₽"
   },
   "nav": {
     "blog": "Blog",
-    "features": "Imkoniyatlar",
-    "solutions": "Yechimlar",
     "pricing": "Tariflar",
     "faq": "Savollar",
     "docs": "Hujjatlar",
     "openCrm": "CRM ochish",
-    "crm": "CRM"
+    "crm": "CRM",
+    "launch": "Ishga tushirish uchun ariza"
   },
   "skolkovo": {
     "alt": "«Skolkovo» loyihasi ishtirokchisi"
@@ -94,12 +86,7 @@
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
     "trial": "Narxlar ochiq · buyurtmadan foiz yoʻq · stollarda QR-kod",
-    "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga",
-    "scenarios": {
-      "messengers": "Buyurtma boti",
-      "delivery": "O‘z yetkazib berishing",
-      "hall": "Stoldan QR-buyurtma"
-    }
+    "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga"
   },
   "freeReview": {
     "title": "Toʻliq ishga tushirish — bepul",
@@ -157,36 +144,6 @@
     "pricingCta": "Tariflarni koʻrish",
     "category": "Oʻrnatish kerak boʻlgan alohida ilova emas. Kirib kelish kerak boʻlgan sayt emas. Foiz olib, mehmonni oʻzida qoldiradigan agregator emas. Oʻz brendlangan buyurtma ilovang — dasturlashsiz"
   },
-  "benefits": {
-    "label": "Imkoniyatlar",
-    "title": "O'sha mehmonlardan ko'proq daromad ol",
-    "items": {
-      "retention": {
-        "title": "Takroriy buyurtmalar komissiyasiz",
-        "text": "Agregator har bir buyurtmadan 25–35% oladi — birinchisidan ham, keyingi hammasidan ham. Nyambot qat’iy obuna oladi va foiz olmaydi. Mehmon sening kanalingga qaytadi va sening bazangda qoladi"
-      },
-      "growth": {
-        "title": "Oʻrtacha chek yuqoriroq, takroriy buyurtmalar koʻproq",
-        "text": "Modifikatorlar, kombo, aksiyalar, ballar va tarqatmalar chekni oshiradi va mehmonni qaytaradi — qo‘l mehnatisiz"
-      },
-      "segmentBroadcast": {
-        "title": "Uxlab qolgan mehmonlarni qaytar",
-        "text": "Segment tanlaysan — «Uxlab qolganlar», «Ketganlar» yoki «Doimiy» — va rasm hamda menyu tugmasi bilan xabar yozasan. Keyin nechta mehmon buyurtma berganini koʻrasan"
-      },
-      "constructor": {
-        "title": "Mehmon taomni o‘ziga moslab yig‘adi",
-        "text": "Piyozni olib tashlash, pishloq qo‘shish, ikki qavat kotlet olish. Tarkib chekka kassa chop etadigan satrning aynan o‘zi bilan tushadi"
-      },
-      "guestChat": {
-        "title": "Mehmon soʻraydi — bot darhol javob beradi",
-        "text": "«Buyurtmam qayerda?», «Soat nechagacha ishlaysizlar?» — bot darhol javob beradi, «Chatda SI» moduli bilan esa menyu boʻyicha ham maslahat beradi: taomlarni narxi bilan aytadi va menyuni ochadi — mehmon administratorni kutmasdan buyurtma beradi. Agar mehmonga odam kerak boʻlsa, bot smenadagi administratorni chaqiradi"
-      },
-      "delivery": {
-        "title": "O‘z xodimlarisiz yetkazib berish",
-        "text": "Yandex.Delivery kuryeri bir teginishda chaqiriladi. O‘z kuryerlaring ham qo‘llab-quvvatlanadi — o‘zing tanlaysan"
-      }
-    }
-  },
   "crmDemo": {
     "tag": "O'z ishlab chiqishimiz CRM",
     "title": "Butun tarmoq bitta kabinetda",
@@ -209,9 +166,7 @@
     "tgCta": "Telegram'da ochish",
     "maxCta": "MAX'da ochish",
     "qrTitle": "Ikkala messenjer uchun bitta QR-kod",
-    "qrText": "Telefon kamerasini to‘g‘rila — mehmonlaring ko‘radigan tanlash sahifasi ochiladi. Qadoqda, zalda va reklamada ikkita o‘rniga bitta kod chop etasan.",
-    "qrOpen": "Tanlash sahifasini ochish",
-    "qrMore": "Qanday ishlaydi"
+    "qrOpen": "Tanlash sahifasini ochish"
   },
   "pricing": {
     "modules": {
@@ -220,7 +175,6 @@
       "tag": "Modul",
       "perMonth": "har bir nuqta uchun oyiga",
       "term": "Muddat: 1 oydan litsenziya oxirigacha",
-      "more": "Batafsil",
       "items": {
         "corporate": {
           "name": "Korporativ tushliklar",
@@ -254,7 +208,6 @@
         "term": "Modul muddati litsenziya muddatidan oshmaydi",
         "anytime": "Ishga tushganda yoki keyin istalgan vaqtda ulaymiz"
       },
-      "allCta": "Barcha modullar",
       "askCta": "Modulni ulash"
     },
     "label": "Tariflar",
@@ -283,7 +236,6 @@
     "title": "Savollar qoldimi?",
     "notFound": "Javob topolmadingmi?",
     "askSupport": "Qo'llab-quvvatlashdan so'ra:",
-    "moreCta": "Barcha savollar",
     "items": [
       {
         "question": "Kassani almashtirishga toʻgʻri keladimi?",
@@ -355,11 +307,7 @@
     "crmConsent": "CRM foydalanuvchilari uchun rozilik",
     "allRights": "Barcha huquqlar himoyalangan",
     "madeInRussia": "Rossiyada ishlab chiqilgan · ma'lumotlar RFda saqlanadi · 152-FZ",
-    "trademarks": "iiko, R-Keeper, ЮKassa, Yandex.Pay, Yandex.Delivery, Telegram va MAX nomlari va logotiplari o'z huquq egalariga tegishli bo'lib, moslikni ko'rsatish uchun ishlatilgan",
-    "pageIiko": "Nyambot va iiko",
-    "pageRkeeper": "Nyambot va R-Keeper",
-    "pageMessengers": "MAX va Telegramda buyurtmalar",
-    "solutions": "Yechimlar"
+    "trademarks": "iiko, R-Keeper, ЮKassa, Yandex.Pay, Yandex.Delivery, Telegram va MAX nomlari va logotiplari o'z huquq egalariga tegishli bo'lib, moslikni ko'rsatish uchun ishlatilgan"
   },
   "video": {
     "socialHeading": "Nyambot haqida ko'proq videolar — ijtimoiy tarmoqlarimizda"
@@ -377,9 +325,6 @@
       "yandexPay": "Yandex.Pay",
       "yandexDelivery": "Yandex.Delivery"
     },
-    "moreIiko": "iiko haqida batafsil",
-    "moreRkeeper": "R-Keeper haqida batafsil",
-    "moreAll": "Barcha integratsiyalar",
     "video": {
       "iikoOrder": "Mehmon MAX yoki Telegram'da buyurtma berdi",
       "iikoArrived": "Buyurtma iiko'da oʻzi paydo boʻldi",
@@ -394,7 +339,6 @@
     "title": "Mehmonlarni qaytaradigan bonuslar — seniki yoki bizniki",
     "subtitle": "Bonuslar, aksiyalar va promokodlar MAX va Telegram'dagi buyurtmaning oʻzida ishlaydi. Kassada dastur bor — uni ulaymiz, yoʻq — NyamClub'ni yoqamiz",
     "badgeNew": "Yangi",
-    "more": "Sodiqlik haqida batafsil",
     "items": {
       "nyambot": {
         "name": "NyamClub",
@@ -429,8 +373,7 @@
       "courier": "Kuryer «Yetkazildi»ni belgilaydi — mehmon holatni MAX yoki Telegram'da darhol koʻradi",
       "all": "Har kim — oʻz qurilmasidan, hech narsa oʻrnatish shart emas"
     },
-    "note": "Kassasiz va R-Keeper bilan — oshxona va oʻz kuryerlaring. iiko bilan — smena administratori uchun buyurtmalar",
-    "more": "«Komanda» haqida batafsil"
+    "note": "Kassasiz va R-Keeper bilan — oshxona va oʻz kuryerlaring. iiko bilan — smena administratori uchun buyurtmalar"
   },
   "forWhom": {
     "title": "Har qanday ovqatlanish formati uchun",
@@ -476,62 +419,6 @@
     },
     "outcome": "Keyin mehmon muassasa botiga obuna boʻladi: uning buyurtmalari, kontaktlari va ballari — seniki, maydoncha emas",
     "note": "Havolani va MAX hamda Telegram uchun umumiy QR-kodni CRMdan olasan va xohlagan joyga qo'yasan: xaritadagi kartochkaga, ijtimoiy tarmoqlar sarlavhasiga, sayt tugmasiga, qadoqqa va chekka"
-  },
-  "solutions": {
-    "moduleGroup": "Qoʻshimcha modullar",
-    "label": "Yechimlar",
-    "title": "Batafsilroq tushunmoqchi bo‘lsang",
-    "subtitle": "Eng ko‘p so‘raladigan mavzular bo‘yicha alohida sahifalar",
-    "items": {
-      "hall": {
-        "title": "Zal bilan ishlash",
-        "text": "Mehmon stoldagi QR'ni skanerlaydi va ofitsiantsiz oʻzi buyurtma beradi — buyurtma toʻgʻridan-toʻgʻri iiko va R-Keeper kassasiga. Yana qoʻngʻiroqsiz stol bron qilish"
-      },
-      "komanda": {
-        "title": "«Komanda» ilovasi",
-        "text": "Smena administratori, oshpaz, o‘z kuryerlaring va Yandex.Delivery — telefon, planshet va kompyuterda"
-      },
-      "loyalty": {
-        "title": "Sodiqlik",
-        "text": "NyamClub yoki kassa sodiqligi: ballar, aksiyalar, promokodlar va sovg‘alar buyurtmada"
-      },
-      "iiko": {
-        "title": "iiko bilan integratsiya",
-        "text": "Menyu va stop-ro‘yxatlar kassadan, buyurtma iiko’ga yetkazib berish sifatida tushadi, foydani kassa dasturi hisoblaydi"
-      },
-      "rkeeper": {
-        "title": "R-Keeper bilan integratsiya",
-        "text": "Menyu va stop-ro‘yxatlar kassadan, o‘z kuryerlaring yoki kassaning yetkazib berish moduli, NyamClub yoki bulutli sodiqlik"
-      },
-      "integrations": {
-        "title": "Barcha integratsiyalar",
-        "text": "iiko va R-Keeper kassalari, sodiqlik dasturlari, YooKassa, Yandex Pay va Yandex Delivery"
-      },
-      "network": {
-        "title": "Tarmoq va franshiza",
-        "text": "Nuqtalar, rollar, shaharlar va hisoblar bitta kabinetda. Franchayzi nimani ko‘radi, bosh ofis esa nimani"
-      },
-      "ownChannels": {
-        "title": "Sayt yoki ilova",
-        "text": "Messenjerdagi kanal sayt va o‘z ilovangdan nimasi bilan farq qiladi va nega u ular bilan yonma-yon kerak"
-      },
-      "qrCode": {
-        "title": "Umumiy QR-kod",
-        "text": "Qadoq va reklamada bitta kod: mehmon messenjerni o‘zi tanlaydi, o‘z domeningda esa kod seniki bo‘lib qoladi"
-      },
-      "branding": {
-        "title": "Brending",
-        "text": "Vitrina va QR-kod sahifasi muassasa ranglarida, kod markazida logotip — barcha nuqtalar uchun bitta peshlavha"
-      },
-      "security": {
-        "title": "Ma’lumotlar xavfsizligi",
-        "text": "152-FZ, Rossiyada saqlash, mehmon ma’lumotlari kimga beriladi va kimga — hech qachon"
-      },
-      "faq": {
-        "title": "Barcha savollar",
-        "text": "Kassa, to‘lov, yetkazib berish, ishga tushirish, zal va modullar haqida savollar"
-      }
-    }
   },
   "whyNow": {
     "label": "Nega aynan hozir",

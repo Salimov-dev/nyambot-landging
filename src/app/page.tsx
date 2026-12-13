@@ -20,9 +20,9 @@ import { GuestsPathSection } from "@/components/sections/guests-path/guests-path
 import { KomandaSection } from "@/components/sections/komanda/komanda-section";
 import { HallSection } from "@/components/sections/hall/hall-section";
 import { CorporateSection } from "@/components/sections/corporate/corporate-section";
-import { SolutionsSection } from "@/components/sections/solutions/solutions-section";
 import { CtaSection } from "@/components/sections/cta/cta-section";
 import { SocialSection } from "@/components/sections/social/social-section";
+import { ZapuskSection } from "@/components/zapusk/zapusk-section";
 import { PRICING_PLANS } from "@/config/pricing.config";
 import { SEO_CONFIG, createPageMetadata } from "@/config/seo.config";
 
@@ -45,8 +45,7 @@ export default function LandingPage() {
       {/* 🔴 Длина — не украшение, а причина отказа: медиана визита 15 секунд,
           до четверти прежней страницы доходили 5,5% визитов с рекламы. Разделы
           «Сайт или приложение», «Сеть и франшиза», «Безопасность», «Почему мы»,
-          «Как работает» и «Переезд» уехали на собственные адреса — это входы из
-          выдачи, а ссылки на них собраны в секции «Решения». */}
+          «Как работает» и «Переезд» сняты с лендинга. */}
       <main className="landing-main">
         {/* Порядок (Руслан 13.10.2026) — по вопросам, которые ресторатор задаёт
             себе по ходу чтения, чтобы картина сервиса складывалась по шагам:
@@ -58,7 +57,7 @@ export default function LandingPage() {
                заказ (интеграции) → кто его готовит и везёт («Команда») →
                почему гость вернётся (лояльность) → что видишь ты (кабинет).
             В. Почему мы и сколько — запуск бесплатно → выгоды и сравнение →
-               тарифы → решения → вопросы → действие.
+               тарифы → вопросы → действие.
             «Попробуй прямо сейчас» живёт внутри «Витрины» (два телефона с
             роликами подряд читались повтором). */}
         <HeroSection />
@@ -79,9 +78,9 @@ export default function LandingPage() {
         <KillerSection />
         <CompareSection />
         <PricingSection plans={PRICING_PLANS} />
-        <SolutionsSection />
         <FaqSection />
         <CtaSection />
+        <ZapuskSection />
         <SocialSection />
       </main>
       <Footer />

@@ -3,13 +3,10 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Typography } from "antd";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { useHasTranslation } from "@/hooks/use-has-translation.hook";
 import { theme } from "@/config/theme";
-import { LINKS } from "@/config/links.config";
 import styles from "./loyalty-section.module.css";
 
 const { Title, Text } = Typography;
@@ -67,8 +64,6 @@ export function LoyaltySection() {
   const { t } = useTranslation("landing");
   const { ref, isInView } = useScrollAnimation();
   const hasSection = useHasTranslation(SECTION_KEY);
-  // На самой странице лояльности ссылка «Подробнее» вела бы на неё же
-  const isLoyaltyPage = usePathname() === LINKS.pages.loyalty;
 
   if (!hasSection) return null;
 
@@ -151,19 +146,6 @@ export function LoyaltySection() {
             </li>
           ))}
         </motion.ul>
-
-        {!isLoyaltyPage && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className={styles.moreRow}
-          >
-            <Link href={LINKS.pages.loyalty} className={styles.moreLink}>
-              {t("loyaltyBlock.more")}
-            </Link>
-          </motion.div>
-        )}
       </div>
     </section>
   );

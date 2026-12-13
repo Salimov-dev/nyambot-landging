@@ -18,7 +18,6 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "killer", label: "Главное" },
   { id: "compare", label: "Сравнение" },
   { id: "pricing", label: "Тарифы" },
-  { id: "solutions", label: "Решения" },
   { id: "faq", label: "Вопросы" },
   { id: "cta", label: "Начать" },
 ];

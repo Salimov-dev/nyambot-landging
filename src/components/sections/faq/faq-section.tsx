@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Collapse, Flex, Typography } from "antd";
@@ -24,8 +23,7 @@ const { Title, Text } = Typography;
  * словарь дорос до шестнадцати: семь ответов были написаны, переведены и не
  * показывались никому, хотя разметка отдавала их поисковикам.
  *
- * На главной теперь девять вопросов — остальные живут на /voprosy вместе со
- * своей разметкой FAQPage, поэтому видимое и размеченное снова совпадают.
+ * Главная и разметка FAQPage используют один словарь.
  */
 const FAQ_COUNT = (ruLanding.faq.items as unknown[]).length;
 
@@ -130,15 +128,6 @@ export function FaqSection() {
             wrap
             className={styles.supportHint}
           >
-            <Link
-              href={LINKS.pages.faq}
-              className={styles.moreLink}
-              onClick={() =>
-                reachGoal("click_solution", { page: "faq", from: "section" })
-              }
-            >
-              {t("faq.moreCta")} →
-            </Link>
             <Text style={{ color: theme.colors.textTertiary, fontSize: 14 }}>
               {t("faq.notFound")}
             </Text>

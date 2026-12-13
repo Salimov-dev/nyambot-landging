@@ -3,11 +3,9 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { PageLink as Link } from "@/components/ui/page-link/page-link";
 import { Typography } from "antd";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { theme } from "@/config/theme";
-import { LINKS } from "@/config/links.config";
 import { CheckIcon } from "@/components/ui/icons/icons";
 import {
   StepVideo,
@@ -131,9 +129,6 @@ export function KomandaSection() {
             <CheckIcon size={16} />
             {t("komanda.note")}
           </span>
-          <Link href={LINKS.pages.komanda} className={styles.moreLink}>
-            {t("komanda.more")}
-          </Link>
         </motion.div>
       </div>
     </section>

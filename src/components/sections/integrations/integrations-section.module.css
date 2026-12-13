@@ -129,26 +129,6 @@
   }
 }
 
-/* Ссылки на разборы интеграций — между логотипами касс и плашкой «кассы нет» */
-.moreRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  margin-top: 28px;
-}
-
-.moreLink {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.moreLink:hover {
-  text-decoration: underline;
-}
-
 /* Логотипы касс из ролика — кнопки: подсветка у той, чья часть идёт */
 /* Логотип-ссылка на сайт сервиса (ЮKassa) */
 .logoLink {

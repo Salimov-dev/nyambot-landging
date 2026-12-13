@@ -73,7 +73,7 @@ export function CtaSection() {
               <Button
                 type="primary"
                 size="large"
-                href={LINKS.pages.zapusk}
+                href={LINKS.anchors.launch}
                 className={styles.primaryBtn}
                 onClick={() => reachGoal("click_trial", { to: "zapusk" })}
               >

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "fs";
 import { join, relative, resolve } from "path";
 import { describe, expect, it } from "vitest";
 import { LINKS } from "@/config/links.config";
-import { ZAPUSK_PAGE } from "@/config/zapusk-page.config";
+import { ZAPUSK_SECTION } from "@/config/zapusk-page.config";
 
 /**
  * Сторож закрытой саморегистрации (решение Руслана 17.10.2026): большинство
@@ -91,9 +91,9 @@ describe("саморегистрации на лендинге нет", () => {
     expect(hits).toEqual([]);
   });
 
-  it("/zapusk — без строки «Хочешь настроить сам?»", () => {
-    expect(collectStrings(ZAPUSK_PAGE).filter(hasSelfSetupText)).toEqual([]);
-    expect(Object.keys(ZAPUSK_PAGE)).not.toContain("selfServe");
+  it("заявка на главной — без строки «Хочешь настроить сам?»", () => {
+    expect(collectStrings(ZAPUSK_SECTION).filter(hasSelfSetupText)).toEqual([]);
+    expect(Object.keys(ZAPUSK_SECTION)).not.toContain("selfServe");
   });
 
   it("сторож узнаёт то, что ловит", () => {

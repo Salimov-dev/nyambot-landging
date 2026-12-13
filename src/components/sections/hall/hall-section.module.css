@@ -190,29 +190,6 @@
   text-wrap: balance;
 }
 
-.menuLink {
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.menuLink:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.moreBtn {
-  background: var(--gradient-primary) !important;
-  border: none !important;
-  box-shadow: var(--shadow-button) !important;
-  height: 48px !important;
-  padding: 0 28px !important;
-  font-weight: 700 !important;
-  border-radius: var(--radius-md) !important;
-}
-
 @media (max-width: 900px) {
   .layout {
     gap: 28px;
@@ -251,9 +228,5 @@
   .note {
     border-radius: var(--radius-lg);
     font-size: 14px;
-  }
-
-  .moreBtn {
-    width: 100%;
   }
 }

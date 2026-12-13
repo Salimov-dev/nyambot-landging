@@ -9,10 +9,6 @@ import { Logo } from "@/components/common/logo/logo";
 import { LanguageSwitcher } from "@/components/ui/language-switcher/language-switcher";
 import { useLandingStore } from "@/store/use-landing.store";
 import { LINKS } from "@/config/links.config";
-import {
-  isSolutionVisible,
-  SOLUTION_GROUPS,
-} from "@/config/solutions-navigation.config";
 import { reachGoal } from "@/config/metrika";
 import {
   getSkolkovoLogo,
@@ -22,19 +18,21 @@ import {
 import styles from "./header.module.css";
 
 const { Text } = Typography;
+const MOBILE_MENU_ID = "main-mobile-menu";
 
 /** Показы секций отмечает SectionViewTracker. */
 const NAV_ITEMS = [
   { labelKey: "nav.pricing", href: "#pricing" },
   { labelKey: "nav.blog", href: LINKS.pages.blog },
   { labelKey: "nav.faq", href: "#faq" },
+  { labelKey: "nav.launch", href: LINKS.anchors.launch },
 ] as const;
 
-/** На телефоне «Решения» — якорь на общий список разделов. */
-const MOBILE_NAV_ITEMS = [
-  { labelKey: "nav.solutions", href: "#solutions" },
-  ...NAV_ITEMS,
-] as const;
+const trackLaunchClick = (href: string) => {
+  if (href === LINKS.anchors.launch) {
+    reachGoal("click_trial", { to: "zapusk", from: "header" });
+  }
+};
 
 export function Header() {
   const { t, i18n } = useTranslation("landing");
@@ -54,52 +52,21 @@ export function Header() {
 
         {/* Desktop nav */}
         <Flex align="center" gap={4} className={styles.nav}>
-          <div className={styles.navDropdown}>
-            <button type="button" className={styles.navLink}>
-              <Text style={{ fontSize: 14, fontWeight: 500 }}>
-                {t("nav.solutions")}
-              </Text>
-              <span className={styles.navCaret} aria-hidden="true">
-                ▾
-              </span>
-            </button>
-            <div className={styles.navPanel}>
-              {SOLUTION_GROUPS.map((group) => (
-                <div className={styles.navPanelGroup} key={group.id}>
-                  <span className={styles.navPanelHeading}>
-                    {t(group.labelKey)}
-                  </span>
-                  {group.links
-                    .filter(({ href }) =>
-                      isSolutionVisible(href, i18n.language),
-                    )
-                    .map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={styles.navPanelLink}
-                        onClick={() =>
-                          reachGoal("click_solution", {
-                            page: item.id,
-                            from: "menu",
-                          })
-                        }
-                      >
-                        {t(item.labelKey)}
-                      </Link>
-                    ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {NAV_ITEMS.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.navLink}>
-              <Text style={{ fontSize: 14, fontWeight: 500 }}>
-                {t(item.labelKey)}
-              </Text>
-            </Link>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const NavLink = item.href.startsWith("#") ? "a" : Link;
+            return (
+              <NavLink
+                key={item.href}
+                href={item.href}
+                className={styles.navLink}
+                onClick={() => trackLaunchClick(item.href)}
+              >
+                <Text style={{ fontSize: 14, fontWeight: 500 }}>
+                  {t(item.labelKey)}
+                </Text>
+              </NavLink>
+            );
+          })}
         </Flex>
 
         <Flex align="center" gap={8} className={styles.actions}>
@@ -158,6 +125,8 @@ export function Header() {
           className={styles.burger}
           onClick={isMobileMenuOpen ? closeMobileMenu : openMobileMenu}
           aria-label="Меню"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls={MOBILE_MENU_ID}
         >
           <span
             className={`${styles.burgerLine} ${isMobileMenuOpen ? styles.open : ""}`}
@@ -175,18 +144,20 @@ export function Header() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id={MOBILE_MENU_ID}
             className={styles.mobileMenu}
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.2 }}
           >
-            {MOBILE_NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className={styles.mobileNavLink}
                 onClick={() => {
+                  trackLaunchClick(item.href);
                   closeMobileMenu();
                 }}
               >

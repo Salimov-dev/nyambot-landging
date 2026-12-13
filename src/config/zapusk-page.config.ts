@@ -1,4 +1,3 @@
-import { LINKS } from "@/config/links.config";
 import {
   BRIEF_ERROR,
   BRIEF_FIELD,
@@ -11,7 +10,7 @@ import {
 } from "@/lib/launch-brief/launch-brief.validation";
 
 /**
- * Страница «Заявка на запуск» (`/zapusk`) и её форма — план
+ * Форма «Заявка на запуск» на главной — план
  * `docs-nyambot/features/onboarding/brif-zapuska-2026-10-09`, Ф2 (только ru, Р14).
  *
  * История: 28.09.2026 «Начать бесплатно» вело в СРМ на форму входа, и
@@ -33,14 +32,9 @@ import {
  * main-server `POST /api/leads/launch-brief` и в базу.
  */
 
-export const ZAPUSK_PAGE = {
-  path: LINKS.pages.zapusk,
-  metaTitle: "Заявка на запуск — запустим за тебя бесплатно | Нямбот",
-  metaDescription:
-    "Оставь контакты — бесплатно настроим меню, кассу и доставку и заведём бота в Телеграм. Свяжемся в течение 24 часов",
+export const ZAPUSK_SECTION = {
   label: "Заявка на запуск",
-  /** Заголовок — двумя строками (Руслан 10.10). */
-  headingLines: ["Оставь контакты —", "запустим за тебя бесплатно"],
+  heading: "Оставь контакты — запустим за тебя бесплатно",
   lead: "Свяжемся в течение 24 часов, чтобы обсудить твою задачу, подходящий вариант и стоимость лицензии.",
 } as const;
 

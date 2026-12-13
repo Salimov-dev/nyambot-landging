@@ -1,7 +1,6 @@
 import { readFileSync } from "fs";
 import { join, resolve } from "path";
 import { describe, expect, it } from "vitest";
-import { LANDING_PAGES } from "@/config/landing-pages.config";
 import { SEO_CONFIG } from "@/config/seo.config";
 
 /**
@@ -65,7 +64,7 @@ describe("лицензия не обещает «всё включено»", () 
   });
 
   it("тексты страниц и SEO", () => {
-    const texts = collectStrings([LANDING_PAGES, SEO_CONFIG]);
+    const texts = collectStrings(SEO_CONFIG);
     expect(findClaims(sentencesOf(texts), RU_ALWAYS, RU_NEAR, RU_PLAN)).toEqual(
       [],
     );

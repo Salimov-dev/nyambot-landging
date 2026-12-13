@@ -1,6 +1,5 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { landingPageTranslations } from "./landing-page-locales";
 
 // ru
 import ruLanding from "../../public/locales/ru/landing.json";
@@ -42,42 +41,36 @@ const resources = {
   en: {
     landing: {
       ...enLanding,
-      detail: landingPageTranslations.en,
       scenarios: enScenarios,
     },
   },
   uz: {
     landing: {
       ...uzLanding,
-      detail: landingPageTranslations.uz,
       scenarios: enScenarios,
     },
   },
   be: {
     landing: {
       ...beLanding,
-      detail: landingPageTranslations.be,
       scenarios: enScenarios,
     },
   },
   tg: {
     landing: {
       ...tgLanding,
-      detail: landingPageTranslations.tg,
       scenarios: enScenarios,
     },
   },
   ky: {
     landing: {
       ...kyLanding,
-      detail: landingPageTranslations.ky,
       scenarios: enScenarios,
     },
   },
   az: {
     landing: {
       ...azLanding,
-      detail: landingPageTranslations.az,
       scenarios: enScenarios,
     },
   },

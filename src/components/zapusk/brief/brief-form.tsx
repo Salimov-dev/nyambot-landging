@@ -278,7 +278,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
 
       if (response.ok && reply.ok) {
         clearBriefDraft(storage.current);
-        // С какой посадочной пришла заявка — параметром цели (Руслан 25.10).
+        // Ссылка из блога или старой кампании может передать источник.
         const from = readLandingFrom(window.location.search);
         reachGoal("lead_form", from ? { page: from } : undefined);
         trackLandingEvent(LANDING_EVENT.FORM_STEP, "accepted");

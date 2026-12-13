@@ -4,10 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Col, Divider, Flex, Row, Typography } from "antd";
 import { Logo } from "@/components/common/logo/logo";
 import { LINKS } from "@/config/links.config";
-import {
-  isSolutionVisible,
-  FOOTER_SOLUTION_LINKS,
-} from "@/config/solutions-navigation.config";
 import { reachGoal } from "@/config/metrika";
 import { BRAND_CONFIG } from "@/config/brand.config";
 import { theme } from "@/config/theme";
@@ -17,15 +13,13 @@ import styles from "./footer.module.css";
 const { Text, Link } = Typography;
 
 export function Footer() {
-  const { t, i18n } = useTranslation("landing");
+  const { t } = useTranslation("landing");
   const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <Row gutter={[32, 40]}>
-          {/* На планшете колонки ссылок сжимались до 128 px и слова рвались
-              по слогам («ЮРИДИЧЕСК/ОЕ»). Четыре колонки в ряд — только с 992 px */}
           <Col xs={24} sm={24} md={24} lg={8}>
             <Flex vertical gap={16}>
               <Logo size="md" />
@@ -42,13 +36,13 @@ export function Footer() {
             </Flex>
           </Col>
 
-          <Col xs={12} sm={12} md={6} lg={4}>
+          <Col xs={12} sm={12} md={8} lg={5}>
             <Flex vertical gap={12}>
               <Text strong className={styles.colTitle}>
                 {t("footer.product")}
               </Text>
               <Link
-                href={LINKS.pages.zapusk}
+                href={LINKS.anchors.launch}
                 className={styles.footerLink}
                 onClick={() =>
                   reachGoal("click_trial", { to: "zapusk", from: "footer" })
@@ -84,22 +78,7 @@ export function Footer() {
             </Flex>
           </Col>
 
-          <Col xs={12} sm={12} md={6} lg={4}>
-            <Flex vertical gap={12}>
-              <Text strong className={styles.colTitle}>
-                {t("footer.solutions")}
-              </Text>
-              {FOOTER_SOLUTION_LINKS.filter(({ href }) =>
-                isSolutionVisible(href, i18n.language),
-              ).map(({ href, labelKey }) => (
-                <Link key={href} href={href} className={styles.footerLink}>
-                  {t(labelKey)}
-                </Link>
-              ))}
-            </Flex>
-          </Col>
-
-          <Col xs={12} sm={12} md={6} lg={4}>
+          <Col xs={12} sm={12} md={8} lg={5}>
             <Flex vertical gap={12}>
               <Text strong className={styles.colTitle}>
                 {t("footer.support")}
@@ -129,7 +108,7 @@ export function Footer() {
             </Flex>
           </Col>
 
-          <Col xs={12} sm={12} md={6} lg={4}>
+          <Col xs={12} sm={12} md={8} lg={6}>
             <Flex vertical gap={12}>
               <Text strong className={styles.colTitle}>
                 {t("footer.legal")}

@@ -8,12 +8,6 @@
   padding: 24px 0 72px;
 }
 
-/* На посадочной — между карточками и вопросами, поля задаёт сама страница */
-.sectionEmbedded {
-  position: relative;
-  margin-top: 16px;
-}
-
 .inner {
   position: relative;
   z-index: 1;

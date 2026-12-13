@@ -130,23 +130,6 @@
   text-wrap: balance;
 }
 
-.moreRow {
-  display: flex;
-  justify-content: center;
-  margin-top: 28px;
-}
-
-.moreLink {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.moreLink:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 480px) {
   .section {
     padding: 48px 0;

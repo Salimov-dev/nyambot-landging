@@ -82,17 +82,6 @@
   flex-shrink: 0;
 }
 
-.moreLink {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.moreLink:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 640px) {
   /* Плашка переносится в несколько строк — галочка сбоку выглядит съехавшей */
   .note svg {

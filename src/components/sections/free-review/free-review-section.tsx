@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
-import { landingLaunchHref, reachGoal } from "@/config/metrika";
+import { reachGoal } from "@/config/metrika";
+import { LINKS } from "@/config/links.config";
 import styles from "./free-review-section.module.css";
 
 type FreeReviewItem = { title: string; text: string };
@@ -13,7 +13,7 @@ type FreeReviewItem = { title: string; text: string };
  * Бесплатный запуск — главное предложение для новых лидов (решение Руслана
  * 28.09.2026: «не между строк, а явно и чтобы хотелось воспользоваться»;
  * 09.10.2026 разбор сайта сменился заявкой на запуск). Стоит сразу под первым
- * экраном: кнопка ведёт на `/zapusk`. Вторую — «Настрою сам» на регистрацию
+ * экраном: кнопка ведёт к форме на главной. Вторую — «Настрою сам» на регистрацию
  * (Р15 плана «Заявка на запуск») — убрали 17.10.2026: саморегистрация в СРМ
  * закрыта, кабинет заводим мы по заявке (сами зарегистрировавшиеся так ничего
  * и не настраивали, а контакта с ними не было).
@@ -21,14 +21,7 @@ type FreeReviewItem = { title: string; text: string };
  * Своя вёрстка без кнопки antd: блок стоит на первом экране прокрутки, а
  * стили antd приезжают после первой отрисовки — кнопка вспыхивала бы.
  */
-export function FreeReviewSection({
-  embedded = false,
-  page = null,
-}: {
-  /** Внутри посадочной: у страницы свои поля, внешние отступы блоку не нужны. */
-  embedded?: boolean;
-  page?: string | null;
-} = {}) {
+export function FreeReviewSection() {
   const { t } = useTranslation("landing");
   const { ref, isInView } = useScrollAnimation();
   const items = t("freeReview.items", {
@@ -36,11 +29,8 @@ export function FreeReviewSection({
   }) as FreeReviewItem[];
 
   return (
-    <section
-      id="free-review"
-      className={embedded ? styles.sectionEmbedded : styles.section}
-    >
-      <div className={embedded ? undefined : styles.inner}>
+    <section id="free-review" className={styles.section}>
+      <div className={styles.inner}>
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 24 }}
@@ -62,19 +52,18 @@ export function FreeReviewSection({
           <p className={styles.guarantee}>{t("freeReview.guarantee")}</p>
 
           <div className={styles.actions}>
-            <Link
-              href={landingLaunchHref(page)}
+            <a
+              href={LINKS.anchors.launch}
               className={styles.button}
               onClick={() =>
                 reachGoal("click_trial", {
                   to: "zapusk",
                   from: "free_review",
-                  ...(page ? { page } : {}),
                 })
               }
             >
               {t("freeReview.button")}
-            </Link>
+            </a>
             <p className={styles.note}>{t("freeReview.note")}</p>
           </div>
         </motion.div>

@@ -9,19 +9,29 @@ type IProps = {
   content: ZapuskStepsCardContent;
   /** Отметить первый шаг сделанным — после отправки заявки. */
   firstDone?: boolean;
+  inDialog?: boolean;
 };
 
 /**
- * Карточка с нумерованными шагами страницы `/zapusk`: заголовок шага
+ * Карточка с нумерованными шагами запуска: заголовок шага
  * строкой, пояснение под ним. Используется для ближайших шагов и полного
  * порядка запуска.
  */
-export function StepsCard({ content, firstDone = false }: IProps) {
+export function StepsCard({
+  content,
+  firstDone = false,
+  inDialog = false,
+}: IProps) {
   return (
-    <aside className={styles.card} aria-labelledby={content.titleId}>
-      <h2 id={content.titleId} className={styles.title}>
-        {content.title}
-      </h2>
+    <aside
+      className={inDialog ? undefined : styles.card}
+      aria-labelledby={inDialog ? undefined : content.titleId}
+    >
+      {!inDialog && (
+        <h2 id={content.titleId} className={styles.title}>
+          {content.title}
+        </h2>
+      )}
       <ol className={styles.list}>
         {content.steps.map((step, index) => {
           const done = firstDone && index === 0;

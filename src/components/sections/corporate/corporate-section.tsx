@@ -1,13 +1,10 @@
 "use client";
 
-import { Button, Typography } from "antd";
-import { usePathname } from "next/navigation";
+import { Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { useHasTranslation } from "@/hooks/use-has-translation.hook";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
-import { LINKS } from "@/config/links.config";
-import { reachGoal } from "@/config/metrika";
 import {
   LICENSE_MODULE,
   moduleMonthlyRub,
@@ -21,7 +18,6 @@ export function CorporateSection() {
   const { t } = useTranslation("landing");
   const hasText = useHasTranslation("corporateBlock.title");
   const { ref, isInView } = useScrollAnimation();
-  const isCorporatePage = usePathname() === LINKS.pages.corporateLunches;
   if (!hasText) return null;
   return (
     <section id="corporate-lunches" className={styles.section}>
@@ -69,22 +65,6 @@ export function CorporateSection() {
               ),
             })}
           </p>
-          {!isCorporatePage && (
-            <Button
-              type="primary"
-              size="large"
-              href={LINKS.pages.corporateLunches}
-              className={styles.moreBtn}
-              onClick={() =>
-                reachGoal("click_solution", {
-                  page: "corporate-lunches",
-                  from: "home_corporate",
-                })
-              }
-            >
-              {t("corporateBlock.more")}
-            </Button>
-          )}
         </div>
       </div>
     </section>

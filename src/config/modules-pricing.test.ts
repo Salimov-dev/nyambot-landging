@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "fs";
 import { join, resolve } from "path";
 import { describe, expect, it } from "vitest";
-import { ANNUAL_PRICING_PLAN } from "@/config/pricing.config";
 import {
   LICENSE_MODULE,
   LICENSE_MODULES,
@@ -10,13 +9,6 @@ import {
   moduleMonthlyRub,
   modulePriceForMonthsRub,
 } from "@/config/modules-pricing.config";
-import {
-  HALL_PRICE_TERMS,
-  LANDING_PAGE,
-  LANDING_PAGES,
-  MODULE_BLOCKS,
-  MODULES_PRICE_TERMS,
-} from "@/config/landing-pages.config";
 
 /**
  * Сторож цен модулей (план «Работа с залом», Ф10б п. 2): лендинг, тарифы и
@@ -83,55 +75,16 @@ describe("цены модулей — одна константа", () => {
     ).toEqual([990, 2970, 5940, 11880]);
   });
 
-  it("страницы берут цену из константы", () => {
-    for (const licenseModule of LICENSE_MODULES)
-      expect(MODULES_PRICE_TERMS).toContain(
-        `${formatRubSpaced(moduleMonthlyRub(licenseModule))} ₽ в месяц за точку`,
-      );
-    expect(HALL_PRICE_TERMS).toContain(
-      `${formatRubSpaced(moduleMonthlyRub(LICENSE_MODULE.HALL))} ₽ в месяц за точку`,
-    );
-  });
-
-  it("на страницах модулей нет цен мимо константы", () => {
-    const allowed = new Set([
-      ...LICENSE_MODULES.map((licenseModule) =>
-        formatRubSpaced(moduleMonthlyRub(licenseModule)),
-      ),
-      formatRubSpaced(ANNUAL_PRICING_PLAN.priceRub),
-      formatRubSpaced(ANNUAL_PRICING_PLAN.pricePerMonth),
-    ]);
-    const moduleTexts = [
-      LANDING_PAGE.RABOTA_S_ZALOM,
-      LANDING_PAGE.ELEKTRONNOE_MENYU,
-      LANDING_PAGE.BRON_STOLOV,
-      LANDING_PAGE.MODULI,
-    ].map((key) => JSON.stringify(LANDING_PAGES[key]));
-    for (const text of moduleTexts) {
-      const prices = [...text.matchAll(/(\d[\d ]*) ₽/gu)].map((match) =>
-        match[1].trim(),
-      );
-      for (const price of prices) expect(allowed).toContain(price);
-    }
-  });
-
   it("о модулях нет «выгоднее на срок» и процентов выгоды", () => {
     const ruTexts = collectStrings([
       JSON.parse(readFileSync(join(LOCALES_DIR, "ru", "landing.json"), "utf8")),
-      LANDING_PAGES,
     ]);
     const termDiscount =
       /тем выгоднее|дешевле при оплате за срок|выгоднее на срок|срок дольше — выгоднее/iu;
     expect(ruTexts.filter((text) => termDiscount.test(text))).toEqual([]);
   });
 
-  it("названия модулей те же, что в константе", () => {
-    for (const licenseModule of LICENSE_MODULES) {
-      expect(MODULE_BLOCKS[licenseModule].title).toBe(
-        `«${MODULES_PRICING[licenseModule].name}»`,
-      );
-      expect(MODULE_BLOCKS[licenseModule].module).toBe(licenseModule);
-    }
+  it("название модуля зала совпадает с каталогом", () => {
     expect(readRu().hallBlock.label).toBe(
       MODULES_PRICING[LICENSE_MODULE.HALL].name,
     );

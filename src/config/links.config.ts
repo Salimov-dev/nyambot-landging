@@ -40,42 +40,14 @@ export const LINKS = {
     chooser: "/demo",
   },
 
-  /** Посадочные страницы под поисковые запросы (тексты — landing-pages.config) */
   pages: {
     blog: "/blog",
-    iiko: "/iiko",
-    rkeeper: "/rkeeper",
-    /** Все интеграции разом: кассы, оплата, доставка */
-    integrations: "/integracii",
-    messengers: "/zakazy-v-max-i-telegram",
-    miniapp: "/mini-prilozhenie-dlya-restorana",
-    faq: "/voprosy",
-    network: "/set-i-franshiza",
-    ownChannels: "/sayt-ili-prilozhenie",
-    security: "/bezopasnost",
-    /** Заявка на запуск — куда ведёт «Запустим за тебя бесплатно» */
-    zapusk: "/zapusk",
-    /** Один QR-код на MAX и Телеграм — посадочная под рекламу */
-    qrCode: "/odin-qr-kod",
-    /** Витрина и страница QR-кода в цветах заведения — лого и цветовая схема бренда */
-    branding: "/brendirovanie",
-    /** Приложение «Команда»: админ смены, повар, свои курьеры, Яндекс.Доставка */
-    komanda: "/komanda",
-    /** Лояльность Нямбота: баллы, акции, промокоды, подарки, предложение дня */
-    loyalty: "/loyalnost",
-    /** Модуль «Работа с залом»: обычная бронь стола и заказ по QR на столе */
-    hall: "/rabota-s-zalom",
-    corporateLunches: "/korporativnye-obedy",
-    /** Электронное меню с заказом со стола — под поисковый спрос «QR-меню» */
-    electronicMenu: "/elektronnoe-menyu",
-    /** Онлайн-бронь столов с iiko и R-Keeper */
-    tableBooking: "/bron-stolov",
-    /** Модули к лицензии: цены, покупка, срок */
-    modules: "/moduli",
   },
 
   /** Якоря секций главной */
   anchors: {
+    guestsPath: "#guests-path",
+    launch: "#zayavka",
     tryDemo: "#try-demo",
     pricing: "#pricing",
   },
