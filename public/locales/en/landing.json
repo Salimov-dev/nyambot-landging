@@ -173,6 +173,7 @@
     "qrOpen": "Open the choice page"
   },
   "pricing": {
+    "title": "Transparent pricing",
     "modules": {
       "title": "Modules for dine-in, office lunches and guest conversations",
       "subtitle": "Table orders, office lunches and quick answers. Modules require a Nyambot license; prices are per location",

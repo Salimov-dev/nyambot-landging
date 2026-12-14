@@ -47,7 +47,8 @@ export function PricingSection({ plans }: PricingSectionProps) {
           transition={{ duration: 0.6 }}
           className={styles.header}
         >
-          <h2 className={styles.label}>{t("pricing.label")}</h2>
+          <p className={styles.label}>{t("pricing.label")}</p>
+          <h2 className={styles.sectionTitle}>{t("pricing.title")}</h2>
           <Text
             style={{
               color: theme.colors.textSecondary,
@@ -125,11 +126,13 @@ export function PricingSection({ plans }: PricingSectionProps) {
           className={styles.details}
         >
           <div className={styles.detailCard}>
-            <span className={styles.detailIcon}>
-              <CheckIcon size={18} />
-            </span>
-            <span className={styles.detailTitle}>
-              {t("pricing.includesLabel")}
+            <span className={styles.detailHeading}>
+              <span className={styles.detailIcon} aria-hidden="true">
+                <CheckIcon size={18} />
+              </span>
+              <span className={styles.detailTitle}>
+                {t("pricing.includesLabel")}
+              </span>
             </span>
             <span className={styles.detailText}>
               {t("pricing.includesShort")}
@@ -137,11 +140,13 @@ export function PricingSection({ plans }: PricingSectionProps) {
           </div>
 
           <div className={styles.detailCard}>
-            <span className={styles.detailIcon}>
-              <StoreIcon size={18} />
-            </span>
-            <span className={styles.detailTitle}>
-              {t("pricing.customTitle")}
+            <span className={styles.detailHeading}>
+              <span className={styles.detailIcon} aria-hidden="true">
+                <StoreIcon size={18} />
+              </span>
+              <span className={styles.detailTitle}>
+                {t("pricing.customTitle")}
+              </span>
             </span>
             <span className={styles.detailText}>
               {t("pricing.customSubtitle")}

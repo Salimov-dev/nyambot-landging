@@ -173,6 +173,7 @@
     "qrOpen": "Tanlash sahifasini ochish"
   },
   "pricing": {
+    "title": "Ochiq narxlar",
     "modules": {
       "title": "Zal, ofis tushliklari va mehmonlar bilan muloqot uchun modullar",
       "subtitle": "Stoldan buyurtma, ofisga tushlik va tezkor javoblar. Modullar Nyambot litsenziyasiga ulanadi, narx — har bir nuqta uchun",
