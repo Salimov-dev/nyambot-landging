@@ -77,6 +77,7 @@ export function IntegrationsSection() {
           </Text>
           <Title
             level={2}
+            className={styles.title}
             style={{
               color: theme.colors.textPrimary,
               fontSize: "clamp(24px, 3.5vw, 38px)",

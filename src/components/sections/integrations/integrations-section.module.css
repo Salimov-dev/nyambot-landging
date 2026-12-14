@@ -192,3 +192,7 @@
 .cashCard a {
   margin-top: auto;
 }
+.title {
+  white-space: pre-line;
+  text-wrap: balance;
+}
