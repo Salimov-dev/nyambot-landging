@@ -21,6 +21,15 @@
   text-wrap: balance;
 }
 
+.label {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .card {
   background: var(--glass-card-bg) !important;
   border: 1px solid var(--glass-border) !important;

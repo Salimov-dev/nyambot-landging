@@ -26,11 +26,6 @@ function formatRub(value: number): string {
   return value.toLocaleString("ru-RU");
 }
 
-/** Самая низкая цена в месяц — «от 3 675 ₽» в заголовке тарифов. */
-function lowestMonthly(plans: PricingPlan[]): number {
-  return Math.min(...plans.map((plan) => plan.pricePerMonth));
-}
-
 /** Ключ ленты над тарифом: «Оптимально» или «Выгодно», у остальных — нет. */
 function planBadgeKey(plan: PricingPlan): string | null {
   if (plan.isPopular) return "pricing.popular";
@@ -52,28 +47,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
           transition={{ duration: 0.6 }}
           className={styles.header}
         >
-          <Text
-            style={{
-              color: theme.colors.accent,
-              fontSize: 14,
-              fontWeight: 600,
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
-            }}
-          >
-            {t("pricing.label")}
-          </Text>
-          <Title
-            level={2}
-            style={{
-              color: theme.colors.textPrimary,
-              fontSize: "clamp(28px, 4vw, 44px)",
-              fontWeight: 800,
-              margin: "12px 0 16px",
-            }}
-          >
-            {t("pricing.title", { price: formatRub(lowestMonthly(plans)) })}
-          </Title>
+          <h2 className={styles.label}>{t("pricing.label")}</h2>
           <Text
             style={{
               color: theme.colors.textSecondary,

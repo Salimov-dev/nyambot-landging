@@ -92,15 +92,10 @@ export function HallSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16 }}
-            className={styles.points}
+            className={`${styles.points} ${styles.hallPoints}`}
           >
             {HALL_POINTS.map((point, index) => (
-              <li
-                key={point}
-                className={
-                  point === HallPoint.booking ? styles.pointWide : undefined
-                }
-              >
+              <li key={point}>
                 <button
                   type="button"
                   className={`${styles.point} ${activePoint === point ? styles.pointActive : ""}`}
