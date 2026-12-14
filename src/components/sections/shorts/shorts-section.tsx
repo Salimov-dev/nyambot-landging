@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowDownOutlined,
   CaretRightOutlined,
   CloseOutlined,
   FullscreenOutlined,
@@ -18,7 +17,6 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent,
-  type MouseEvent,
   type PointerEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -51,61 +49,6 @@ function wrap(index: number, count: number) {
 function clock(seconds: number) {
   const total = Math.floor(seconds);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-}
-
-let socialHighlightObserver: IntersectionObserver | undefined;
-
-function openSocialLinks(event: MouseEvent<HTMLAnchorElement>) {
-  if (
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  )
-    return;
-  const section = document.getElementById("social");
-  if (!section) return;
-
-  event.preventDefault();
-  if (window.location.hash !== event.currentTarget.hash) {
-    window.history.pushState(null, "", event.currentTarget.hash);
-  }
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const outline = section.querySelector<HTMLElement>("[data-social-highlight]");
-  const group = outline?.parentElement ?? section;
-  if (outline) {
-    socialHighlightObserver?.disconnect();
-    outline.getAnimations().forEach((animation) => animation.cancel());
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < 0.95) return;
-        observer.disconnect();
-        outline.animate(
-          reducedMotion
-            ? [{ opacity: 1 }, { opacity: 1 }]
-            : [
-                { opacity: 0 },
-                { opacity: 1, offset: 0.12 },
-                { opacity: 1, offset: 0.62 },
-                { opacity: 0 },
-              ],
-          { duration: 2600 },
-        );
-      },
-      { threshold: 0.95 },
-    );
-    socialHighlightObserver = observer;
-    observer.observe(group);
-    window.setTimeout(() => observer.disconnect(), 6000);
-  }
-  section.focus({ preventScroll: true });
-  group.scrollIntoView({
-    block: "center",
-    behavior: reducedMotion ? "auto" : "smooth",
-  });
 }
 
 function isolateViewer(viewer: HTMLElement) {
@@ -731,14 +674,6 @@ export function ShortsSection({
             </div>
           </div>
         </div>
-        <a
-          className={styles.social}
-          href={page ? "/#social" : "#social"}
-          onClick={page ? undefined : openSocialLinks}
-        >
-          {t("shorts.moreVideos")}
-          <ArrowDownOutlined aria-hidden="true" />
-        </a>
       </div>
     </section>
   );

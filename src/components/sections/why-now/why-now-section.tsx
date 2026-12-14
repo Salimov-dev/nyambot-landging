@@ -71,7 +71,6 @@ export function WhyNowSection() {
           className={styles.body}
         >
           <Text className={styles.text}>{t("whyNow.text")}</Text>
-          <p className={styles.outcome}>{t("whyNow.outcome")}</p>
         </motion.div>
       </div>
     </section>

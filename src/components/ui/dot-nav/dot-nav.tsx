@@ -12,14 +12,15 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "why-now", label: "Почему сейчас" },
   { id: "vitrina", label: "Витрина" },
   { id: "guests-path", label: "Гости" },
+  { id: "cta", label: "Повторные заказы" },
   { id: "hall", label: "Зал" },
   { id: "komanda", label: "Команда" },
   { id: "crm-demo", label: "СРМ" },
-  { id: "killer", label: "Главное" },
+  { id: "killer", label: "Возможности" },
   { id: "compare", label: "Сравнение" },
   { id: "pricing", label: "Тарифы" },
+  { id: "zayavka", label: "Заявка на запуск" },
   { id: "faq", label: "Вопросы" },
-  { id: "cta", label: "Начать" },
 ];
 
 export function DotNav() {

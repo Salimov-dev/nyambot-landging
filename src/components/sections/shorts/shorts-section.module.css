@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  padding: clamp(52px, 7vw, 92px) 0 clamp(44px, 6vw, 72px);
+  padding: clamp(52px, 7vw, 92px) 0 clamp(18px, 3vw, 32px);
   border-block: 1px solid var(--border-light);
   background: var(--bg-alt);
   scroll-margin-top: 76px;
@@ -35,7 +35,7 @@
 
 .slot {
   --inline-card: clamp(254px, 28vw, 326px);
-  min-height: calc(var(--inline-card) * 16 / 9 + 108px);
+  min-height: calc(var(--inline-card) * 16 / 9 + 86px);
 }
 
 .viewer {
@@ -135,7 +135,6 @@
 .cardButton:focus-visible,
 .iconButton:focus-visible,
 .audioButton:focus-visible,
-.social:focus-visible,
 .timeline input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -311,26 +310,6 @@
   margin: 10px 0 0;
   color: #ffbc8d;
   font-size: 13px;
-}
-
-.social {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  margin-top: 3px;
-  padding-inline: 8px;
-  border-radius: 8px;
-  color: #c5bbc8;
-  font-size: 13px;
-  text-decoration: underline;
-  text-decoration-color: #ffffff40;
-  text-underline-offset: 4px;
-}
-
-.social:hover {
-  color: #ffbe74;
-  text-decoration-color: currentColor;
 }
 
 .expanded {

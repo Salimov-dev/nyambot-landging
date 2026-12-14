@@ -88,20 +88,6 @@
   line-height: 1.65;
 }
 
-.outcome {
-  margin: 24px 0 0;
-  padding: 18px 24px;
-  background: linear-gradient(110deg, var(--accent-bg), var(--surface));
-  border: 1px solid var(--accent-border);
-  border-inline-start: 3px solid var(--accent);
-  border-radius: var(--radius-lg);
-  color: var(--text-primary);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
 @media (max-width: 992px) {
   .stats {
     grid-template-columns: 1fr;
@@ -145,11 +131,6 @@
   }
 
   .text {
-    font-size: 16px;
-  }
-
-  .outcome {
-    padding: 16px 18px;
     font-size: 16px;
   }
 }

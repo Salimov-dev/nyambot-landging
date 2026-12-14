@@ -12,7 +12,6 @@
     "volume": "Ovoz balandligi",
     "seek": "Ijro holati",
     "playError": "Videoni yuklashda xato. Ijro tugmasini yana bos.",
-    "moreVideos": "Ijtimoiy tarmoqlarimizda ko‘proq video va yangiliklar",
     "videos": {
       "overview": "Nyambot nima?",
       "pos": "iiko va R-Keeper integratsiyalari",
@@ -85,7 +84,8 @@
     "subtitle": "Mehmonlar menyungdan yetkazib berish va olib ketishni tanlaydi. Ikkala messenjer buyurtmalarini bitta joy yoki butun tarmoq uchun bir tizimda qabul qilasan.",
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
-    "priceNote": "Oyiga {{annual}} ₽ dan, buyurtmadan komissiya olinmaydi",
+    "priceNote": "Oyiga {{annual}} ₽ dan",
+    "noCommission": "Buyurtmadan komissiya olinmaydi",
     "menu": "QR-menyu",
     "delivery": "O‘z yetkazib berishingiz",
     "scenarios": "Nyambot imkoniyatlari",
@@ -113,7 +113,7 @@
     "button": "Sen uchun bepul ishga tushiramiz"
   },
   "killer": {
-    "label": "Asosiysi",
+    "label": "Imkoniyatlar",
     "title": "Bu yerda nima boshqacha",
     "subtitle": "Kanal daromadini tashkil etadigan oltita narsa",
     "notPrefix": "Shart emas",
@@ -281,15 +281,7 @@
   },
   "cta": {
     "title": "O'z kanalingda buyurtma qabul qilishni boshla",
-    "subtitle": "Ishga tushirish bepul: hammasini sen uchun yigʻib, tekshiramiz, keyin — yetkazib berish va olib ketish uchun hammasi litsenziyada va har qadamda qoʻllab-quvvatlash. MAX va Telegram'da o'z buyurtma kanaling: mehmonlar, ularning tarixi va takroriy buyurtmalari sende qoladi. Bir nechta nuqtami? Yoz — miqyosingga mos shartlarni tanlaymiz",
-    "button": "Sen uchun bepul ishga tushiramiz",
-    "docs": "Hujjatlarni o'qish",
-    "hint": "24 soat ichida bogʻlanamiz · Kartasiz · Tarifda 1 nuqta va 2 bot",
-    "trialFeatures": [
-      "Bepul ishga tushirish",
-      "Buyurtmadan foiz yoʻq",
-      "Karta kerak emas"
-    ]
+    "subtitle": "Mehmonlarning aloqa ma’lumotlari va buyurtmalar tarixi o‘zingda qoladi."
   },
   "footer": {
     "description": "MAX va Telegram'da butun tarmoq uchun bittadan bot: buyurtmalar, yetkazib berish va sodiqlik. O'z mehmonlar bazang va tahliling",
@@ -455,7 +447,7 @@
       }
     ],
     "text": "Yangi ilovalarni mehmon deyarli oʻrnatmaydi. Saytga esa avval kelish kerak: manzilni eslash, ochish, kirish. Messenjer esa unda baribir ochiq, kuniga oʻnlab marta, sening boting esa chatlar roʻyxatida doʻstlari yonida turadi. Shuning uchun buyurtma kanali mehmon allaqachon bor joyga koʻchmoqda",
-    "outcome": "Buyurtma yozishma bor joyning oʻzida va buyurtmadan keyin mehmon bilan aloqa uzilmaydi"
+    "outcome": "Buyurtma yozishma bor joyning oʻzida va buyurtmadan keyin mehmon bilan aloqa uzilmaydi."
   },
   "vitrina": {
     "label": "Vitrina",

@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/sections/hero/hero-section";
 import { KillerSection } from "@/components/sections/killer/killer-section";
 import { FreeReviewSection } from "@/components/sections/free-review/free-review-section";
 import { WhyNowSection } from "@/components/sections/why-now/why-now-section";
+import { RepeatOrdersCard } from "@/components/sections/cta/cta-section";
 import { ShortsSection } from "@/components/sections/shorts/shorts-section";
 import { VitrinaSection } from "@/components/sections/vitrina/vitrina-section";
 import { CompareSection } from "@/components/sections/compare/compare-section";
@@ -20,7 +21,6 @@ import { GuestsPathSection } from "@/components/sections/guests-path/guests-path
 import { KomandaSection } from "@/components/sections/komanda/komanda-section";
 import { HallSection } from "@/components/sections/hall/hall-section";
 import { CorporateSection } from "@/components/sections/corporate/corporate-section";
-import { CtaSection } from "@/components/sections/cta/cta-section";
 import { SocialSection } from "@/components/sections/social/social-section";
 import { ZapuskSection } from "@/components/zapusk/zapusk-section";
 import { PRICING_PLANS } from "@/config/pricing.config";
@@ -57,7 +57,7 @@ export default function LandingPage() {
                заказ (интеграции) → кто его готовит и везёт («Команда») →
                почему гость вернётся (лояльность) → что видишь ты (кабинет).
             В. Почему мы и сколько — запуск бесплатно → выгоды и сравнение →
-               тарифы → вопросы → действие.
+               тарифы → заявка → вопросы.
             «Попробуй прямо сейчас» живёт внутри «Витрины» (два телефона с
             роликами подряд читались повтором). */}
         <HeroSection />
@@ -68,6 +68,7 @@ export default function LandingPage() {
         <ForWhomSection />
         <VitrinaSection />
         <GuestsPathSection />
+        <RepeatOrdersCard />
         <HallSection />
         <CorporateSection />
         <IntegrationsSection />
@@ -78,9 +79,8 @@ export default function LandingPage() {
         <KillerSection />
         <CompareSection />
         <PricingSection plans={PRICING_PLANS} />
-        <FaqSection />
-        <CtaSection />
         <ZapuskSection />
+        <FaqSection />
         <SocialSection />
       </main>
       <Footer />

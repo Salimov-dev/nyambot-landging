@@ -1,116 +1,84 @@
 .section {
-  padding: 80px 0;
-  background: var(--bg-section);
-  position: relative;
-  overflow: hidden;
-}
-
-.glow {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 400px;
-  background: radial-gradient(
-    ellipse 60% 70% at 50% 100%,
-    rgba(255, 140, 0, 0.14) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.inner {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 24px;
-  position: relative;
-  z-index: 1;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 24px);
+  scroll-margin-top: 85px;
 }
 
 .card {
-  position: relative;
-  overflow: hidden;
-  background: var(--gradient-card-accent);
-  border: 1px solid var(--accent-border);
-  border-radius: 24px;
-  padding: 64px 48px;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.24),
-    var(--shadow-glow);
-}
-
-.trialStats {
-  width: 100%;
-  justify-content: center;
-}
-
-.trialStat {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 140, 0, 0.1);
-  border: 1px solid rgba(255, 140, 0, 0.3);
-  border-radius: 999px;
-  padding: 7px 18px;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 0% 50%, var(--accent-bg) 0%, transparent 58%),
+    var(--glass-card-bg);
+  box-shadow: var(--shadow-card);
 }
 
-.trialStat::before {
-  content: "✓";
-  color: #ff8c00;
-  margin-right: 6px;
-  font-weight: 700;
+.icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  color: var(--accent);
+  background: var(--accent-bg);
 }
 
-.primaryBtn {
-  height: 52px !important;
-  padding: 0 36px !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
+.copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.action {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px !important;
+  border: 0 !important;
   border-radius: var(--radius-md) !important;
   background: var(--gradient-primary) !important;
-  border: none !important;
-  box-shadow: var(--shadow-button) !important;
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: var(--shadow-button);
 }
 
-/* Документация — ссылкой под кнопкой: второй кнопкой она спорила бы с
-   главным действием — заявкой на запуск */
-.docsLink {
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
+.action:hover,
+.action:focus-visible {
+  filter: brightness(1.09);
 }
 
-.docsLink:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 56px 0;
-  }
-  .inner {
-    padding: 0 16px;
-  }
+@media (max-width: 700px) {
   .card {
-    padding: 40px 24px;
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
-  .primaryBtn {
-    width: 100% !important;
-    justify-content: center !important;
+
+  .icon {
+    width: 46px;
+    height: 46px;
   }
 }
 
-/* Строка доверия: статус «Сколково», российское происхождение и 152-ФЗ.
-   Тише кнопок, но крупнее подписи в подвале — её читают перед регистрацией */
-.trust {
-  display: block;
-  max-width: 560px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 13px;
-  line-height: 1.55;
-  text-align: center;
+@media (max-width: 480px) {
+  .action {
+    width: 100%;
+  }
 }

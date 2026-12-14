@@ -111,9 +111,23 @@
   text-underline-offset: 4px;
 }
 
-.priceLink span,
+.priceLink .noCommission span,
 .scenarioLink span {
   color: var(--accent);
+}
+
+.noCommission::before {
+  content: " · ";
+}
+
+@media (max-width: 600px) {
+  .noCommission {
+    display: block;
+  }
+
+  .noCommission::before {
+    content: none;
+  }
 }
 
 .scenarioNav {

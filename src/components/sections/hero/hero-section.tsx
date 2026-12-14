@@ -155,7 +155,10 @@ export function HeroSection() {
                     ),
                     defaultValue: t("nav.pricing"),
                   })}
-                  <span aria-hidden="true"> →</span>
+                  <span className={styles.noCommission}>
+                    {t("hero.noCommission")}
+                    <span aria-hidden="true"> →</span>
+                  </span>
                 </a>
               </p>
               <nav

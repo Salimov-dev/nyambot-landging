@@ -12,7 +12,6 @@
     "volume": "Səs səviyyəsi",
     "seek": "Oynatma mövqeyi",
     "playError": "Yükləmə xətası. Oynatma düyməsini yenidən bas.",
-    "moreVideos": "Sosial şəbəkələrimizdə daha çox video və məlumat",
     "videos": {
       "overview": "Nyambot nədir?",
       "pos": "iiko və R-Keeper inteqrasiyaları",
@@ -85,7 +84,8 @@
     "subtitle": "Qonaqlar menyundan çatdırılma və gəlib götürmə sifarişi verir. Hər iki messencerdən sifarişləri bir məkana və ya bütün şəbəkəyə bir sistemdə qəbul edirsən.",
     "cta": "Sənin yerinə pulsuz işə salarıq",
     "ctaSecondary": "Demoya bax",
-    "priceNote": "Ayda {{annual}} ₽-dən, sifarişdən komissiya tutulmur",
+    "priceNote": "Ayda {{annual}} ₽-dən",
+    "noCommission": "Sifarişdən komissiya tutulmur",
     "menu": "QR menyu",
     "delivery": "Öz çatdırılman",
     "scenarios": "Nyambot imkanları",
@@ -113,7 +113,7 @@
     "button": "Sənin yerinə pulsuz işə salarıq"
   },
   "killer": {
-    "label": "Əsas məqamlar",
+    "label": "İmkanlar",
     "title": "Burada nə fərqlidir",
     "subtitle": "Kanalın gəlirini təşkil edən altı şey",
     "notPrefix": "Lazım deyil",
@@ -281,15 +281,7 @@
   },
   "cta": {
     "title": "Öz kanalında sifariş qəbuluna başla",
-    "subtitle": "İşə salma pulsuzdur: hər şeyi sənin yerinə yığıb yoxlayırıq, sonra — çatdırılma və özün götürmə üçün hər şey lisenziyada və hər addımda dəstək. MAX və Telegram-da öz sifariş kanalın: qonaqlar, onların tarixçəsi və təkrar sifarişləri səndə qalır. Bir neçə nöqtə? Yaz — miqyasına uyğun şərtlər seçərik",
-    "button": "Sənin yerinə pulsuz işə salarıq",
-    "docs": "Sənədləri oxu",
-    "hint": "24 saat ərzində əlaqə saxlayırıq · Kart bağlamadan · Tarifdə 1 nöqtə və 2 bot",
-    "trialFeatures": [
-      "Pulsuz işə salma",
-      "Sifarişdən faiz yoxdur",
-      "Kart tələb olunmur"
-    ]
+    "subtitle": "Qonaqların əlaqə məlumatları və sifariş tarixçəsi səndə qalır."
   },
   "footer": {
     "description": "MAX və Telegram-ın hər birində bütün şəbəkə üçün bir bot: sifarişlər, çatdırılma və loyallıq. Öz qonaq bazan və analitikan",
@@ -455,7 +447,7 @@
       }
     ],
     "text": "Qonaq yeni tətbiqləri demək olar ki, quraşdırmır. Sayta isə hələ gəlmək lazımdır: ünvanı xatırlamaq, açmaq, daxil olmaq. Messencer isə onsuz da açıqdır, gündə onlarla dəfə, sənin botun da çat siyahısında dostlarının yanındadır. Buna görə sifariş kanalı qonağın artıq olduğu yerə köçür",
-    "outcome": "Sifariş yazışmanın olduğu yerdədir və sifarişdən sonra qonaqla əlaqə qırılmır"
+    "outcome": "Sifariş yazışmanın olduğu yerdədir və sifarişdən sonra qonaqla əlaqə qırılmır."
   },
   "vitrina": {
     "label": "Vitrin",

@@ -125,34 +125,35 @@ export function FaqSection() {
             justify="center"
             align="center"
             gap={8}
-            wrap
             className={styles.supportHint}
           >
             <Text style={{ color: theme.colors.textTertiary, fontSize: 14 }}>
               {t("faq.notFound")}
             </Text>
-            <Text style={{ color: theme.colors.textTertiary, fontSize: 14 }}>
-              {t("faq.askSupport")}
-            </Text>
-            {/* MAX раньше Телеграма — правило продукта */}
-            <a
-              href={LINKS.support.max}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.supportLink}
-              onClick={() => reachGoal("click_max_support", GOAL_SOURCE)}
-            >
-              {t("contactWidget.max")}
-            </a>
-            <a
-              href={LINKS.support.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.supportLink}
-              onClick={() => reachGoal("click_tg_support", GOAL_SOURCE)}
-            >
-              {t("contactWidget.telegram")}
-            </a>
+            <Flex align="center" justify="center" gap={8} wrap>
+              <Text style={{ color: theme.colors.textTertiary, fontSize: 14 }}>
+                {t("faq.askSupport")}
+              </Text>
+              {/* MAX раньше Телеграма — правило продукта */}
+              <a
+                href={LINKS.support.max}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.supportLink}
+                onClick={() => reachGoal("click_max_support", GOAL_SOURCE)}
+              >
+                {t("contactWidget.max")}
+              </a>
+              <a
+                href={LINKS.support.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.supportLink}
+                onClick={() => reachGoal("click_tg_support", GOAL_SOURCE)}
+              >
+                {t("contactWidget.telegram")}
+              </a>
+            </Flex>
           </Flex>
         </motion.div>
       </div>
