@@ -19,6 +19,7 @@ import { PricingSection } from "@/components/sections/pricing/pricing-section";
 import { FaqSection } from "@/components/sections/faq/faq-section";
 import { GuestsPathSection } from "@/components/sections/guests-path/guests-path-section";
 import { KomandaSection } from "@/components/sections/komanda/komanda-section";
+import { DeliverySection } from "@/components/sections/delivery/delivery-section";
 import { HallSection } from "@/components/sections/hall/hall-section";
 import { CorporateSection } from "@/components/sections/corporate/corporate-section";
 import { SocialSection } from "@/components/sections/social/social-section";
@@ -72,6 +73,7 @@ export default function LandingPage() {
         <HallSection />
         <CorporateSection />
         <IntegrationsSection />
+        <DeliverySection />
         <KomandaSection />
         <LoyaltySection />
         <CrmDemoSection />

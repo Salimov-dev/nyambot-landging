@@ -3,41 +3,6 @@
   scroll-margin-top: 85px;
   border-top: 1px solid var(--border-light);
 }
-.deliveryCard {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(32px, 6vw, 64px);
-  padding: clamp(20px, 4vw, 32px);
-  scroll-margin-top: 88px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  background: var(--glass-card-bg);
-}
-
-.deliveryCard div {
-  flex: 1 1 380px;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.deliveryCard p {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.deliveryAction {
-  font-weight: 700;
-}
-
-@media (max-width: 480px) {
-  .deliveryAction {
-    width: 100%;
-  }
-}
-
 .inner {
   max-width: 1080px;
   margin: 0 auto;

@@ -1,0 +1,40 @@
+.section {
+  padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 24px);
+  scroll-margin-top: 85px;
+  border-top: 1px solid var(--border-light);
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+  max-width: 1032px;
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background: var(--glass-card-bg);
+}
+
+.copy {
+  flex: 1 1 380px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.action {
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .action {
+    width: 100%;
+  }
+}
