@@ -19,6 +19,8 @@
 
 .deliveryCard div {
   flex: 1 1 380px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .deliveryCard p {

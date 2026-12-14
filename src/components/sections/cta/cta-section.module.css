@@ -31,6 +31,10 @@
   background: var(--accent-bg);
 }
 
+.copy {
+  text-align: center;
+}
+
 .copy h2 {
   margin: 0 0 8px;
   font-size: clamp(24px, 3vw, 34px);
@@ -41,7 +45,7 @@
 
 .copy p {
   max-width: 58ch;
-  margin: 0;
+  margin: 0 auto;
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -68,7 +72,7 @@
 @media (max-width: 700px) {
   .card {
     grid-template-columns: 1fr;
-    justify-items: start;
+    justify-items: center;
   }
 
   .icon {

@@ -92,7 +92,11 @@ export function HeroSection() {
                 «Для одной точки и для сети» не потеряно — оно открывает
                 подзаголовок, чтобы одиночная точка не решила, что сервис не про неё */}
             <div>
-              <Title level={1} className={styles.title}>
+              <Title
+                level={1}
+                className={styles.title}
+                lang={i18n.resolvedLanguage ?? i18n.language}
+              >
                 {titleParts ? (
                   <>
                     <span
@@ -163,6 +167,7 @@ export function HeroSection() {
               </p>
               <nav
                 className={styles.scenarioNav}
+                lang={i18n.resolvedLanguage ?? i18n.language}
                 aria-label={t("hero.scenarios", {
                   defaultValue: "Product sections",
                 })}
