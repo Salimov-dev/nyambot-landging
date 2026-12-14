@@ -30,6 +30,19 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   output: "standalone",
   async redirects() {
+    const retiredSections: Record<string, string> = {
+      "/iiko": "iiko",
+      "/rkeeper": "rkeeper",
+      "/integracii": "integrations",
+      "/komanda": "komanda",
+      "/loyalnost": "loyalty",
+      "/bron-stolov": "hall",
+      "/rabota-s-zalom": "hall",
+      "/elektronnoe-menyu": "vitrina",
+      "/mini-prilozhenie-dlya-restorana": "vitrina",
+      "/set-i-franshiza": "crm-demo",
+      "/voprosy": "faq",
+    };
     const retiredLandingPages = [
       "/vozmozhnosti",
       "/bezopasnost",
@@ -54,7 +67,9 @@ const nextConfig: NextConfig = {
     return [
       ...retiredLandingPages.map((source) => ({
         source,
-        destination: "/",
+        destination: retiredSections[source]
+          ? `/#${retiredSections[source]}`
+          : "/",
         permanent: true,
       })),
       { source: "/zapusk", destination: "/#zayavka", permanent: true },

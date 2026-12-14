@@ -31,6 +31,23 @@ const COPY = {
   related: "Ещё по теме",
 } as const;
 
+const ARTICLE_DEMOS: Partial<
+  Record<string, { anchor: string; label: string }>
+> = {
+  "mini-prilozhenie-iiko": {
+    anchor: LINKS.anchors.integrations,
+    label: "Посмотреть работу с iiko",
+  },
+  "mini-prilozhenie-rkeeper": {
+    anchor: LINKS.anchors.integrations,
+    label: "Посмотреть работу с r-keeper",
+  },
+  "zakaz-so-stola-po-qr": {
+    anchor: LINKS.anchors.hall,
+    label: "Посмотреть заказ со стола",
+  },
+};
+
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -68,6 +85,7 @@ export default async function ArticlePage({ params }: Props) {
   ]);
   if (!article) notFound();
   const [first, ...remaining] = article.shortIds.filter(isShortId);
+  const demo = ARTICLE_DEMOS[article.slug];
   const related = articles
     .filter((item) => item.slug !== slug)
     .sort(
@@ -141,9 +159,9 @@ export default async function ArticlePage({ params }: Props) {
             <BlogAction
               article={slug}
               goal="blog_demo_click"
-              href={LINKS.demo.chooser}
+              href={demo ? `/${demo.anchor}` : LINKS.demo.chooser}
             >
-              {COPY.demo}
+              {demo?.label ?? COPY.demo}
             </BlogAction>
             <BlogAction
               article={slug}
