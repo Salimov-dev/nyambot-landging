@@ -99,6 +99,51 @@
   max-width: 600px;
 }
 
+.priceLine {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.priceLink {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 4px;
+}
+
+.priceLink span,
+.scenarioLink span {
+  color: var(--accent);
+}
+
+.scenarioNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 14px;
+}
+
+.scenarioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scenarioLink:hover,
+.scenarioLink:focus-visible {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
 .title {
   font-size: clamp(32px, 4.4vw, 56px) !important;
   font-weight: 800 !important;
@@ -329,34 +374,6 @@
   background: #0c1524;
 }
 
-/* Trial pill */
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.trialPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-pill);
-  /* Пилюля скруглённая — при переносе текст в две строки подходил слишком
-     близко к дуге слева, поэтому боковые отступы больше вертикальных */
-  padding: 7px 20px;
-  line-height: 1.4;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
-}
-
-.trialPill svg {
-  flex-shrink: 0;
-}
-
 /* ===== Статус участника «Сколково» =====
    Основное место знака — шапка сайта. Здесь он только для телефонов, где в
    шапке нет места рядом с бургером: скрыт до брейкпоинта, ниже — показан. */
@@ -400,18 +417,8 @@
     vertical-align: -3px;
   }
   .ctaRow,
-  .pills {
+  .scenarioNav {
     justify-content: center;
-  }
-  /* Блоки отцентрованы — текст внутри пилюли тоже, иначе вторая строка
-     висит по левому краю и плашка выглядит перекошенной */
-  .trialPill {
-    text-align: center;
-  }
-  /* Текст в пилюле переносится, и иконка сбоку от двух строк выглядит
-     съехавшей — на узком экране она ничего не добавляет, убираем */
-  .trialPill svg {
-    display: none;
   }
 }
 

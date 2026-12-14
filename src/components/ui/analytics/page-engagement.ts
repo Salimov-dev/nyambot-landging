@@ -72,6 +72,7 @@ export function trackVisibleTime(page: string) {
 
 const SECTION_SELECTOR = "[data-analytics-section], section[id], article[id]";
 const SECTION_VISIBLE_RATIO = 0.5;
+const SECTION_DWELL_MS = 2000;
 
 function sectionName(section: HTMLElement) {
   return section.dataset.analyticsSection || section.id;
@@ -80,18 +81,32 @@ function sectionName(section: HTMLElement) {
 export function trackPageSections(page: string) {
   const targets = new Map<Element, string>();
   const seen = new Set<string>();
+  const pending = new Map<Element, number>();
+
+  function stopTimer(target: Element) {
+    window.clearTimeout(pending.get(target));
+    pending.delete(target);
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
       if (document.hidden) return;
       for (const entry of entries) {
         const section = targets.get(entry.target);
-        if (!section || entry.intersectionRatio < SECTION_VISIBLE_RATIO)
+        if (!section || entry.intersectionRatio < SECTION_VISIBLE_RATIO) {
+          stopTimer(entry.target);
           continue;
-        observer.unobserve(entry.target);
-        if (seen.has(section)) continue;
-        seen.add(section);
-        trackLandingEvent(LANDING_EVENT.SECTION_VIEW, section, page);
+        }
+        if (seen.has(section) || pending.has(entry.target)) continue;
+        const timer = window.setTimeout(() => {
+          pending.delete(entry.target);
+          if (document.hidden || !entry.target.isConnected || seen.has(section))
+            return;
+          observer.unobserve(entry.target);
+          seen.add(section);
+          trackLandingEvent(LANDING_EVENT.SECTION_VIEW, section, page);
+        }, SECTION_DWELL_MS);
+        pending.set(entry.target, timer);
       }
     },
     { threshold: SECTION_VISIBLE_RATIO },
@@ -100,6 +115,7 @@ export function trackPageSections(page: string) {
   function observeSections() {
     for (const target of targets.keys()) {
       if (target.isConnected) continue;
+      stopTimer(target);
       observer.unobserve(target);
       targets.delete(target);
     }
@@ -126,7 +142,10 @@ export function trackPageSections(page: string) {
   observeSections();
 
   function observeAfterTabSwitch() {
-    if (document.hidden) return;
+    if (document.hidden) {
+      for (const target of pending.keys()) stopTimer(target);
+      return;
+    }
     for (const [target, section] of targets) {
       if (seen.has(section)) continue;
       observer.unobserve(target);
@@ -138,6 +157,7 @@ export function trackPageSections(page: string) {
   return () => {
     window.cancelAnimationFrame(frame);
     changes.disconnect();
+    for (const target of pending.keys()) stopTimer(target);
     observer.disconnect();
     document.removeEventListener("visibilitychange", observeAfterTabSwitch);
   };

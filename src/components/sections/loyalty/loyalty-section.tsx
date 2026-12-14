@@ -68,7 +68,7 @@ export function LoyaltySection() {
   if (!hasSection) return null;
 
   return (
-    <section className={styles.section}>
+    <section id="loyalty" className={styles.section}>
       <div className={styles.inner}>
         <motion.div
           ref={ref}

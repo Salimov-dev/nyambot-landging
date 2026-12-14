@@ -70,25 +70,13 @@ export function SectionQuick({
 
   return (
     <div className={styles.quick}>
-      <div className={isEmail ? styles.field : styles.rowHalf}>
-        <BriefTextField
-          form={form}
-          field={BRIEF_FIELD.NAME}
-          required
-          target={BRIEF_ERROR_TARGET.NAME}
-          autoComplete="given-name"
-        />
-        {!isEmail && (
-          <BriefTextField
-            form={form}
-            field={BRIEF_FIELD.EMAIL}
-            target={BRIEF_ERROR_TARGET.EMAIL}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-          />
-        )}
-      </div>
+      <BriefTextField
+        form={form}
+        field={BRIEF_FIELD.NAME}
+        required
+        target={BRIEF_ERROR_TARGET.NAME}
+        autoComplete="given-name"
+      />
 
       <div
         className={styles.field}
@@ -152,7 +140,15 @@ export function SectionQuick({
         <FieldError text={contactError} />
       </div>
 
-      <BriefTextField form={form} field={BRIEF_FIELD.COMMENT} multiline />
+      <BriefTextField form={form} field={BRIEF_FIELD.VENUE} />
+      <details className={styles.commentDetails}>
+        <summary>
+          {form.state.texts.comment
+            ? BRIEF_FORM_TEXT.editComment
+            : BRIEF_FORM_TEXT.addComment}
+        </summary>
+        <BriefTextField form={form} field={BRIEF_FIELD.COMMENT} multiline />
+      </details>
     </div>
   );
 }

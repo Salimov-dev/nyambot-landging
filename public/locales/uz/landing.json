@@ -85,7 +85,11 @@
     "subtitle": "Mehmonlar menyungdan yetkazib berish va olib ketishni tanlaydi. Ikkala messenjer buyurtmalarini bitta joy yoki butun tarmoq uchun bir tizimda qabul qilasan.",
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
-    "trial": "Narxlar ochiq · buyurtmadan foiz yoʻq · stollarda QR-kod",
+    "priceNote": "Oyiga {{annual}} ₽ dan, buyurtmadan komissiya olinmaydi",
+    "menu": "QR-menyu",
+    "delivery": "O‘z yetkazib berishingiz",
+    "scenarios": "Nyambot imkoniyatlari",
+    "cash": "iiko va R-Keeper",
     "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga"
   },
   "freeReview": {
@@ -313,6 +317,16 @@
     "socialHeading": "Nyambot haqida ko'proq videolar — ijtimoiy tarmoqlarimizda"
   },
   "integrations": {
+    "connection": {
+      "iiko": {
+        "details": "Menyu va stop-ro‘yxat iiko’dan yangilanadi. Buyurtma kassaga tushadi, mehmonlar iikoCard ballaridan foydalanishi mumkin.",
+        "action": "iiko’ni ulash"
+      },
+      "rkeeper": {
+        "details": "Menyu, narxlar va stop-ro‘yxat R-Keeper’dan yangilanadi. Nyambot yoki r_k Friends bonuslaridan foydalaning.",
+        "action": "R-Keeper’ni ulash"
+      }
+    },
     "label": "Integratsiyalar",
     "title": "Sendagi bor narsalar bilan ishlaydi",
     "subtitle": "Kassa, onlayn toʻlov va kuryerlar Nyambotga ulanadi: buyurtma oʻzi kassaga va oshxonaga ketadi, pul — sening hisobingga. Oʻzimiz ulaymiz, dasturchilarsiz va qoʻshimcha ishlarsiz",
@@ -359,6 +373,9 @@
     "resume": "Davom ettirish"
   },
   "komanda": {
+    "ownDeliveryTitle": "Kafe uchun yetkazib berish va olib ketish",
+    "ownDeliveryText": "MAX yoki Telegram’da buyurtma qabul qiling. Yetkazib berish hududi, narx va to‘lov usullarini tanlang, kuryer tayinlang.",
+    "ownDeliveryAction": "Yetkazib berishni ulash",
     "label": "Komanda",
     "title": "Butun smena — bitta ilovada",
     "subtitle": "Administrator buyurtmalarni yuritadi, oshpaz tayyorligini belgilaydi, kuryer yetkazadi — har kim oʻz telefoni, plansheti yoki kompyuteridan. Brauzerda ochiladi va tarifga kiradi",

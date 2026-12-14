@@ -35,6 +35,7 @@ import {
 export const ZAPUSK_SECTION = {
   label: "Заявка на запуск",
   heading: "Оставь контакты — запустим за тебя бесплатно",
+  action: "Подключить моё заведение",
   lead: "Свяжемся в течение 24 часов, чтобы обсудить твою задачу, подходящий вариант и стоимость лицензии.",
 } as const;
 
@@ -143,6 +144,8 @@ export const BRIEF_CONTACT_CHANNEL_FIELD = {
  * диалоге, остальное оператор заполняет в карточке админки.
  */
 export const BRIEF_FORM_TEXT = {
+  addComment: "Добавить комментарий",
+  editComment: "Редактировать комментарий",
   /** Одно поле контакта и переключатель канала. */
   contactLabel: "Как с тобой связаться",
   emailChannel: "Почта",
@@ -183,7 +186,10 @@ export const BRIEF_INPUT_TEXT: Record<BriefTextInputField, InputCopy> = {
     label: "Телеграм",
     hint: "ник или номер телефона",
   },
-  [BRIEF_FIELD.VENUE]: { label: "Название заведения", hint: "Название" },
+  [BRIEF_FIELD.VENUE]: {
+    label: "Заведение (необязательно)",
+    hint: "Название или «Ещё открываемся»",
+  },
   [BRIEF_FIELD.SITE]: {
     label: "Сайт или страница заведения",
     hint: "Сайт, группа, канал",

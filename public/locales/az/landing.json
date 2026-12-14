@@ -85,7 +85,11 @@
     "subtitle": "Qonaqlar menyundan çatdırılma və gəlib götürmə sifarişi verir. Hər iki messencerdən sifarişləri bir məkana və ya bütün şəbəkəyə bir sistemdə qəbul edirsən.",
     "cta": "Sənin yerinə pulsuz işə salarıq",
     "ctaSecondary": "Demoya bax",
-    "trial": "Qiymətlər açıqdır · sifarişdən faiz yoxdur · masalarda QR-kod",
+    "priceNote": "Ayda {{annual}} ₽-dən, sifarişdən komissiya tutulmur",
+    "menu": "QR menyu",
+    "delivery": "Öz çatdırılman",
+    "scenarios": "Nyambot imkanları",
+    "cash": "iiko və R-Keeper",
     "hall": "Zalda — masadan QR ilə sifariş, birbaşa kassaya"
   },
   "freeReview": {
@@ -313,6 +317,16 @@
     "socialHeading": "Nyambot haqqında daha çox video — sosial mediamızda"
   },
   "integrations": {
+    "connection": {
+      "iiko": {
+        "details": "Menyu və stok məlumatları iiko-dan yenilənir. Sifariş kassaya düşür, qonaqlar iikoCard xallarından istifadə edir.",
+        "action": "iiko-nu qoş"
+      },
+      "rkeeper": {
+        "details": "Menyu, qiymətlər və stok məlumatları R-Keeper-dən yenilənir. Nyambot və ya r_k Friends bonuslarından istifadə et.",
+        "action": "R-Keeper-i qoş"
+      }
+    },
     "label": "İnteqrasiyalar",
     "title": "Səndə artıq olanlarla işləyir",
     "subtitle": "Kassa, onlayn ödəniş və kuryerlər Nyambota qoşulur: sifariş özü kassaya və mətbəxə gedir, pul isə sənin hesabına. Özümüz qoşuruq, proqramçısız və əlavə işlərsiz",
@@ -359,6 +373,9 @@
     "resume": "Davam et"
   },
   "komanda": {
+    "ownDeliveryTitle": "Kafelər üçün çatdırılma və götürmə",
+    "ownDeliveryText": "MAX və Telegram-da sifariş qəbul et. Çatdırılma zonalarını, qiymətləri və ödəniş üsullarını seç, kuryer təyin et.",
+    "ownDeliveryAction": "Çatdırılmanı qoş",
     "label": "Komanda",
     "title": "Bütün növbə — bir tətbiqdə",
     "subtitle": "Administrator sifarişləri idarə edir, aşpaz hazır olduğunu qeyd edir, kuryer çatdırır — hər kəs öz telefonundan, planşetindən və ya kompüterindən. Brauzerdə açılır və tarifə daxildir",

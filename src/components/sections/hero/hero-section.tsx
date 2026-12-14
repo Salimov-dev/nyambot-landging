@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Flex, Typography } from "antd";
 import { PhoneMockup } from "@/components/ui/phone-mockup/phone-mockup";
 import { LINKS } from "@/config/links.config";
+import { ANNUAL_PRICING_PLAN } from "@/config/pricing.config";
 import { reachGoal } from "@/config/metrika";
 import { theme } from "@/config/theme";
 import {
@@ -13,7 +14,7 @@ import {
   getSkolkovoLogoSize,
   SKOLKOVO_LOGO_KIND,
 } from "@/config/skolkovo.config";
-import { CheckIcon, QrCodeIcon } from "@/components/ui/icons/icons";
+import { QrCodeIcon } from "@/components/ui/icons/icons";
 import { TypedAccent, splitAccent } from "./typed-accent";
 import styles from "./hero-section.module.css";
 
@@ -27,6 +28,26 @@ export function HeroSection() {
     i18n.language,
     SKOLKOVO_LOGO_KIND.HORIZONTAL,
   );
+
+  useEffect(() => {
+    function alignSection() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target)
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+
+    let active = true;
+    if (window.location.hash && window.location.hash !== LINKS.anchors.launch) {
+      void document.fonts.ready.then(() => {
+        if (active) alignSection();
+      });
+    }
+    window.addEventListener("hashchange", alignSection);
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", alignSection);
+    };
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -126,35 +147,63 @@ export function HeroSection() {
                   {t("hero.ctaSecondary")}
                 </Button>
               </Flex>
+              <p className={styles.priceLine}>
+                <a href={LINKS.anchors.pricing} className={styles.priceLink}>
+                  {t("hero.priceNote", {
+                    annual: ANNUAL_PRICING_PLAN.pricePerMonth.toLocaleString(
+                      i18n.language,
+                    ),
+                    defaultValue: t("nav.pricing"),
+                  })}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </p>
+              <nav
+                className={styles.scenarioNav}
+                aria-label={t("hero.scenarios", {
+                  defaultValue: "Product sections",
+                })}
+              >
+                <a href={LINKS.anchors.menu} className={styles.scenarioLink}>
+                  {t("hero.menu", { defaultValue: "QR" })}
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  href={LINKS.anchors.integrations}
+                  className={styles.scenarioLink}
+                >
+                  {t("hero.cash", { defaultValue: "iiko / R-Keeper" })}
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  href={LINKS.anchors.delivery}
+                  className={styles.scenarioLink}
+                >
+                  {t("hero.delivery", { defaultValue: "Delivery" })}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </nav>
             </div>
 
-            <div>
-              <Flex gap={10} wrap className={styles.pills}>
-                <span className={styles.trialPill}>
-                  <CheckIcon size={16} />
-                  {t("hero.trial")}
-                </span>
-                {/* Знак участника «Сколково» живёт в шапке, но на телефонах он
+            {/* Знак участника «Сколково» живёт в шапке, но на телефонах он
                     туда не помещается рядом с бургером — там показываем его
                     здесь, чтобы статус не пропал с первого экрана */}
-                <a
-                  href={LINKS.skolkovo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.skolkovoLink}
-                  aria-label={t("skolkovo.alt")}
-                >
-                  {/* 44 px вместо минимальных 34: этот знак виден только на
+            <a
+              href={LINKS.skolkovo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.skolkovoLink}
+              aria-label={t("skolkovo.alt")}
+            >
+              {/* 44 px вместо минимальных 34: этот знак виден только на
                       телефонах, где экран узкий и мелкий логотип теряется */}
-                  <Image
-                    src={skolkovoLogo.src}
-                    alt={t("skolkovo.alt")}
-                    {...getSkolkovoLogoSize(skolkovoLogo, 44)}
-                    className={styles.skolkovoLogo}
-                  />
-                </a>
-              </Flex>
-            </div>
+              <Image
+                src={skolkovoLogo.src}
+                alt={t("skolkovo.alt")}
+                {...getSkolkovoLogoSize(skolkovoLogo, 44)}
+                className={styles.skolkovoLogo}
+              />
+            </a>
           </div>
 
           {/* Правая колонка — телефон */}

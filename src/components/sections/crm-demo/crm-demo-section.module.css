@@ -1,6 +1,7 @@
 /* Один ритм между блоками секции — шапка, ноутбук, подписи, кнопка
    (Руслан 06.10.2026: отступы были 48, 28 и 36 px) */
 .section {
+  scroll-margin-top: 85px;
   --crm-gap: 32px;
   padding: 48px 0 100px;
   position: relative;

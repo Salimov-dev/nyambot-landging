@@ -186,6 +186,19 @@ describe("POST /api/lead — заявка на запуск", () => {
     });
   });
 
+  it("передаёт рекламные идентификаторы из кук и отбрасывает подмену из формы", async () => {
+    await POST(
+      leadRequest({
+        payload: { ...ANSWERS, adYclid: "forged", adYmClientId: "999" },
+        headers: { cookie: "nb_yclid=direct-123; _ym_uid=123456789" },
+      }),
+    );
+    expect(forwarded().payload).toMatchObject({
+      adYclid: "direct-123",
+      adYmClientId: "123456789",
+    });
+  });
+
   it("наружу уходит только часть payload — лишние части и файлы отбрасываются", async () => {
     const response = await POST(
       leadRequest({

@@ -425,3 +425,6 @@ a {
 .landing-main > section:not(#hero):nth-of-type(odd) {
   background: var(--bg-section) !important;
 }
+html:has(:target) {
+  scroll-behavior: auto;
+}

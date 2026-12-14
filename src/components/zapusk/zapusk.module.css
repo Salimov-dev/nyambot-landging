@@ -14,6 +14,7 @@
 
 .intro {
   display: grid;
+  row-gap: 8px;
   justify-items: center;
   text-align: center;
 }
@@ -45,4 +46,26 @@
 .modalBody {
   max-height: calc(100dvh - 128px);
   overflow-y: auto;
+}
+
+.formTitle {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+@media (max-width: 520px) {
+  .actions button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
 }

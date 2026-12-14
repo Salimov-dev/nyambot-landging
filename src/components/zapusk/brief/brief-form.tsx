@@ -107,7 +107,13 @@ const fieldErrorOf = (code: string | null): ShownError | null => {
  * ничего. Защита от ботов — ловушка `website2` и время открытия формы. Цель
  * Метрики `lead_form` — только после «принято» (🔴 имя не меняем, Р15).
  */
-export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
+export function BriefForm({
+  onSuccess,
+  compact = false,
+}: {
+  onSuccess: () => void;
+  compact?: boolean;
+}) {
   const [state, setState] = useState<LaunchBriefFormState>(
     createEmptyBriefState,
   );
@@ -132,7 +138,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
     const draft = readBriefDraft(storage.current);
     if (draft) {
       const shortDraft = createEmptyBriefState();
-      const { name, email, phone, max, telegram, comment } = draft.texts;
+      const { name, email, phone, max, telegram, venue, comment } = draft.texts;
       shortDraft.texts = {
         ...shortDraft.texts,
         name,
@@ -140,6 +146,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
         phone,
         max,
         telegram,
+        venue,
         comment,
       };
       setState(shortDraft);
@@ -321,7 +328,11 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
   };
 
   return (
-    <form className={styles.form} onSubmit={submit} noValidate>
+    <form
+      className={compact ? `${styles.form} ${styles.compact}` : styles.form}
+      onSubmit={submit}
+      noValidate
+    >
       {restored ? (
         <div className={styles.draftBar} role="status">
           <span>{BRIEF_FORM_TEXT.draftRestored}</span>
@@ -388,7 +399,7 @@ export function BriefForm({ onSuccess }: { onSuccess: () => void }) {
           <FieldError text={api.errorFor(BRIEF_ERROR_TARGET.CONSENT)} />
         </div>
 
-        <div aria-live="polite">
+        <div aria-live="polite" className={styles.feedback}>
           {status === STATUS.ERROR ? (
             <p className={styles.formError}>
               {BRIEF_FORM_TEXT.errorBefore}

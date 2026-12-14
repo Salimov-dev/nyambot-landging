@@ -18,6 +18,55 @@
   gap: 16px;
 }
 
+.compact .quickCard {
+  gap: 12px;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.compact .quick {
+  gap: 12px;
+}
+
+.compact .field,
+.compact .contactHead {
+  gap: 6px;
+}
+
+.compact .input {
+  min-height: 40px;
+  padding: 8px 11px;
+}
+
+.compact .consent,
+.compact .replyPromise {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.compact .submit {
+  min-height: 44px;
+  padding-block: 9px;
+  font-size: 16px;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+.commentDetails summary {
+  width: fit-content;
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.commentDetails[open] summary {
+  margin-bottom: 8px;
+}
+
 /* ===== Черновик ===== */
 
 .draftBar {

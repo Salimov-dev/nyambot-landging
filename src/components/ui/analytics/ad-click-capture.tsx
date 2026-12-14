@@ -27,7 +27,7 @@ import {
  * чего-либо, по чему узнаётся человек.
  */
 const YCLID_PARAM = "yclid";
-const COOKIE_NAME = "nb_yclid";
+import { LEAD_ATTRIBUTION_COOKIE } from "@/lib/launch-brief/lead-attribution";
 const COOKIE_MAX_AGE_DAYS = 90;
 const SECONDS_PER_DAY = 24 * 60 * 60;
 
@@ -55,7 +55,7 @@ export function AdClickCapture() {
     const yclid = new URLSearchParams(search).get(YCLID_PARAM);
     if (yclid && isPlausibleYclid(yclid)) {
       writeRootCookie(
-        COOKIE_NAME,
+        LEAD_ATTRIBUTION_COOKIE.YCLID,
         encodeURIComponent(yclid),
         COOKIE_MAX_AGE_DAYS,
       );

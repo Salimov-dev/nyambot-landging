@@ -83,17 +83,21 @@ export function PricingSection({ plans }: PricingSectionProps) {
           >
             {t("pricing.subtitle")}
           </Text>
-          {/* «Запуск бесплатно» — строкой, без отдельной плашки
-              (Руслан 06.10.2026: «слишком много всего»); срок оплаты здесь не
-              пишем (Руслан 16.10.2026) — он в FAQ и в порядке запуска. */}
-          <p className={styles.trialNote}>
-            <GiftIcon size={20} />
-            {t("pricing.trialNote")}
-          </p>
+          <div className={styles.launchAction}>
+            <Button
+              type="primary"
+              size="large"
+              href={LINKS.anchors.launch}
+              icon={<GiftIcon size={20} />}
+              onClick={() =>
+                reachGoal("click_trial", { from: "pricing_header" })
+              }
+            >
+              {t("pricing.trialNote")}
+            </Button>
+          </div>
         </motion.div>
 
-        {/* Под карточками подсказок нет (Руслан 06.10.2026): «Запуск
-            бесплатно» — одной строкой trialNote над ними. */}
         <Row gutter={[20, 20]} justify="center" className={styles.cards}>
           {plans.map((plan, i) => {
             const badgeKey = planBadgeKey(plan);

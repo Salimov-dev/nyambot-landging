@@ -1,4 +1,5 @@
 .section {
+  scroll-margin-top: 85px;
   padding: 72px 0;
   background: var(--bg-section);
   border-top: 1px solid var(--border-light);
@@ -164,4 +165,30 @@
 /* Короткие подписи в две строки — без одинокого слова в конце (Руслан 30.09). */
 .noPos {
   text-wrap: balance;
+}
+.cashDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.cashCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: 85px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background: var(--glass-card-bg);
+}
+
+.cashCard p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.cashCard a {
+  margin-top: auto;
 }

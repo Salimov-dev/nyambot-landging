@@ -11,13 +11,15 @@ import styles from "./brief.module.css";
  * после заявки» (Руслан 09.10). После отправки — «Заявка у нас» и те же шаги
  * с отмеченным первым.
  */
-export function BriefArea() {
+export function BriefArea({ inDialog = false }: { inDialog?: boolean }) {
   const [sent, setSent] = useState(false);
   const top = useRef<HTMLDivElement>(null);
 
   const handleSuccess = () => {
     setSent(true);
-    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!inDialog) {
+      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
@@ -28,9 +30,11 @@ export function BriefArea() {
           <p className={styles.successText}>{BRIEF_FORM_TEXT.successText}</p>
         </div>
       ) : (
-        <BriefForm onSuccess={handleSuccess} />
+        <BriefForm onSuccess={handleSuccess} compact={inDialog} />
       )}
-      <StepsCard content={ZAPUSK_AFTER} firstDone={sent} />
+      {(!inDialog || sent) && (
+        <StepsCard content={ZAPUSK_AFTER} firstDone={sent} />
+      )}
     </div>
   );
 }

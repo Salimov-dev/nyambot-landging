@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Modal } from "antd";
 import { typograph } from "@/lib/typography/typograph";
 import { LINKS } from "@/config/links.config";
@@ -12,6 +12,30 @@ import styles from "./zapusk.module.css";
 
 export function ZapuskSection() {
   const [howOpen, setHowOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+
+  useEffect(() => {
+    function openFromLink(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (link?.getAttribute("href") !== LINKS.anchors.launch || link.target)
+        return;
+      event.preventDefault();
+      setFormOpen(true);
+    }
+
+    document.addEventListener("click", openFromLink);
+    return () => document.removeEventListener("click", openFromLink);
+  }, []);
 
   return (
     <section
@@ -28,18 +52,39 @@ export function ZapuskSection() {
             {typograph(ZAPUSK_SECTION.heading)}
           </h2>
           <p className={styles.lead}>{typograph(ZAPUSK_SECTION.lead)}</p>
-          <Button
-            size="large"
-            onClick={() => {
-              trackLandingEvent(LANDING_EVENT.ACTION, "launch_how_open");
-              setHowOpen(true);
-            }}
-          >
-            {ZAPUSK_HOW.title}
-          </Button>
+          <div className={styles.actions}>
+            <Button
+              type="primary"
+              size="large"
+              onClick={() => setFormOpen(true)}
+            >
+              {ZAPUSK_SECTION.action}
+            </Button>
+            <Button
+              size="large"
+              onClick={() => {
+                trackLandingEvent(LANDING_EVENT.ACTION, "launch_how_open");
+                setHowOpen(true);
+              }}
+            >
+              {ZAPUSK_HOW.title}
+            </Button>
+          </div>
         </div>
-        <BriefArea />
       </div>
+      <Modal
+        open={formOpen}
+        onCancel={() => setFormOpen(false)}
+        title={
+          <span className={styles.formTitle}>{ZAPUSK_SECTION.action}</span>
+        }
+        footer={null}
+        centered
+        width={600}
+        classNames={{ body: styles.modalBody }}
+      >
+        <BriefArea inDialog />
+      </Modal>
       <Modal
         open={howOpen}
         title={ZAPUSK_HOW.title}

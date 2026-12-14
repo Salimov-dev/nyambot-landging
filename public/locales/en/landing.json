@@ -85,7 +85,11 @@
     "subtitle": "Guests order delivery and pickup from your menu. Receive orders from both messengers in one system, for a single location or a whole chain.",
     "cta": "We'll launch it for you — free",
     "ctaSecondary": "See demo",
-    "trial": "Open prices · no commission per order · QR codes on tables",
+    "priceNote": "From {{annual}} ₽/month, with no commission per order",
+    "menu": "QR menu",
+    "delivery": "Own delivery",
+    "scenarios": "Product features",
+    "cash": "iiko and R-Keeper",
     "hall": "In the dining room — orders from the table by QR, straight into your POS"
   },
   "freeReview": {
@@ -309,6 +313,16 @@
     "socialHeading": "More videos about how Nyambot works — on our social media"
   },
   "integrations": {
+    "connection": {
+      "iiko": {
+        "details": "Menu and availability sync from iiko. Orders go to the POS, and guests can use iikoCard points.",
+        "action": "Connect iiko"
+      },
+      "rkeeper": {
+        "details": "Menu, prices, and availability sync from R-Keeper. Use Nyambot loyalty or r_k Friends for online orders.",
+        "action": "Connect R-Keeper"
+      }
+    },
     "label": "Integrations",
     "title": "Works with what you already have",
     "subtitle": "Your POS, online payments and couriers connect to Nyambot: the order goes into the POS and to the kitchen by itself, and the money goes to your account. We connect everything ourselves, no developers or custom work",
@@ -355,6 +369,9 @@
     "resume": "Resume"
   },
   "komanda": {
+    "ownDeliveryTitle": "Delivery and pickup for cafés",
+    "ownDeliveryText": "Take orders in MAX or Telegram. Set delivery zones, fees and payment methods, and assign couriers.",
+    "ownDeliveryAction": "Set up delivery",
     "label": "Team",
     "title": "The whole shift in one app",
     "subtitle": "The admin runs the orders, the cook marks them ready, the courier delivers — each from their own phone, tablet or computer. Opens in the browser and is included in the plan",

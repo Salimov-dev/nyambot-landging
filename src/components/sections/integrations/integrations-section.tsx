@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Typography } from "antd";
+import { Button, Typography } from "antd";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { theme } from "@/config/theme";
 import { LINKS } from "@/config/links.config";
@@ -52,7 +52,10 @@ export function IntegrationsSection() {
   );
 
   return (
-    <section className={styles.section}>
+    <section
+      id={LINKS.anchors.integrations.slice(1)}
+      className={styles.section}
+    >
       <div className={styles.inner}>
         <motion.div
           ref={ref}
@@ -165,6 +168,24 @@ export function IntegrationsSection() {
             className={styles.videoWrap}
           />
         </motion.div>
+
+        <div className={styles.cashDetails}>
+          {[VideoCash.iiko, VideoCash.rkeeper].map((cash) => (
+            <article key={cash} id={cash} className={styles.cashCard}>
+              <Title level={3}>{t(`integrations.items.${cash}`)}</Title>
+              <p>
+                {t(`integrations.connection.${cash}.details`, {
+                  defaultValue: "",
+                })}
+              </p>
+              <Button type="primary" href={LINKS.anchors.launch}>
+                {t(`integrations.connection.${cash}.action`, {
+                  defaultValue: t("nav.launch"),
+                })}
+              </Button>
+            </article>
+          ))}
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

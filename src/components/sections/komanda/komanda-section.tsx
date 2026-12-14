@@ -3,7 +3,8 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { Typography } from "antd";
+import { Button, Typography } from "antd";
+import { LINKS } from "@/config/links.config";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation.hook";
 import { theme } from "@/config/theme";
 import { CheckIcon } from "@/components/ui/icons/icons";
@@ -39,6 +40,32 @@ export function KomandaSection() {
   return (
     <section id="komanda" className={styles.section}>
       <div className={styles.inner}>
+        <article
+          className={styles.deliveryCard}
+          id={LINKS.anchors.delivery.slice(1)}
+        >
+          <div>
+            <Title level={2}>
+              {t("komanda.ownDeliveryTitle", {
+                defaultValue: "Delivery and pickup",
+              })}
+            </Title>
+            <p>
+              {t("komanda.ownDeliveryText", {
+                defaultValue:
+                  "Take orders through MAX and Telegram. Set your delivery zones and assign orders to couriers.",
+              })}
+            </p>
+          </div>
+          <Button
+            type="primary"
+            size="large"
+            className={styles.deliveryAction}
+            href={LINKS.anchors.launch}
+          >
+            {t("komanda.ownDeliveryAction", { defaultValue: t("nav.launch") })}
+          </Button>
+        </article>
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 32 }}

@@ -1,4 +1,5 @@
 import { LEAD_API } from "@/config/zapusk-page.config";
+import { readLeadAttribution } from "@/lib/launch-brief/lead-attribution";
 import {
   BRIEF_ERROR,
   BRIEF_FORM_PART,
@@ -111,6 +112,7 @@ export async function POST(request: Request) {
       ...pickLaunchBriefPayload(raw),
       [BRIEF_PAYLOAD_META.VISITOR_IP]: visitorIpOf(request),
       [BRIEF_PAYLOAD_META.UTM]: utmOf(request),
+      ...readLeadAttribution(request.headers.get("cookie")),
     }),
   );
 
