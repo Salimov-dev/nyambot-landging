@@ -57,8 +57,8 @@ export default function LandingPage() {
                столе и обычная бронь) → куда уходит
                заказ (интеграции) → кто его готовит и везёт («Команда») →
                почему гость вернётся (лояльность) → что видишь ты (кабинет).
-            В. Почему мы и сколько — запуск бесплатно → выгоды и сравнение →
-               тарифы → вопросы. Заявка расположена сразу после «Витрины».
+            В. Почему мы и сколько — выгоды и сравнение → тарифы → вопросы →
+               запуск бесплатно. Заявка расположена сразу после «Витрины».
             «Попробуй прямо сейчас» живёт внутри «Витрины» (два телефона с
             роликами подряд читались повтором). */}
         <HeroSection />
@@ -78,11 +78,11 @@ export default function LandingPage() {
         <KomandaSection />
         <LoyaltySection />
         <CrmDemoSection />
-        <FreeReviewSection />
         <KillerSection />
         <CompareSection />
         <PricingSection plans={PRICING_PLANS} />
         <FaqSection />
+        <FreeReviewSection />
         <SocialSection />
       </main>
       <Footer />
