@@ -11,6 +11,7 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "hero", label: "Главная" },
   { id: "why-now", label: "Почему сейчас" },
   { id: "vitrina", label: "Витрина" },
+  { id: "zayavka", label: "Заявка на запуск" },
   { id: "guests-path", label: "Гости" },
   { id: "cta", label: "Повторные заказы" },
   { id: "hall", label: "Зал" },
@@ -19,7 +20,6 @@ const SECTIONS: { id: string; label: string }[] = [
   { id: "killer", label: "Возможности" },
   { id: "compare", label: "Сравнение" },
   { id: "pricing", label: "Тарифы" },
-  { id: "zayavka", label: "Заявка на запуск" },
   { id: "faq", label: "Вопросы" },
 ];
 
