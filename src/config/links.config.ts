@@ -50,7 +50,6 @@ export const LINKS = {
     launch: "#zayavka",
     tryDemo: "#try-demo",
     pricing: "#pricing",
-    menu: "#vitrina",
     integrations: "#integrations",
     delivery: "#delivery",
     hall: "#hall",

@@ -172,7 +172,7 @@ export function HeroSection() {
                   defaultValue: "Product sections",
                 })}
               >
-                <a href={LINKS.anchors.menu} className={styles.scenarioLink}>
+                <a href={LINKS.anchors.hall} className={styles.scenarioLink}>
                   {t("hero.menu", { defaultValue: "QR" })}
                   <span aria-hidden="true">↓</span>
                 </a>
