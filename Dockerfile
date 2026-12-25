@@ -3,14 +3,14 @@
 # ============================================
 
 # Stage 1: Установка зависимостей
-FROM node:22-alpine AS deps
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # Stage 2: Сборка приложения
-FROM node:22-alpine AS builder
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS builder
 WORKDIR /app
 
 # NEXT_PUBLIC_* переменные вкомпилируются при сборке
@@ -33,7 +33,11 @@ COPY . .
 RUN npm run build
 
 # Stage 3: Продакшен образ
-FROM node:22-alpine AS runner
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS runner
+RUN apk add --no-cache 'busybox>=1.38.0-r13' 'busybox-binsh>=1.38.0-r13' 'ssl_client>=1.38.0-r13' \
+    'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' && \
+    rm -rf /usr/local/lib/node_modules/npm && \
+    rm -f /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
 
 # Пользователь создаётся ДО копирования — владельца задаём сразу при COPY.

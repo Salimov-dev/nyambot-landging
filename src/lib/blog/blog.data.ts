@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { LINKS } from "@/config/links.config";
 
 export const BLOG_PATH = LINKS.pages.blog;
@@ -49,5 +50,7 @@ async function fetchBlog<T>(pathname = ""): Promise<T | null> {
 
 export const listBlogPosts = async () =>
   (await fetchBlog<BlogSummary[]>()) ?? [];
-export const getBlogPost = (slug: string) =>
-  fetchBlog<BlogPost>(`/${encodeURIComponent(slug)}`);
+// Заголовок и страница могут читать одну статью в рамках одного запроса.
+export const getBlogPost = cache((slug: string) =>
+  fetchBlog<BlogPost>(`/${encodeURIComponent(slug)}`),
+);

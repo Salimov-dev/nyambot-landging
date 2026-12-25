@@ -1,12 +1,15 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
+// Правила готовности к React Compiler подключаем с его отдельной миграцией.
+const nextCompatibility = nextVitals.map((preset) => {
+  if (!preset.rules) return preset;
+  const rules = Object.entries(preset.rules).filter(
+    ([rule]) =>
+      !rule.startsWith("react-hooks/") ||
+      rule === "react-hooks/rules-of-hooks" ||
+      rule === "react-hooks/exhaustive-deps",
+  );
+  return { ...preset, rules: Object.fromEntries(rules) };
 });
 
 const eslintConfig = [
@@ -15,7 +18,7 @@ const eslintConfig = [
     // на eslint CLI список задаётся явно.
     ignores: [".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"],
   },
-  ...compat.extends("next/core-web-vitals"),
+  ...nextCompatibility,
 ];
 
 export default eslintConfig;
