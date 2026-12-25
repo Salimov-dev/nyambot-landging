@@ -319,8 +319,9 @@
 
 .ctaRow {
   display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
+  flex-wrap: nowrap !important;
+  column-gap: 10px !important;
+  margin-bottom: 14px !important;
 }
 
 /**
@@ -369,6 +370,79 @@
 .secondaryBtn:hover {
   color: var(--text-primary) !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.ctaMainBtn,
+.ctaDemoBtn {
+  height: 48px !important;
+  font-weight: 600 !important;
+  border-radius: var(--radius-md) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.ctaMainBtn {
+  padding: 0 22px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  box-shadow: var(--shadow-button) !important;
+  color: #fff !important;
+}
+
+.ctaDemoBtn {
+  gap: 6px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.ctaDemoBtn:hover {
+  color: var(--text-primary) !important;
+  border-color: var(--accent) !important;
+}
+
+.ctaDemoBtn :global(.ant-btn-icon) {
+  margin-inline-end: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .ctaRow {
+    flex-wrap: wrap !important;
+    column-gap: 8px !important;
+    row-gap: 10px !important;
+    width: 100%;
+    margin-bottom: 12px !important;
+  }
+
+  .ctaMainBtn {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    height: 46px !important;
+    padding: 0 16px !important;
+    font-size: 14px !important;
+  }
+
+  .ctaDemoBtn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    gap: 4px !important;
+    height: 44px !important;
+    padding: 0 6px !important;
+    font-size: 12px !important;
+  }
+
+  .ctaDemoBtn svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
 }
 
 /* Phone column */

@@ -45,6 +45,9 @@
     "scenarios": "Возможности Нямбота",
     "cash": "iiko и R-Keeper",
     "ctaSecondary": "Смотреть демо",
+    "ctaShort": "Подключить",
+    "demoShortMax": "Демо в MAX",
+    "demoShortTg": "Демо в Телеграм",
     "hall": "В зале — заказ со стола по QR, сразу в кассу"
   },
   "freeReview": {

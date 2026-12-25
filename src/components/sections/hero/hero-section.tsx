@@ -15,6 +15,8 @@ import {
   SKOLKOVO_LOGO_KIND,
 } from "@/config/skolkovo.config";
 import { QrCodeIcon } from "@/components/ui/icons/icons";
+import { MaxIcon } from "@/components/ui/messenger-icons/max-icon";
+import { TelegramIcon } from "@/components/ui/messenger-icons/telegram-icon";
 import { TypedAccent, splitAccent } from "./typed-accent";
 import styles from "./hero-section.module.css";
 
@@ -126,29 +128,40 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Основная дорога — заявка на запуск, вторая
-                кнопка — демо (Руслан 11.10.2026: живое демо убеждает раньше
-                выбора). «Настрою сам» с сайта убрана 17.10.2026 —
+            {/* Одна строка трёх коротких действий: заявка, демо в MAX, демо в Телеграм
+                (решение Руслана 25.12.2026). «Настрою сам» с сайта убрана 17.10.2026 —
                 саморегистрация в СРМ закрыта */}
             <div>
-              <Flex gap={12} wrap className={styles.ctaRow}>
+              <Flex className={styles.ctaRow}>
                 <Button
                   type="primary"
-                  size="large"
                   href={LINKS.anchors.launch}
-                  className={styles.primaryBtn}
+                  className={styles.ctaMainBtn}
                   onClick={() => reachGoal("click_trial", { to: "zapusk" })}
                 >
-                  {t("hero.cta")}
+                  {t("hero.ctaShort")}
                 </Button>
                 <Button
                   type="default"
-                  size="large"
-                  href={LINKS.anchors.tryDemo}
-                  className={styles.secondaryBtn}
-                  onClick={() => reachGoal("click_demo_section")}
+                  href={LINKS.demo.fromLanding.max}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  icon={<MaxIcon size={18} />}
+                  className={styles.ctaDemoBtn}
+                  onClick={() => reachGoal("click_max_demo")}
                 >
-                  {t("hero.ctaSecondary")}
+                  {t("hero.demoShortMax")}
+                </Button>
+                <Button
+                  type="default"
+                  href={LINKS.demo.fromLanding.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  icon={<TelegramIcon size={18} />}
+                  className={styles.ctaDemoBtn}
+                  onClick={() => reachGoal("click_tg_bot")}
+                >
+                  {t("hero.demoShortTg")}
                 </Button>
               </Flex>
               <p className={styles.priceLine}>

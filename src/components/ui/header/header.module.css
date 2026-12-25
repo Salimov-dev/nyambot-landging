@@ -12,8 +12,10 @@
 
 .inner {
   max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+  /* !important, потому что контейнер — antd Flex, и его cssinjs .ant-flex { margin: 0 }
+     с равной специфичностью идёт в каскаде позже CSS-модуля и сбрасывает auto-центрирование */
+  margin: 0 auto !important;
+  padding: 0 24px !important;
   height: 64px;
   display: flex;
   align-items: center;
@@ -265,18 +267,18 @@
    им уже не хватало — вместо этого уводим навигацию в бургер */
 @media (max-width: 1080px) {
   .nav {
-    display: none;
+    display: none !important;
   }
   .ctaBtn {
     display: none !important;
   }
   .burger {
-    display: flex;
+    display: flex !important;
     margin-left: 0;
   }
   .actions {
     gap: 0 !important;
-    margin-left: auto;
+    margin-left: auto !important;
   }
 }
 
@@ -286,7 +288,7 @@
 @media (max-width: 400px) {
   /* gap перебиваем !important: antd Flex задаёт его инлайн-стилем */
   .inner {
-    padding: 0 14px;
+    padding: 0 14px !important;
     gap: 12px !important;
   }
 }
