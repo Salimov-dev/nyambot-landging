@@ -81,7 +81,7 @@
   },
   "hero": {
     "title": "Ordering for cafés and restaurants <em>in&nbsp;MAX&nbsp;and&nbsp;Telegram</em>",
-    "subtitle": "Guests order delivery and pickup from your menu. Receive orders from both messengers in one system, for a single location or a whole chain.",
+    "subtitle": "Guests order delivery or pickup in a mini app inside MAX or Telegram and talk to you in the chat. Receive orders in one dashboard or directly in iiko or R-Keeper.",
     "cta": "We'll launch it for you — free",
     "ctaSecondary": "See demo",
     "ctaShort": "Get started",
@@ -545,6 +545,16 @@
     "line": "Skolkovo project participant · Made in Russia · Guest data stored in Russia under 152‑FZ"
   },
   "contactWidget": {
+    "restoring": "Loading conversation…",
+    "name": "Ruslan",
+    "close": "Minimize",
+    "greeting": "Hi! I’m Ruslan 👋 What would you like to know about Nyambot?",
+    "question": "Your question",
+    "send": "Send",
+    "error": "Could not send. Please try again.",
+    "offline": "Reconnecting…",
+    "other": "Other ways to contact us",
+    "new_message": "New reply",
     "ariaLabel": "Contact us",
     "title": "Still have questions? Write to us",
     "telegram": "Telegram",

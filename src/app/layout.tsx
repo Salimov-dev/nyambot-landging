@@ -4,6 +4,7 @@ import { Providers } from "@/providers/providers";
 import { YandexMetrika } from "@/components/ui/analytics/yandex-metrika";
 import { AdClickCapture } from "@/components/ui/analytics/ad-click-capture";
 import { ContactWidget } from "@/components/ui/contact-widget/contact-widget";
+import { CHAT_ACTIVE } from "@/components/ui/contact-widget/contact-widget.events";
 import { geistSans, geistMono } from "@/lib/fonts";
 import { BRAND_CONFIG } from "@/config/brand.config";
 import { SEO_CONFIG } from "@/config/seo.config";
@@ -56,6 +57,13 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
+        {/* До гидратации различаем первое посещение и восстановление чата. */}
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `try { if (localStorage.getItem("${CHAT_ACTIVE}")) document.currentScript.dataset.restoreChat = "1"; } catch {}`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `if (!location.hash) { if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; } window.scrollTo(0, 0); }`,

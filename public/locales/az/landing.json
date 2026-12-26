@@ -81,7 +81,7 @@
   },
   "hero": {
     "title": "Kafe və restoranlar üçün sifarişlər <em>MAX&nbsp;və&nbsp;Telegram-da</em>",
-    "subtitle": "Qonaqlar menyundan çatdırılma və gəlib götürmə sifarişi verir. Hər iki messencerdən sifarişləri bir məkana və ya bütün şəbəkəyə bir sistemdə qəbul edirsən.",
+    "subtitle": "Qonaqlar MAX və ya Telegram daxilində mini tətbiqdən çatdırılma və ya gəlib götürmə üçün sifariş verir, səninlə isə çatda danışırlar. Sifarişləri bir kabinetdə və ya birbaşa iiko və ya R-Keeper kassasında qəbul edirsən.",
     "cta": "Sənin yerinə pulsuz işə salarıq",
     "ctaSecondary": "Demoya bax",
     "ctaShort": "Qoşul",
@@ -545,6 +545,16 @@
     "line": "«Skolkovo» layihəsinin iştirakçısı · Rusiyada hazırlanıb · Qonaq məlumatları 152‑FZ-yə uyğun olaraq RF-də saxlanılır"
   },
   "contactWidget": {
+    "restoring": "Yazışma yüklənir…",
+    "name": "Ruslan",
+    "close": "Kiçilt",
+    "greeting": "Salam! Mən Ruslanam 👋 Nyambot haqqında nə bilmək istəyirsən?",
+    "question": "Sualın",
+    "send": "Göndər",
+    "error": "Göndərilmədi. Yenidən cəhd et.",
+    "offline": "Bağlantı bərpa olunur…",
+    "other": "Digər əlaqə yolları",
+    "new_message": "Yeni cavab",
     "ariaLabel": "Bizə yaz",
     "title": "Sualın qaldı? Bizə yaz",
     "telegram": "Telegram",

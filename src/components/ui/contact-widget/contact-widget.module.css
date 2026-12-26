@@ -37,7 +37,10 @@
 }
 
 .panel {
-  width: 280px;
+  width: min(340px, calc(100vw - 40px));
+  max-height: calc(100dvh - 120px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px;
   border-radius: 16px;
   background: #16161d;
@@ -48,12 +51,165 @@
   gap: 8px;
 }
 
-.title {
-  margin: 0 0 4px;
-  color: #fff;
+.heading,
+.compose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+.heading button,
+.compose button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+.heading button:hover {
+  background: var(--surface-hover);
+}
+.root img {
+  border-radius: 50%;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+.fab {
+  position: relative;
+  flex-shrink: 0;
+}
+.dot {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--success);
+  border: 2px solid var(--bg);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.restoring {
+  display: none;
+  gap: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+:global(html:has(script[data-restore-chat])) .restoring {
+  display: grid;
+}
+:global(html:has(script[data-restore-chat])) .restoring + p {
+  display: none;
+}
+.restoring::before,
+.restoring::after {
+  content: "";
+  height: 38px;
+  width: 74%;
+  background: var(--surface);
+  border-radius: 14px 14px 14px 4px;
+  animation: chat-skeleton-pulse 1.4s ease-in-out infinite;
+}
+.restoring::after {
+  justify-self: end;
+  width: 55%;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--accent-bg);
+  animation-delay: 0.15s;
+}
+@keyframes chat-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restoring::before,
+  .restoring::after {
+    animation: none;
+  }
+}
+.history {
+  overflow: auto;
+  padding-inline-end: 8px;
+  max-height: 32dvh;
+  min-height: 64px;
+  overscroll-behavior: contain;
+}
+.history p {
+  width: fit-content;
+  max-width: 94%;
+  background: var(--surface);
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 12px;
   font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.history p + p {
+  margin-top: 8px;
+}
+.history .mine {
+  margin-left: auto;
+  background: var(--accent-bg-hover);
+  border-radius: 14px 14px 4px 14px;
+}
+.compose {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 4px 4px 4px 14px;
+  background: var(--bg);
+}
+.compose:focus-within {
+  border-color: var(--accent);
+}
+.compose input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  font-size: 16px;
+}
+.compose button {
+  background: var(--gradient-primary);
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.35;
+}
+.compose button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.panel small,
+.panel summary {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.panel summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--accent-bg-light);
+}
+.panel summary:hover,
+.panel details[open] summary {
+  background: var(--accent-bg-hover);
+}
+.panel summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.panel details a {
+  margin-top: 6px;
 }
 
 .channel {
@@ -109,6 +265,42 @@
 
 /* Телефон: 16 px от краёв, панель не шире экрана */
 @media (max-width: 480px) {
+  .panel + .fab {
+    position: absolute;
+    visibility: hidden;
+  }
+  .panel:has(.history p:only-child) {
+    display: grid;
+    grid-template-columns: 36px 1fr 26px;
+    gap: 6px;
+    width: calc(100vw - 32px);
+  }
+  .panel:has(.history p:only-child) .heading {
+    display: contents;
+  }
+  .panel:has(.history p:only-child) .heading strong {
+    display: none;
+  }
+  .panel:has(.history p:only-child) .heading button {
+    grid-column: 3;
+    grid-row: 1;
+    width: 26px;
+  }
+  .panel:has(.history p:only-child) .history {
+    grid-area: 1/2;
+    min-height: 0;
+  }
+  .panel:has(.history p:only-child) .history p {
+    padding: 0;
+    background: transparent;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .compose,
+  .panel details,
+  .panel small {
+    grid-column: 1/-1;
+  }
   .root {
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -120,6 +312,7 @@
   }
 
   .panel {
-    width: min(280px, calc(100vw - 32px));
+    width: min(320px, calc(100vw - 32px));
+    padding: 12px;
   }
 }

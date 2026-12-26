@@ -81,7 +81,7 @@
   },
   "hero": {
     "title": "Kafe va restoranlar uchun buyurtmalar <em>MAX&nbsp;va&nbsp;Telegram’da</em>",
-    "subtitle": "Mehmonlar menyungdan yetkazib berish va olib ketishni tanlaydi. Ikkala messenjer buyurtmalarini bitta joy yoki butun tarmoq uchun bir tizimda qabul qilasan.",
+    "subtitle": "Mehmonlar MAX yoki Telegram ichidagi mini-ilovada yetkazib berish yoki olib ketish uchun buyurtma berishadi va sen bilan chatda gaplashishadi. Buyurtmalarni bitta kabinetda yoki bevosita iiko yoki R-Keeper kassasida qabul qilasan.",
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
     "ctaShort": "Ulash",
@@ -545,6 +545,16 @@
     "line": "«Skolkovo» loyihasi ishtirokchisi · Rossiyada ishlab chiqilgan · Mehmonlar maʼlumotlari 152‑FZ boʻyicha RFda saqlanadi"
   },
   "contactWidget": {
+    "restoring": "Suhbat yuklanmoqda…",
+    "name": "Ruslan",
+    "close": "Yig‘ish",
+    "greeting": "Salom! Men Ruslanman 👋 Nyambot haqida nimani bilmoqchisan?",
+    "question": "Savoling",
+    "send": "Yuborish",
+    "error": "Yuborilmadi. Qayta urinib ko‘r.",
+    "offline": "Aloqa tiklanmoqda…",
+    "other": "Boshqa aloqa usullari",
+    "new_message": "Yangi javob",
     "ariaLabel": "Bizga yoz",
     "title": "Savollar qoldimi? Bizga yoz",
     "telegram": "Telegram",
