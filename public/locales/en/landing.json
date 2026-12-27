@@ -80,20 +80,20 @@
     "alt": "Skolkovo project participant"
   },
   "hero": {
-    "title": "Ordering for cafés and restaurants <em>in&nbsp;MAX&nbsp;and&nbsp;Telegram</em>",
-    "subtitle": "Guests order delivery or pickup in a mini app inside MAX or Telegram and talk to you in the chat. Receive orders in one dashboard or directly in iiko or R-Keeper.",
+    "title": "Food delivery bot <em>in&nbsp;MAX&nbsp;and&nbsp;Telegram</em>",
+    "subtitle": "Guests at your café or restaurant choose dishes in the mini app and order delivery or pickup. Orders go to your Nyambot dashboard or straight to your POS.",
     "cta": "We'll launch it for you — free",
     "ctaSecondary": "See demo",
     "ctaShort": "Get started",
     "demoShortMax": "Open in MAX",
     "demoShortTg": "Open in Telegram",
-    "priceNote": "From {{annual}} ₽/month",
+    "priceNote": "From {{annual}} ₽/month when billed annually",
     "noCommission": "No commission per order",
     "menu": "QR menu",
     "delivery": "Own delivery",
     "scenarios": "Product features",
     "cash": "iiko and R-Keeper",
-    "hall": "In the dining room — orders from the table by QR, straight into your POS"
+    "hall": "At the table, guests order by QR code directly into iiko or R-Keeper"
   },
   "freeReview": {
     "title": "Turnkey launch — free",
@@ -257,8 +257,8 @@
         "answer": "No — and that's the point. Nyambot is the venue's own ordering app, under your name. We don't drive traffic — we land yours: ads, social media, bloggers, search, your sign and your packaging. The difference from an aggregator is not where the guest came from, but whose guest they are afterwards: someone who orders on a marketplace stays its guest — with a 25–35% commission on every next order — while someone who comes to Nyambot follows your venue's bot and orders again directly"
       },
       {
-        "question": "Who will set everything up?",
-        "answer": "We set up your account, bots, menu and payments at no setup charge."
+        "question": "How do I set up an ordering bot for my café?",
+        "answer": "We set up your MAX and Telegram bots, dashboard, menu and payments free of charge. Together we test the first order, from selecting a dish to receiving the order in your dashboard or POS. The service requires a paid Nyambot license. If you use R-Keeper, buy the integration license from your dealer before setup."
       },
       {
         "question": "Can a guest message the venue?",
@@ -323,8 +323,8 @@
       }
     },
     "label": "Integrations",
-    "title": "Works with what you already have",
-    "subtitle": "Your POS, online payments and couriers connect to Nyambot: the order goes into the POS and to the kitchen by itself, and the money goes to your account. We connect everything ourselves, no developers or custom work",
+    "title": "Orders from MAX and Telegram\nto iiko and R-Keeper",
+    "subtitle": "Your POS sends the menu and item availability to the mini app. When a guest places an order, Nyambot sends it to your POS. Staff don’t have to re-enter dishes or extras.",
     "noPos": "No POS? Nothing to connect — Nyambot works entirely on its own",
     "items": {
       "iiko": "iiko",
@@ -369,7 +369,7 @@
   },
   "komanda": {
     "ownDeliveryTitle": "Delivery and pickup for cafés",
-    "ownDeliveryText": "Take orders in MAX or Telegram. Set delivery zones, fees and payment methods, and assign couriers.",
+    "ownDeliveryText": "Guests enter an address for delivery or select a location for pickup. In the Nyambot dashboard, you set delivery zones and fees, enable payment methods and assign a courier.",
     "ownDeliveryAction": "Set up delivery",
     "label": "Team",
     "title": "The whole shift in one app",
@@ -455,7 +455,7 @@
   "vitrina": {
     "label": "Storefront",
     "title": "A storefront guests want to order from",
-    "subtitle": "This is what your guest gets: a bright, modern venue app right inside MAX and Telegram. Dish photos, a dish builder, promos, points and payment — it opens from the chat in two taps, nothing to install",
+    "subtitle": "Guests open your restaurant’s mini app in MAX or Telegram. They pick a pizza, add extra cheese and see the new price in their cart right away. Try placing an order in the demo.",
     "chapters": {
       "loading": {
         "title": "Your splash screen",

@@ -80,20 +80,20 @@
     "alt": "«Skolkovo» layihəsinin iştirakçısı"
   },
   "hero": {
-    "title": "Kafe və restoranlar üçün sifarişlər <em>MAX&nbsp;və&nbsp;Telegram-da</em>",
-    "subtitle": "Qonaqlar MAX və ya Telegram daxilində mini tətbiqdən çatdırılma və ya gəlib götürmə üçün sifariş verir, səninlə isə çatda danışırlar. Sifarişləri bir kabinetdə və ya birbaşa iiko və ya R-Keeper kassasında qəbul edirsən.",
+    "title": "Yemək çatdırılması üçün bot <em>MAX&nbsp;və&nbsp;Telegram-da</em>",
+    "subtitle": "Kafe və ya restoranının qonaqları mini tətbiqdə yeməkləri seçir, çatdırılma və ya yerindən götürmə üçün sifariş verirlər. Sifariş Nyambot kabinetinə və ya birbaşa kassaya gəlir.",
     "cta": "Sənin yerinə pulsuz işə salarıq",
     "ctaSecondary": "Demoya bax",
     "ctaShort": "Qoşul",
     "demoShortMax": "MAX-da aç",
     "demoShortTg": "Telegram-da aç",
-    "priceNote": "Ayda {{annual}} ₽-dən",
+    "priceNote": "İllik ödənişlə ayda {{annual}} ₽-dən",
     "noCommission": "Sifarişdən komissiya tutulmur",
     "menu": "QR menyu",
     "delivery": "Öz çatdırılman",
     "scenarios": "Nyambot imkanları",
     "cash": "iiko və R-Keeper",
-    "hall": "Zalda — masadan QR ilə sifariş, birbaşa kassaya"
+    "hall": "Zalda masadakı QR kodla verilən sifariş iiko və ya R-Keeper kassasına düşür"
   },
   "freeReview": {
     "title": "Açar təhvil işə salma — pulsuz",
@@ -257,8 +257,8 @@
         "answer": "Xeyr, məqsəd də elə budur. Nyambot — müəssisənin öz sifariş tətbiqidir, sənin adın altında. Biz trafik qovmuruq — sənin trafikini endiririk: reklamı, sosial şəbəkələri, blogerləri, axtarışı, lövhəni və qablaşdırmanı. Aqreqatordan fərq qonağın haradan gəlməsində deyil, sonra kimin qonağı olmasındadır: platformada sifariş verən onun qonağı olaraq qalır — hər növbəti sifariş üçün 25–35% komissiya ilə, — Nyambota gələn isə müəssisənin botuna abunədir və təkrar sifarişi birbaşa verir"
       },
       {
-        "question": "Hər şeyi kim quracaq?",
-        "answer": "Kabineti, botları, menyunu və ödənişi pulsuz quraşdırırıq."
+        "question": "Kafemdə sifariş qəbulu üçün botu necə qoşum?",
+        "answer": "MAX və Telegram botlarını, kabineti, menyunu və ödənişi pulsuz qururuq. İlk sifarişi yemək seçimindən kabinetə və ya kassaya çatana qədər birlikdə yoxlayırıq. Xidmətdən istifadə üçün ödənişli Nyambot lisenziyası lazımdır. R-Keeper istifadə edirsənsə, quraşdırmadan əvvəl inteqrasiya lisenziyasını dilerindən al."
       },
       {
         "question": "Qonaq müəssisəyə yaza bilərmi?",
@@ -323,8 +323,8 @@
       }
     },
     "label": "İnteqrasiyalar",
-    "title": "Səndə artıq olanlarla işləyir",
-    "subtitle": "Kassa, onlayn ödəniş və kuryerlər Nyambota qoşulur: sifariş özü kassaya və mətbəxə gedir, pul isə sənin hesabına. Özümüz qoşuruq, proqramçısız və əlavə işlərsiz",
+    "title": "MAX və Telegram-dan sifarişlər\niiko və R-Keeper kassalarına",
+    "subtitle": "Menyu və tükənmiş yeməklərin siyahısı kassadan mini tətbiqə ötürülür. Qonaq sifariş verdikdə Nyambot onu kassaya göndərir. İşçinin yeməkləri və əlavələri yenidən daxil etməsinə ehtiyac qalmır.",
     "noPos": "Kassa yoxdur? Heç nə qoşmaq lazım deyil — Nyambot tam müstəqil işləyir",
     "items": {
       "iiko": "iiko",
@@ -369,7 +369,7 @@
   },
   "komanda": {
     "ownDeliveryTitle": "Kafelər üçün çatdırılma və götürmə",
-    "ownDeliveryText": "MAX və Telegram-da sifariş qəbul et. Çatdırılma zonalarını, qiymətləri və ödəniş üsullarını seç, kuryer təyin et.",
+    "ownDeliveryText": "Çatdırılma üçün qonaq ünvanı, özü götürmək üçün isə məntəqəni seçir. Nyambot kabinetində çatdırılma zonalarını və haqqını təyin edir, ödəniş üsullarını qoşur və kuryer təyin edirsən.",
     "ownDeliveryAction": "Çatdırılmanı qoş",
     "label": "Komanda",
     "title": "Bütün növbə — bir tətbiqdə",
@@ -455,7 +455,7 @@
   "vitrina": {
     "label": "Vitrin",
     "title": "Sifariş vermək istədiyin vitrin",
-    "subtitle": "Qonağın bunu alır: birbaşa MAX və Telegram-da müəssisənin parlaq, müasir tətbiqi. Yemək şəkilləri, konstruktor, aksiyalar, ballar və ödəniş — çatdan iki toxunuşla açılır, heç nə quraşdırmaq lazım deyil",
+    "subtitle": "Qonaq MAX və ya Telegram-da restoranın mini tətbiqini açır. Pizza seçir, əlavə pendir istəyir və səbətdə yeni qiyməti dərhal görür. Demo versiyada sifariş verməyi sına.",
     "chapters": {
       "loading": {
         "title": "Sənin açılış ekranın",

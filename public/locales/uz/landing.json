@@ -80,20 +80,20 @@
     "alt": "«Skolkovo» loyihasi ishtirokchisi"
   },
   "hero": {
-    "title": "Kafe va restoranlar uchun buyurtmalar <em>MAX&nbsp;va&nbsp;Telegram’da</em>",
-    "subtitle": "Mehmonlar MAX yoki Telegram ichidagi mini-ilovada yetkazib berish yoki olib ketish uchun buyurtma berishadi va sen bilan chatda gaplashishadi. Buyurtmalarni bitta kabinetda yoki bevosita iiko yoki R-Keeper kassasida qabul qilasan.",
+    "title": "Ovqat yetkazib berish boti <em>MAX&nbsp;va&nbsp;Telegram’da</em>",
+    "subtitle": "Kafe yoki restoraning mehmonlari mini ilovada taomlarni tanlab, yetkazib berish yoki oʻzi olib ketish uchun buyurtma beradi. Buyurtma Nyambot kabinetiga yoki toʻgʻridan-toʻgʻri kassaga tushadi.",
     "cta": "Sen uchun bepul ishga tushiramiz",
     "ctaSecondary": "Demoni ko'rish",
     "ctaShort": "Ulash",
     "demoShortMax": "MAX'da ochish",
     "demoShortTg": "Telegram'da ochish",
-    "priceNote": "Oyiga {{annual}} ₽ dan",
+    "priceNote": "Bir yil uchun toʻlaganda oyiga {{annual}} ₽ dan",
     "noCommission": "Buyurtmadan komissiya olinmaydi",
     "menu": "QR-menyu",
     "delivery": "O‘z yetkazib berishingiz",
     "scenarios": "Nyambot imkoniyatlari",
     "cash": "iiko va R-Keeper",
-    "hall": "Zalda — stoldan QR orqali buyurtma, toʻgʻridan-toʻgʻri kassaga"
+    "hall": "Zalda stoldagi QR kod orqali berilgan buyurtma iiko yoki R-Keeper kassasiga tushadi"
   },
   "freeReview": {
     "title": "Toʻliq ishga tushirish — bepul",
@@ -257,8 +257,8 @@
         "answer": "Yoʻq, gap ham shunda. Nyambot — muassasaning sening noming ostidagi oʻz buyurtma ilovasi. Biz trafik quvmaymiz — sening trafikingni qoʻndiramiz: reklamani, ijtimoiy tarmoqlarni, blogerlarni, qidiruvni, peshtaxtani va qadoqni. Agregatordan farqi mehmon qayerdan kelganida emas, keyin kimning mehmoni boʻlishida: maydonchada buyurtma bergan uning mehmoni boʻlib qoladi — har keyingi buyurtma uchun 25–35% komissiya bilan, — Nyambotga kelgan esa muassasa botiga obuna va takroran toʻgʻridan-toʻgʻri buyurtma beradi"
       },
       {
-        "question": "Hammasini kim sozlaydi?",
-        "answer": "Kabinet, botlar, menyu va to‘lovni bepul sozlaymiz."
+        "question": "Kafeda buyurtma qabul qilish uchun botni qanday ulayman?",
+        "answer": "MAX va Telegram botlarini, kabinet, menyu va toʻlovni bepul sozlaymiz. Birinchi buyurtmani taom tanlashdan kabinet yoki kassaga kelib tushguncha birga tekshiramiz. Xizmatdan foydalanish uchun Nyambot litsenziyasini sotib olish kerak. R-Keeper ishlatsang, sozlashdan oldin dileringdan integratsiya litsenziyasini sotib ol."
       },
       {
         "question": "Mehmon muassasaga yoza oladimi?",
@@ -323,8 +323,8 @@
       }
     },
     "label": "Integratsiyalar",
-    "title": "Sendagi bor narsalar bilan ishlaydi",
-    "subtitle": "Kassa, onlayn toʻlov va kuryerlar Nyambotga ulanadi: buyurtma oʻzi kassaga va oshxonaga ketadi, pul — sening hisobingga. Oʻzimiz ulaymiz, dasturchilarsiz va qoʻshimcha ishlarsiz",
+    "title": "MAX va Telegram’dan buyurtmalar\niiko va R-Keeper kassalariga",
+    "subtitle": "Menyu va tugagan taomlar roʻyxati kassadan mini ilovaga keladi. Mehmon buyurtma berganda Nyambot uni kassaga yuboradi. Xodim taomlar va qoʻshimchalarni qayta kiritishi shart emas.",
     "noPos": "Kassa yoʻqmi? Hech narsa ulash shart emas — Nyambot toʻliq mustaqil ishlaydi",
     "items": {
       "iiko": "iiko",
@@ -369,7 +369,7 @@
   },
   "komanda": {
     "ownDeliveryTitle": "Kafe uchun yetkazib berish va olib ketish",
-    "ownDeliveryText": "MAX yoki Telegram’da buyurtma qabul qiling. Yetkazib berish hududi, narx va to‘lov usullarini tanlang, kuryer tayinlang.",
+    "ownDeliveryText": "Yetkazib berish uchun mehmon manzilni kiritadi, oʻzi olib ketish uchun esa filialni tanlaydi. Nyambot kabinetida yetkazib berish hududlari va narxini belgilaysan, toʻlov usullarini ulaysan va kuryer tayinlaysan.",
     "ownDeliveryAction": "Yetkazib berishni ulash",
     "label": "Komanda",
     "title": "Butun smena — bitta ilovada",
@@ -455,7 +455,7 @@
   "vitrina": {
     "label": "Vitrina",
     "title": "Buyurtma berging keladigan vitrina",
-    "subtitle": "Mehmoning mana shuni oladi: toʻgʻridan-toʻgʻri MAX va Telegram ichida muassasaning yorqin, zamonaviy ilovasi. Taom suratlari, konstruktor, aksiyalar, ballar va toʻlov — chatdan ikki teginishda ochiladi, hech narsa oʻrnatish shart emas",
+    "subtitle": "Mehmon MAX yoki Telegram’da restoranning mini ilovasini ochadi. Pitssa tanlaydi, qoʻshimcha pishloq qoʻshadi va savatda yangi narxni darhol koʻradi. Demo versiyada buyurtma berib koʻr.",
     "chapters": {
       "loading": {
         "title": "Sening zastavkang",

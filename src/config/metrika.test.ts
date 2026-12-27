@@ -1,5 +1,51 @@
-import { describe, expect, it } from "vitest";
-import { landingLaunchHref, landingPageSlug, readLandingFrom } from "./metrika";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  landingLaunchHref,
+  landingPageSlug,
+  reachGoal,
+  readLandingFrom,
+} from "./metrika";
+
+vi.mock("./analytics.config", () => ({
+  ANALYTICS_CONFIG: { yandexMetrikaId: "101" },
+}));
+
+describe("цели первого экрана", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(["click_max_demo", "click_tg_bot"] as const)(
+    "%s отправляет одну цель мессенджера и одну общую",
+    (goal) => {
+      const ym = vi.fn();
+      vi.stubGlobal("window", { ym });
+      const params = { from: "hero" };
+      reachGoal(goal, params);
+      expect(ym.mock.calls).toEqual([
+        [101, "reachGoal", goal, params],
+        [101, "reachGoal", "click_messenger_demo", params],
+      ]);
+    },
+  );
+
+  it("переход к форме и принятая заявка учитываются раздельно", () => {
+    const ym = vi.fn();
+    vi.stubGlobal("window", { ym });
+    reachGoal("click_trial", { to: "zapusk" });
+    expect(ym.mock.calls).toEqual([
+      [101, "reachGoal", "click_trial", { to: "zapusk" }],
+    ]);
+    reachGoal("lead_form");
+    expect(ym.mock.calls[1]).toEqual([
+      101,
+      "reachGoal",
+      "lead_form",
+      undefined,
+    ]);
+    expect(ym).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe("источник заявки в целях Метрики", () => {
   it("slug — адрес страницы без «/»", () => {

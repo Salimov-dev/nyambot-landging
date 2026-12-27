@@ -49,11 +49,12 @@ export function CrmDemoSection() {
       <div className={styles.inner}>
         <motion.div
           ref={ref}
+          className={styles.header}
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <Flex vertical align="center" gap={16} className={styles.header}>
+          <Flex vertical align="center" gap={16}>
             <Tag
               style={{
                 background: theme.colors.accentBg,
