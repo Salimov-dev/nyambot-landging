@@ -18,6 +18,7 @@ import {
   listBlogPosts,
 } from "@/lib/blog/blog.data";
 import { typograph } from "@/lib/typography/typograph";
+import { relatedPosts } from "@/lib/blog/related";
 import { BlogAction, BlogMetrics } from "@/lib/blog/blog-metrics";
 import { landingLaunchHref, landingPageSlug } from "@/config/metrika";
 import styles from "../blog.module.css";
@@ -25,6 +26,8 @@ import styles from "../blog.module.css";
 type Props = { params: Promise<{ slug: string }> };
 
 const COPY = {
+  published: "Опубликовано",
+  updated: "Обновлено",
   back: "Все статьи",
   demo: "Открыть демо Нямбота",
   launch: "Оставить заявку на подключение",
@@ -61,10 +64,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   return {
     ...base,
+    twitter: {
+      ...base.twitter,
+      ...(article.cover
+        ? {
+            images: [
+              { url: article.cover, alt: article.coverAlt ?? article.title },
+            ],
+          }
+        : {}),
+    },
     openGraph: {
       ...base.openGraph,
       type: "article",
-      publishedTime: article.publishedAt,
+      publishedTime: article.editorialDate,
       modifiedTime: article.updatedAt,
       ...(article.cover
         ? {
@@ -86,24 +99,29 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
   const [first, ...remaining] = article.shortIds.filter(isShortId);
   const demo = ARTICLE_DEMOS[article.slug];
-  const related = articles
-    .filter((item) => item.slug !== slug)
-    .sort(
-      (a, b) =>
-        Number(b.relatedPath === article.relatedPath) -
-        Number(a.relatedPath === article.relatedPath),
-    )
-    .slice(0, 3);
+  const related = relatedPosts(article, articles);
+  const url = new URL(blogPostPath(slug), BRAND_CONFIG.siteUrl).href;
+  const publisher = {
+    "@type": "Organization",
+    name: BRAND_CONFIG.name,
+    url: BRAND_CONFIG.siteUrl,
+  };
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.summary,
-    url: new URL(blogPostPath(slug), BRAND_CONFIG.siteUrl).href,
-    datePublished: article.publishedAt,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: "ru-RU",
+    isPartOf: {
+      "@type": "Blog",
+      "@id": new URL(BLOG_PATH, BRAND_CONFIG.siteUrl).href,
+    },
+    datePublished: article.editorialDate,
     dateModified: article.updatedAt,
-    author: { "@type": "Organization", name: BRAND_CONFIG.name },
-    publisher: { "@type": "Organization", name: BRAND_CONFIG.name },
+    author: publisher,
+    publisher,
     ...(article.cover
       ? { image: new URL(article.cover, BRAND_CONFIG.siteUrl).href }
       : {}),
@@ -116,9 +134,19 @@ export default async function ArticlePage({ params }: Props) {
         </Link>
         <article data-analytics-section="article">
           <p className={styles.date}>
+            {COPY.published}{" "}
             <time dateTime={article.editorialDate}>
               {formatBlogDate(article.editorialDate)}
             </time>
+            {article.updatedAt.slice(0, 10) !== article.editorialDate ? (
+              <>
+                {" · "}
+                {COPY.updated}{" "}
+                <time dateTime={article.updatedAt}>
+                  {formatBlogDate(article.updatedAt)}
+                </time>
+              </>
+            ) : null}
           </p>
           <h1>{typograph(article.title)}</h1>
           {article.cover ? (

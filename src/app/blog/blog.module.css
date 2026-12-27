@@ -92,6 +92,10 @@ footer.articleFrame {
   font-size: 13px;
 }
 
+.date time {
+  white-space: nowrap;
+}
+
 .back,
 .body a,
 .related a {
@@ -130,6 +134,27 @@ footer.articleFrame {
 
 .body p {
   margin: 0 0 16px;
+}
+
+.body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 20px;
+}
+
+.body th,
+.body td {
+  padding: 10px;
+  border: 1px solid var(--accent-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.body th {
+  color: var(--accent);
 }
 
 .body blockquote {
@@ -189,5 +214,9 @@ footer.articleFrame {
   }
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .body th,
+  .body td {
+    padding: 8px;
   }
 }

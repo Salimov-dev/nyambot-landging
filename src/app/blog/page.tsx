@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LandingPageShell } from "@/components/landing-page/landing-page-shell";
 import { createPageMetadata } from "@/config/seo.config";
+import { BRAND_CONFIG } from "@/config/brand.config";
 import {
   BLOG_PATH,
   blogPostPath,
@@ -29,10 +30,31 @@ export const metadata = createPageMetadata({
 
 export default async function BlogPage() {
   const articles = await listBlogPosts();
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": new URL(BLOG_PATH, BRAND_CONFIG.siteUrl).href,
+    name: COPY.heading,
+    description: COPY.description,
+    inLanguage: "ru-RU",
+    blogPost: articles.map((article) => ({
+      "@type": "BlogPosting",
+      headline: article.title,
+      url: new URL(blogPostPath(article.slug), BRAND_CONFIG.siteUrl).href,
+      datePublished: article.editorialDate,
+      dateModified: article.updatedAt,
+    })),
+  };
   return (
     <LandingPageShell lang="ru" frameClassName={styles.frame}>
       <main className={styles.main} data-analytics-section="article-list">
         <BlogMetrics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
         <h1>{COPY.heading}</h1>
         <p className={styles.lead}>{typograph(COPY.description)}</p>
         <div className={styles.grid}>
