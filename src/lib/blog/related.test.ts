@@ -35,3 +35,18 @@ it("falls back to a shared section then publication order", () => {
   const first = entry("first");
   expect(relatedPosts(article, [first, shared])).toEqual([shared, first]);
 });
+
+it.each([
+  ["bot-dlya-piccerii", "mini-prilozhenie-piccy-i-rollov"],
+  ["bot-dlya-dostavki-sushi-i-rollov", "dobavka-i-srednii-chek"],
+  ["bot-dlya-kofeini", "mini-prilozhenie-kofeini"],
+  ["bot-dlya-zakaza-obedov-v-ofis", "obedy-v-ofis"],
+  ["svoya-dostavka-bez-komissii", "dostavka-svoi-kurery"],
+  ["qr-menyu-dlya-restorana", "zakaz-so-stola-po-qr"],
+])("pairs %s with %s before unrelated posts", (slug, topic) => {
+  const article = entry(slug);
+  const related = entry(topic);
+  expect(relatedPosts(article, [entry("other"), article, related])[0]).toBe(
+    related,
+  );
+});

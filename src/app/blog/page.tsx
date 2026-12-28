@@ -41,7 +41,7 @@ export default async function BlogPage() {
       "@type": "BlogPosting",
       headline: article.title,
       url: new URL(blogPostPath(article.slug), BRAND_CONFIG.siteUrl).href,
-      datePublished: article.editorialDate,
+      datePublished: article.publishedAt,
       dateModified: article.updatedAt,
     })),
   };

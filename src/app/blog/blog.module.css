@@ -109,7 +109,58 @@ footer.articleFrame {
   align-items: center;
 }
 
-.cover,
+.tryDemo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 134px;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 26px;
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  background: var(--bg-section);
+  line-height: 1.45;
+}
+.tryDemo strong {
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.18;
+}
+.tryDemo .actions {
+  margin: 18px 0;
+}
+.tryDemo .actions a {
+  gap: 8px;
+  justify-content: center;
+}
+.tryDemo div > a:not(.actions a) {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.tryDemo p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.tryDemo video {
+  width: 100%;
+  aspect-ratio: 9/18;
+  object-fit: contain;
+  background: #131313;
+  border-radius: 14px;
+}
+@media (max-width: 570px) {
+  .tryDemo {
+    padding: 16px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tryDemo .actions a {
+    flex: 1 1 160px;
+  }
+  .tryDemo video {
+    width: 154px;
+    justify-self: center;
+  }
+}
 .body img {
   display: block;
   width: auto;

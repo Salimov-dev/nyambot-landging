@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleLinks } from "../article-links";
+
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -129,6 +131,7 @@ export function HallSection() {
             {t("hallBlock.moduleNote", { price })}
           </span>
         </motion.div>
+        <ArticleLinks topic="hall" />
       </div>
     </section>
   );

@@ -4,6 +4,36 @@ import type { BlogSummary } from "./blog.data";
 // У старых материалов relatedPath иногда ведёт на закрытую посадочную.
 const TOPICS: readonly (readonly string[])[] = [
   [
+    "bot-dlya-piccerii",
+    "bot-dlya-dostavki-sushi-i-rollov",
+    "mini-prilozhenie-piccy-i-rollov",
+    "dobavka-i-srednii-chek",
+  ],
+  [
+    "bot-dlya-kofeini",
+    "mini-prilozhenie-kofeini",
+    "online-oplata",
+    "dobavka-i-srednii-chek",
+  ],
+  [
+    "bot-dlya-zakaza-obedov-v-ofis",
+    "obedy-v-ofis",
+    "mini-prilozhenie-stolovoi",
+    "ochered-kuhni",
+  ],
+  [
+    "svoya-dostavka-bez-komissii",
+    "ekonomika-pryamyh-zakazov",
+    "dostavka-svoi-kurery",
+    "dostavka-i-samovyvoz",
+  ],
+  [
+    "qr-menyu-dlya-restorana",
+    "zakaz-so-stola-po-qr",
+    "dozakazy-v-zale",
+    "pervyi-ekran-i-menyu",
+  ],
+  [
     "zakazy-v-messendzherah",
     "bot-dlya-dostavki-edy-v-max",
     "bot-dlya-dostavki-edy-v-telegram",

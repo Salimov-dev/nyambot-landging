@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleLinks } from "../article-links";
+
 import { useRef } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
@@ -250,6 +252,7 @@ export function VitrinaSection() {
             </Button>
           </div>
         </motion.div>
+        <ArticleLinks topic="vitrina" />
       </div>
     </section>
   );

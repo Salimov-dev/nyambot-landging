@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleLinks } from "../article-links";
+
 import { Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -66,6 +68,7 @@ export function CorporateSection() {
             })}
           </p>
         </div>
+        <ArticleLinks topic="corporate" />
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleLinks } from "../article-links";
+
 import { Button, Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import { LINKS } from "@/config/links.config";
@@ -30,6 +32,7 @@ export function DeliverySection() {
           {t("komanda.ownDeliveryAction")}
         </Button>
       </div>
+      <ArticleLinks topic="delivery" />
     </section>
   );
 }

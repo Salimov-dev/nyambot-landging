@@ -1,5 +1,7 @@
 "use client";
 
+import { ArticleLinks } from "../article-links";
+
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -199,6 +201,7 @@ export function IntegrationsSection() {
             {t("integrations.noPos")}
           </span>
         </motion.div>
+        <ArticleLinks topic="integrations" />
       </div>
     </section>
   );

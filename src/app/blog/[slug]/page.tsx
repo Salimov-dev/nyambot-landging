@@ -8,6 +8,9 @@ import { LandingPageShell } from "@/components/landing-page/landing-page-shell";
 import { ShortsSection } from "@/components/sections/shorts/shorts-section";
 import { isShortId } from "@/components/sections/shorts/shorts-section.config";
 import { BRAND_CONFIG } from "@/config/brand.config";
+import { MaxIcon } from "@/components/ui/messenger-icons/max-icon";
+import { TelegramIcon } from "@/components/ui/messenger-icons/telegram-icon";
+import { ANNUAL_PRICING_PLAN } from "@/config/pricing.config";
 import { LINKS } from "@/config/links.config";
 import { createPageMetadata } from "@/config/seo.config";
 import {
@@ -26,7 +29,13 @@ import styles from "../blog.module.css";
 type Props = { params: Promise<{ slug: string }> };
 
 const COPY = {
-  published: "Опубликовано",
+  published: "Выпуск",
+  try: "Собери заказ как гость ресторана",
+  video: "Выбор блюд и оформление заказа в мини-приложении",
+  max: "Демо в MAX",
+  telegram: "Демо в Телеграм",
+  rate: `От ${ANNUAL_PRICING_PLAN.pricePerMonth.toLocaleString("ru-RU")} ₽ в месяц за точку при оплате за год`,
+  terms: "Без процента с заказа. Модули оплачиваются отдельно.",
   updated: "Обновлено",
   back: "Все статьи",
   demo: "Открыть демо Нямбота",
@@ -77,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...base.openGraph,
       type: "article",
-      publishedTime: article.editorialDate,
+      publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       ...(article.cover
         ? {
@@ -97,6 +106,7 @@ export default async function ArticlePage({ params }: Props) {
     listBlogPosts(),
   ]);
   if (!article) notFound();
+  const [intro, ...paragraphs] = article.markdown.split(/\r?\n\r?\n/);
   const [first, ...remaining] = article.shortIds.filter(isShortId);
   const demo = ARTICLE_DEMOS[article.slug];
   const related = relatedPosts(article, articles);
@@ -118,7 +128,7 @@ export default async function ArticlePage({ params }: Props) {
       "@type": "Blog",
       "@id": new URL(BLOG_PATH, BRAND_CONFIG.siteUrl).href,
     },
-    datePublished: article.editorialDate,
+    datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: publisher,
     publisher,
@@ -149,16 +159,50 @@ export default async function ArticlePage({ params }: Props) {
             ) : null}
           </p>
           <h1>{typograph(article.title)}</h1>
-          {article.cover ? (
-            <Image
-              className={styles.cover}
-              unoptimized
-              src={article.cover}
-              alt={article.coverAlt ?? article.title}
-              width={1100}
-              height={640}
+          <div className={styles.body}>
+            <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]}>
+              {intro}
+            </ReactMarkdown>
+          </div>
+          <aside
+            className={styles.tryDemo}
+            data-analytics-section="article-demo"
+          >
+            <div>
+              <strong>{COPY.try}</strong>
+              <div className={styles.actions}>
+                <BlogAction
+                  article={slug}
+                  goal="blog_demo_click"
+                  messenger="click_max_demo"
+                  href={LINKS.demo.fromLanding.max}
+                >
+                  <MaxIcon size={18} />
+                  {COPY.max}
+                </BlogAction>
+                <BlogAction
+                  article={slug}
+                  goal="blog_demo_click"
+                  messenger="click_tg_bot"
+                  href={LINKS.demo.fromLanding.telegram}
+                >
+                  <TelegramIcon size={18} />
+                  {COPY.telegram}
+                </BlogAction>
+              </div>
+              <Link href={`/${LINKS.anchors.pricing}`}>{COPY.rate}</Link>
+              <p>{COPY.terms}</p>
+            </div>
+            <video
+              aria-label={COPY.video}
+              controls
+              muted
+              playsInline
+              preload="none"
+              src="/videos/home/hero/order-flow.mp4"
+              poster="/videos/home/hero/order-flow-poster.jpg"
             />
-          ) : null}
+          </aside>
           <div className={styles.body}>
             <ReactMarkdown
               skipHtml
@@ -176,7 +220,7 @@ export default async function ArticlePage({ params }: Props) {
                   ) : null,
               }}
             >
-              {article.markdown}
+              {paragraphs.join("\n\n")}
             </ReactMarkdown>
           </div>
           <BlogMetrics slug={slug} />

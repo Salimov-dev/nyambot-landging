@@ -67,16 +67,26 @@ export function BlogMetrics({ slug }: { slug?: string }) {
 export function BlogAction({
   article,
   goal,
+  messenger,
   href,
   children,
 }: {
   article: string;
   goal: "blog_demo_click" | "blog_launch_click";
   href: string;
-  children: string;
+  messenger?: "click_max_demo" | "click_tg_bot";
+  children: React.ReactNode;
 }) {
   return (
-    <Link href={href} onClick={() => reachGoal(goal, { article })}>
+    <Link
+      href={href}
+      target={messenger ? "_blank" : undefined}
+      rel={messenger ? "noopener noreferrer" : undefined}
+      onClick={() => {
+        reachGoal(goal, { article });
+        if (messenger) reachGoal(messenger, { article });
+      }}
+    >
       {children}
     </Link>
   );
