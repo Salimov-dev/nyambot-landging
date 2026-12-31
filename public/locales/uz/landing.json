@@ -215,8 +215,7 @@
         "license": "Modullar Nyambot litsenziyasiga bir nuqta yoki butun tarmoq uchun ulanadi",
         "term": "Modul muddati litsenziya muddatidan oshmaydi",
         "anytime": "Ishga tushganda yoki keyin istalgan vaqtda ulaymiz"
-      },
-      "askCta": "Modulni ulash"
+      }
     },
     "label": "Tariflar",
     "subtitle": "Litsenziyaga yetkazib berish, olib ketish, MAX va Telegram vitrinasi, sodiqlik va «Jamoa» kiradi. Zal, korporativ tushliklar va chatdagi SI — qo‘shimcha modullar. Har bir buyurtmadan foiz o‘rniga qat’iy to‘lov",

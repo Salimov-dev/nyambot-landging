@@ -11,10 +11,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSiteChat } from "./use-site-chat";
 import { CloseIcon, MailIcon } from "@/components/ui/icons/icons";
-import {
-  CONTACT_WIDGET_OPEN_EVENT,
-  type ContactWidgetOpenDetail,
-} from "./contact-widget.events";
 import styles from "./contact-widget.module.css";
 
 /** Откуда пришла цель Метрики: отличает кнопку связи от подвала и FAQ. */
@@ -52,18 +48,6 @@ export function ContactWidget() {
       requestAnimationFrame(() =>
         button.current?.focus({ preventScroll: true }),
       );
-  }, []);
-
-  useEffect(() => {
-    const onOpenRequest = (event: Event) => {
-      const { detail } = event as CustomEvent<ContactWidgetOpenDetail>;
-      reachGoal("open_contact_widget", { from: detail.from });
-      setIsOpen(true);
-    };
-
-    window.addEventListener(CONTACT_WIDGET_OPEN_EVENT, onOpenRequest);
-    return () =>
-      window.removeEventListener(CONTACT_WIDGET_OPEN_EVENT, onOpenRequest);
   }, []);
 
   useEffect(() => {

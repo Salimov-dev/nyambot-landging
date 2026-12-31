@@ -10,10 +10,6 @@ import {
   type ILicenseModule,
 } from "@/config/modules-pricing.config";
 import { ModulePrice } from "./module-price";
-import {
-  CONTACT_WIDGET_SOURCE,
-  openContactWidget,
-} from "@/components/ui/contact-widget/contact-widget.events";
 import styles from "./pricing-modules.module.css";
 
 /** Что даёт модуль — ключи `pricing.modules.items.<модуль>.points.<ключ>`:
@@ -63,8 +59,8 @@ const MODULE_RULES = Object.values(MODULE_RULE);
  *
  * Цена — крупно за месяц за точку и тихой строкой срок (`ModulePrice`, как на
  * /moduli); скидки за срок у модулей нет (Руслан 24.10.2026). Карточки — на
- * общей сетке (subgrid): тег, название, цена, пункты, условие и «Подробнее» у
- * обеих стоят на одних уровнях, «Подробнее» прижата к низу.
+ * общей сетке (subgrid): тег, название, цена, пункты и условие стоят на одних
+ * уровнях.
  *
  * Тексты и подписи цены переведены на все поддерживаемые языки.
  */
@@ -125,19 +121,6 @@ export function PricingModules({ isInView }: { isInView: boolean }) {
           </li>
         ))}
       </ul>
-
-      <div className={styles.actions}>
-        {/* Канал гость выбирает сам: кнопка связи — MAX, Телеграм и почта */}
-        <button
-          type="button"
-          className={`${styles.more} ${styles.moreButton}`}
-          onClick={() =>
-            openContactWidget(CONTACT_WIDGET_SOURCE.PRICING_MODULES)
-          }
-        >
-          {t("pricing.modules.askCta")} →
-        </button>
-      </div>
     </motion.div>
   );
 }
